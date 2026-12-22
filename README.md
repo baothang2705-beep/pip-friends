@@ -6,4 +6,4 @@ App học tiếng Anh và Toán cho bé 5 tuổi (dùng trong gia đình). Mở 
 - Nói theo: trên iPhone/iPad cần bật Siri hoặc Đọc chính tả (Cài đặt > Cài đặt chung > Bàn phím > Bật Đọc chính tả) để app nghe và chấm được giọng bé.
 - Tiến độ lưu trên trình duyệt của từng máy.
 - Hình minh họa: Twemoji (CC BY 4.0), https://github.com/jdecked/twemoji
-- Giọng đọc thu sẵn (thư mục a/): Microsoft Edge neural TTS, giọng vi-VN-HoaiMy và en-US-Jenny. Câu nào chưa có file thì app dùng giọng của máy.
+- Giọng đọc thu sẵn (thư mục a/): tiếng Việt giọng nữ miền Bắc của Google, tiếng Anh giọng en-US-Jenny (Microsoft Edge neural TTS). Câu nào chưa có file thì app dùng giọng của máy.
