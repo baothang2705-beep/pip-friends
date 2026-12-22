@@ -29,6 +29,7 @@ img{-webkit-user-drag:none}
 .bubble{background:#fff;border-radius:22px;padding:10px 18px;font-weight:700;font-size:18px;max-width:92%;text-align:center;position:relative;box-shadow:0 4px 0 #0001;min-height:48px;margin:0}
 .bubble:after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
 .bubble:empty{visibility:hidden}
+.bubble{flex-shrink:0}
 .pip{width:150px;height:150px;flex:none}
 .pip.sm{width:84px;height:84px}
 .jump{animation:jump .6s}
@@ -290,6 +291,21 @@ img{-webkit-touch-callout:none}
  .scene{max-width:560px}.room{max-width:480px}.clock{width:260px}.two .items{min-height:220px}
 }
 .duo{position:relative;display:block;width:100%;height:100%}.duo>img:first-child{width:82%!important;height:auto!important;aspect-ratio:1;display:block}.duo>img.e2{position:absolute!important;right:-4%;bottom:-4%;width:52%!important;height:auto!important;aspect-ratio:1;filter:drop-shadow(0 3px 0 #0002);left:auto;top:auto}
+.sticker{width:min(84vw,400px)!important;height:auto!important;aspect-ratio:4/3;background:#fff;padding:9px;border-radius:22px;box-shadow:0 10px 30px #0004;transform:rotate(-3deg);filter:none!important;animation:photoIn .7s cubic-bezier(.2,1.4,.4,1)}
+.sticker img.ph{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.sticker.rare{background:linear-gradient(135deg,#fff3b0,#ffd23f,#ff9f1c);padding:11px;animation:photoIn .7s cubic-bezier(.2,1.4,.4,1),glow 1.4s .7s infinite}
+@keyframes photoIn{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 0 6px #fff,0 0 50px #ffd23f}}
+.book{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.slot{aspect-ratio:4/3!important;padding:0!important;flex:none;border-radius:14px!important;background:#dfe9f1!important;position:relative}
+.slot img.ph{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:14px}
+.book{align-content:start}
+.slot.no img.ph{display:none}.slot.no:after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:#9fb3c4}
+.slot.r{box-shadow:0 0 0 4px #ffd23f}
+.slot i{background:#fff;border-radius:10px;padding:0 6px;right:4px!important;bottom:4px!important}
+.zoom{position:fixed;inset:0;z-index:55;background:#000c;display:grid;place-items:center;padding:16px;animation:pop .3s}
+.zoom img{width:100%;max-width:900px;border-radius:18px;border:8px solid #fff}
+@media (min-width:700px){.book{grid-template-columns:repeat(4,minmax(0,1fr))!important}.sticker{width:min(70vw,520px)!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -343,8 +359,9 @@ function planeSvg(type,[a,b,c]){
  if(type===2)extra=`<rect x="54" y="62" width="22" height="9" rx="4.5" fill="${c}" stroke="#1d3557" stroke-width="2"/><path d="M28 66q30 10 60 0" stroke="#bfeaff" stroke-width="3" fill="none"/>`;
  return `<svg viewBox="0 0 120 80">${tail}${body}${stripe}${win}${face}${wing}${extra}<path d="M30 28q4-8 12-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 }
-const STK=[...[0,1,2].flatMap(t=>PCOL.map((c,k)=>({id:'p'+t+k,h:()=>planeSvg(t,c),r:0}))),
- {id:'gold',h:()=>planeSvg(0,['#ffd23f','#f5a900','#fff']),r:1},...['1f681','1f6e9','1f6eb','1f6ec','1f6f8','1f680','1f6f0','1fa82'].map(e=>({id:'r'+e,h:()=>IMG(e),r:1}))];
+const PHOTO_IDS=[...[0,1,2].flatMap(t=>PCOL.map((c,k)=>'p'+t+k)),'gold','r1f681','r1f6e9','r1f6eb','r1f6ec','r1f6f8','r1f680','r1f6f0','r1fa82'];
+/*PHOTOS*/const PHOTOS=[{"t": "A380 Emirates A6-EDC", "a": "Quentin Douchet", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:A380_Emirates_A6-EDC.jpg"}, {"t": "AIB A350 F-WXWB 24oct14 LFBO-2", "a": "Gyrostat", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:AIB_A350_F-WXWB_24oct14_LFBO-2.jpg"}, {"t": "Air Berlin Boeing-737 taking-off 02", "a": "Ximeg", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Air_Berlin_Boeing-737_taking-off_02.jpg"}, {"t": "Air France Airbus-A319 taking-off", "a": "Ximeg", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Air_France_Airbus-A319_taking-off.jpg"}, {"t": "Air Canada Boeing 777-333ER", "a": "", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Air_Canada_Boeing_777-333ER.jpg"}, {"t": "AirAsia A320 VT-MLE Landing Chennai Aug22 D72 24870", "a": "", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:AirAsia_A320_VT-MLE_Landing_Chennai_Aug22_D72_24870.jpg"}, {"t": "Air China B747-4J6 B-2447 EDDS 01", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:Air_China_B747-4J6_B-2447_EDDS_01.jpg"}, {"t": "Aeroflot Airbus A330 Kustov", "a": "Sergey Kustov", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Aeroflot_Airbus_A330_Kustov.jpg"}, {"t": "Airbus A330neo F-WTTN 11", "a": "New York-air", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Airbus_A330neo_F-WTTN_11.jpg"}, {"t": "A380 F-WWEA LEGT 2", "a": "Keta", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:A380_F-WWEA_LEGT_2.jpg"}, {"t": "Canadair CL-415 Kroatien 1", "a": "Böhringer Friedrich", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:Canadair_CL-415_Kroatien_1.JPG"}, {"t": "20141025 T-38 Talon Alliance Air Show 2014-5", "a": "Balon Greyjoy", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:20141025_T-38_Talon_Alliance_Air_Show_2014-5.jpg"}, {"t": "An-2 OK-HFL EDST 02", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:An-2_OK-HFL_EDST_02.jpg"}, {"t": "Christen Eagle II N49AE EDST", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:Christen_Eagle_II_N49AE_EDST.jpg"}, {"t": "Boeing PT-17 Kaydet A75N1 D-EQXL OTT 2013 03", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:Boeing_PT-17_Kaydet_A75N1_D-EQXL_OTT_2013_03.jpg"}, {"t": "2017-08-27 Icelandair Douglas DC-3 (TF-NPK) at Reykjavik, Iceland", "a": "Gordon Leggett", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:2017-08-27_Icelandair_Douglas_DC-3_%28TF-NPK%29_at_Reykjavik%2C_Iceland.jpg"}, {"t": "Airbus A319 of Royal Bhutan Airlines", "a": "Bernard Gagnon", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:Airbus_A319_of_Royal_Bhutan_Airlines.jpg"}, {"t": "Air France B777 F-GSQG", "a": "Joe Ravi", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Air_France_B777_F-GSQG.jpg"}, {"t": "Airbus A319 G-EZIK at Innsbruck", "a": "Hermann Hammer", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Airbus_A319_G-EZIK_at_Innsbruck.jpg"}, {"t": "20170604 LN-NGQ Boeing737-800 Norwegian Balice Kraków 7903 DxO", "a": "Jakub Hałun", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:20170604_LN-NGQ_Boeing737-800_Norwegian_Balice_Krak%C3%B3w_7903_DxO.jpg"}, {"t": "AIB A330 F-WWCB 18jun14 LFBO", "a": "Gyrostat", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:AIB_A330_F-WWCB_18jun14_LFBO.jpg"}, {"t": "A6-EDC Emirates Airbus A380-861 ILA 2012 02", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:A6-EDC_Emirates_Airbus_A380-861_ILA_2012_02.jpg"}, {"t": "Saab Safir 91B", "a": "Stefan Krause, Germany", "l": "FAL", "u": "https://commons.wikimedia.org/wiki/File:Saab_Safir_91B.jpg"}, {"t": "Air-to-air photo of a Sukhoi Superjet 100 (97004) over Italy", "a": "Katsuhiko Tokunaga/SuperJet International", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Air-to-air_photo_of_a_Sukhoi_Superjet_100_%2897004%29_over_Italy.jpg"}, {"t": "Patrulla Águila in formation flight with the Flying Bulls (cropped)", "a": "Peng Chen", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Patrulla_%C3%81guila_in_formation_flight_with_the_Flying_Bulls_%28cropped%29.jpg"}, {"t": "Turkish Stars 2434", "a": "Łukasz Golowanow", "l": "Attribution (ghi tên tác giả)", "u": "https://commons.wikimedia.org/wiki/File:Turkish_Stars_2434.JPG"}, {"t": "20110827 Frecce Tricolori Radom Air Show 9980", "a": "Jakub Hałun", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:20110827_Frecce_Tricolori_Radom_Air_Show_9980.jpg"}, {"t": "20110827 Patrouille de France Radom 9417", "a": "Jakub Hałun", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:20110827_Patrouille_de_France_Radom_9417.jpg"}, {"t": "Atlantis Kennedy Space Center Visitor Complex 2", "a": "Gzzz", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Atlantis_Kennedy_Space_Center_Visitor_Complex_2.jpg"}, {"t": "ABC Boeing 747-8HVF SCD VQ-BRH MUC 2015 03", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:ABC_Boeing_747-8HVF_SCD_VQ-BRH_MUC_2015_03.jpg"}, {"t": "Formation with Flying bulls (29370033695)", "a": "Peng Chen", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Formation_with_Flying_bulls_%2829370033695%29.jpg"}, {"t": "Blériot XI Thulin A Mikael Carlson OTT 2013 08b", "a": "Julian Herzog", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:Bl%C3%A9riot_XI_Thulin_A_Mikael_Carlson_OTT_2013_08b.jpg"}, {"t": "Daher-Socata TBM 900 Air to Air", "a": "Michael Mainiero", "l": "GFDL", "u": "https://commons.wikimedia.org/wiki/File:Daher-Socata_TBM_900_Air_to_Air.jpg"}];/*END*/
+const STK=PHOTO_IDS.map((id,i)=>({id,r:i>=24?1:0,h:()=>`<img class="ph" src="p/${id}.jpg" alt="" draggable="false">`}));
 const GIFTC=[['#ff6b6b','#ffd23f'],['#7b6cf6','#5ef2c9'],['#ff9f1c','#fff'],['#4cc96b','#ff6bd5'],['#3a86ff','#ffd23f'],['#ff6bd5','#fff']];
 const MATH=['count','compare','pattern','add','sub','odd','shape','clock'];
 const PRAISE=['Yes! Great job!','Yay! Well done!','Super!','You got it!','Awesome!','Fantastic!'];
@@ -1150,6 +1167,7 @@ async function openGift(nm,big,dayDone){
  popS();
  const rare=big||Math.random()<.15;if(big)S.ms++;
  const pk=pickSticker(rare);save();
+ await new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src='p/'+pk[2]+'.jpg';setTimeout(r,700)});if(!alive(nm))return;
  $('#res').remove();$('#plus').remove();
  $('#gbox').innerHTML=`<div class="sticker${pk[1]?' rare':''}">${pk[0]}</div>`;
  confetti(rare?90:40);fanfare();fireworks(big?8:3);pipAnim('jump');
@@ -1209,7 +1227,7 @@ function book(){
  screen('book',topBar('')+`<div class="stage"><p class="bubble"></p><div class="badges">${TOPICS.map(t=>`<span class="bd${S.badge[t.id]?'':' no'}">${pic(t.icon||t.items[0])}</span>`).join('')}</div><div class="book">${STK.map(x=>`<div class="slot${S.pst[x.id]?'':' no'}${x.r&&S.pst[x.id]?' r':''}">${x.h()}${S.pst[x.id]>1?`<i>×${S.pst[x.id]}</i>`:''}</div>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
  bindTop();
  say(ins('book'),insT('book'));
- $$('.slot:not(.no)').forEach(e=>e.addEventListener('click',()=>{popS();e.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(10deg)'},{transform:'scale(1)'}],{duration:400})}));
+ $$('.slot:not(.no)').forEach(e=>e.addEventListener('click',()=>{popS();const im=e.querySelector('img');if(!im)return;const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;z.addEventListener('click',()=>z.remove());document.body.appendChild(z);say(en('What a cool airplane!'))}));
 }
 
 /* ================= GÓC PHỤ HUYNH ================= */
@@ -1240,7 +1258,8 @@ function parent(){
  <h3>Tốc độ đọc</h3><div class="row">${[[.8,'Chậm'],[1,'Vừa'],[1.15,'Nhanh']].map(([r,t])=>`<button class="pb${S.rate===r?' sel':''}" data-r="${r}">${t}</button>`).join('')}</div>
  <h3>Mức Toán (chạm để đổi)</h3><div class="row">${[['count','Đếm'],['compare','So sánh'],['pattern','Quy luật'],['add','Cộng'],['sub','Trừ'],['odd','Khác loại'],['shape','Hình/vị trí'],['clock','Xem giờ']].map(([k,n])=>`<button class="pb${S.lv[k]?' sel':''}" data-m="${k}">${n}: ${S.lv[k]?'Nâng cao':'Cơ bản'}</button>`).join('')}</div>
  <div class="row"><button class="pb" id="test">Nghe thử giọng</button><button class="pb red" id="rs">Xoá tiến độ</button><button class="pb sel" id="cl">Đóng</button></div><div id="rsbox" hidden class="row"><input id="rspw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật mã" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #cdd8e2;width:9em"><button class="pb red" id="rsok">Xoá toàn bộ</button><span id="rsmsg" style="color:#b00020;align-self:center"></span></div><p id="rsmsg2" hidden style="color:#1f7a3a">Đã xoá toàn bộ tiến độ.</p>
- <p class="note">Từ tiếng Anh luôn đọc bằng tiếng Anh. Âm phonics do giọng máy đọc nên chỉ gần đúng. Tiến độ lưu trên máy này và trong tài khoản Claude của bạn. Hình minh họa: Twemoji (CC BY 4.0).</p>`;
+ <p class="note">Từ tiếng Anh luôn đọc bằng tiếng Anh. Âm phonics do giọng máy đọc nên chỉ gần đúng. Tiến độ lưu trên máy này và trong tài khoản Claude của bạn. Hình minh họa: Twemoji (CC BY 4.0).</p>
+ <details><summary>Nguồn ảnh máy bay (Wikimedia Commons)</summary><ul style="font-size:13px;padding-left:18px">${PHOTOS.map(p=>`<li>${esc(p.t)} · ${esc(p.a||'xem trang ảnh')} · ${esc(p.l)} · <a href="${esc(p.u)}" target="_blank" rel="noopener">trang ảnh</a></li>`).join('')}</ul></details>`;
  pw.classList.add('on');
  pp.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.l;save();parent()}));
  pp.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.rate=+b.dataset.r;save();parent()}));
