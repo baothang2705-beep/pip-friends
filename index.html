@@ -391,6 +391,7 @@ const L={
  songAll:['Giờ mình hát cả bài nào!',"Now let's sing the whole song!"],
  odd:['Bé tìm xem vật nào khác với những vật còn lại nhé.','Find the one that is different!'],
  sub:['Bé xem có mấy đồ vật, rồi một vài cái bay đi mất. Còn lại bao nhiêu nhỉ?','Some fly away. How many are left?'],
+ fail:['Bé cần trả lời đúng nhiều câu hơn mới được quà. Mình chơi lại nhé!','You need more right answers to get a present. Let\'s try again!'],
  book:['Đây là sổ sticker của bé. Chơi thêm để có nhiều sticker hơn nhé!','This is your sticker book!'],
 };
 
@@ -408,9 +409,11 @@ async function push(){if(!db||!uid)return;if(dbBusy){dbAgain=true;return}dbBusy=
  if(snap.exists){const r=upgrade(JSON.parse(JSON.stringify(snap.data())));if(r&&(r.t||0)>(S.t||0)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(cur==='home')home(true)}else if((S.t||0)>(r?.t||0))push()}
  else if(!snap.metadata?.fromCache&&S.t)push();
 }catch(e){}})();
-let GS={ok:0,bad:0};
+let GS={ok:0,bad:0,q:0,f:0,miss:false};
 const wstat=(id,ok)=>{const a=S.wk[id]||[0,0];a[ok?0:1]++;S.wk[id]=a};
-const stat=(k,ok)=>{const a=S.st[k]||[0,0];if(ok){a[0]++;GS.ok++}else GS.bad++;a[1]++;S.st[k]=a;save()};
+const stat=(k,ok)=>{const a=S.st[k]||[0,0];if(ok){a[0]++;GS.ok++;GS.q++;if(!GS.miss)GS.f++;GS.miss=false}else{GS.bad++;GS.miss=true}a[1]++;S.st[k]=a;save()};
+const qFail=()=>{GS.q++;GS.miss=false};
+let RETRY=null;
 
 /* ================= GIỌNG NÓI ================= */
 let TT=null,tP=null;
@@ -423,20 +426,22 @@ function synth(parts,my){return new Promise(res=>{if(!window.speechSynthesis){re
 // Chỉ một kênh giọng tại một thời điểm: dừng mọi giọng cũ trước khi nói; không đọc dự phòng khi giọng Claude đã nhận lệnh.
 /* Giọng thu sẵn: a/<hash>.mp3, danh sách trong a/index.json */
 const hk=(t,l)=>{let h=0x811c9dc5;const x=l+'|'+t;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
-let AUD=new Set(),AEL=null;
+let AUD=new Set(),AEL=null,curFin=null;
 try{fetch('a/index.json').then(r=>r.ok?r.json():[]).then(a=>{AUD=new Set(a)}).catch(()=>{})}catch(e){}
 const hasA=([t,l])=>AUD.has(hk(t,l));
-function playA([t,l],my){return new Promise(res=>{try{AEL=AEL||new Audio();const a=AEL;let done=false;const fin=ok=>{if(done)return;done=true;clearTimeout(to);a.onended=a.onerror=a.onpause=null;res(ok)};
- a.onended=()=>fin(true);a.onerror=()=>fin(false);a.onpause=()=>fin(true);
+function playA([t,l],my){return new Promise(res=>{try{AEL=AEL||new Audio();const a=AEL;let done=false,started=false;const fin=ok=>{if(done)return;done=true;clearTimeout(to);if(curFin===fin)curFin=null;if(a._f===fin){a.onended=a.onerror=a.onpause=a.onplaying=null}res(ok)};
+ curFin?.(true);curFin=fin;a._f=fin;
+ a.onplaying=()=>{if(a._f===fin)started=true};a.onended=()=>{if(a._f===fin)fin(true)};a.onerror=()=>{if(a._f===fin)fin(false)};a.onpause=()=>{if(a._f===fin&&started)fin(true)};
  a.src='a/'+hk(t,l)+'.mp3';a.playbackRate=S.rate||1;a.defaultPlaybackRate=S.rate||1;
- const to=setTimeout(()=>fin(true),20000);
+ const to=setTimeout(()=>fin(true),Math.min(12000,2500+t.length*140/(S.rate||1)));
  const p=a.play();if(p&&p.catch)p.catch(()=>fin(false))}catch(e){res(false)}})}
 async function speakTTS(parts,my){
  if(TT){try{await TT.speak(parts.map(([text,l])=>({text,language:l,voice:'airy',rate:Math.max(.7,(l==='en'?.78:.88)*S.rate)})))}
   catch(e){if(e?.code==='not_granted'){TT=null;if(my===sayId)await synth(parts,my)}}}
  else await synth(parts,my)}
-function stopVoice(){try{TT?.stop?.()}catch(e){}try{window.speechSynthesis?.cancel()}catch(e){}try{if(AEL&&!AEL.paused)AEL.pause()}catch(e){}}
-async function say(parts,bubble){
+function stopVoice(){try{TT?.stop?.()}catch(e){}try{window.speechSynthesis?.cancel()}catch(e){}try{curFin?.(true);if(AEL&&!AEL.paused)AEL.pause()}catch(e){}}
+function say(parts,bubble){const n=parts.reduce((x,p)=>x+String(p[0]).length,0);return Promise.race([say0(parts,bubble),wait(4000+n*150/(S.rate||1))])}
+async function say0(parts,bubble){
  const my=++sayId;
  if(bubble!==undefined)setBubble(bubble);
  const spk=document.querySelector('.spk');spk?.classList.add('talk');
@@ -492,6 +497,7 @@ const PATI=SV(`<circle cx="16" cy="50" r="10" fill="#ff6b6b"/><rect x="32" y="40
 const PLUS=SV(`<circle cx="20" cy="50" r="12" fill="#ffd23f"/>${TX(50,64,'+','#fff',44)}<circle cx="80" cy="40" r="10" fill="#ffd23f"/><circle cx="80" cy="62" r="10" fill="#ffd23f"/>`);
 const SHPI=SV(`<circle cx="28" cy="34" r="16" fill="#fff"/><path d="M72 16l18 32H54z" fill="#ffd23f"/><rect x="18" y="58" width="26" height="26" rx="4" fill="#ffd23f"/><rect x="54" y="62" width="36" height="20" rx="4" fill="#fff"/>`);
 const CLKI=SV(`<circle cx="50" cy="50" r="40" fill="#fff"/><path d="M50 50V24M50 50l16 10" stroke="#1d3557" stroke-width="7" stroke-linecap="round"/>`);
+const REPLAY=`<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M4 3.5v5h5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const NEXT=`<svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const MINUS=SV(`<circle cx="20" cy="40" r="11" fill="#fff"/><circle cx="20" cy="66" r="11" fill="#fff"/>${TX(50,64,'−','#fff',46)}<circle cx="80" cy="52" r="11" fill="#fff" opacity=".45"/><path d="M71 43l18 18M89 43L71 61" stroke="#ff4d4d" stroke-width="5" stroke-linecap="round"/>`);
 const ODDI=SV(`<circle cx="28" cy="30" r="15" fill="#fff"/><circle cx="72" cy="30" r="15" fill="#fff"/><circle cx="28" cy="72" r="15" fill="#fff"/><path d="M72 56l17 30H55z" fill="#ffd23f"/>`);
@@ -520,7 +526,7 @@ function hint(){}
 function hintOld(el,ms=6000){clearTimeout(handT);hand.style.display='none';if(!el)return;handT=setTimeout(()=>{if(!el.isConnected)return;const r=el.getBoundingClientRect();hand.style.left=(r.left+r.width/2-14)+'px';hand.style.top=(r.top+r.height/2)+'px';hand.style.display='block'},ms)}
 function noHint(){clearTimeout(handT);hand.style.display='none'}
 function shake(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}
-function addStar(from){S.stars++;save();const W=wallet();const sc=document.getElementById('sc');const r=from.getBoundingClientRect(),t=sc?.getBoundingClientRect();const s=document.createElement('div');s.className='fly';s.innerHTML=STAR;s.style.left=(r.left+r.width/2-20)+'px';s.style.top=(r.top+r.height/2-20)+'px';fx.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(t)s.style.transform=`translate(${t.left-r.left-r.width/2+20}px,${t.top-r.top-r.height/2+20}px) scale(.7)`;s.style.opacity='.3'}));setTimeout(()=>{s.remove();if(sc&&sc.isConnected){sc.textContent=W;const p=sc.parentElement;p.classList.remove('jump');void p.offsetWidth;p.classList.add('jump')}},820)}
+function addStar(from,force){if(GS.miss&&!force)return;S.stars++;save();const W=wallet();const sc=document.getElementById('sc');const r=from.getBoundingClientRect(),t=sc?.getBoundingClientRect();const s=document.createElement('div');s.className='fly';s.innerHTML=STAR;s.style.left=(r.left+r.width/2-20)+'px';s.style.top=(r.top+r.height/2-20)+'px';fx.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(t)s.style.transform=`translate(${t.left-r.left-r.width/2+20}px,${t.top-r.top-r.height/2+20}px) scale(.7)`;s.style.opacity='.3'}));setTimeout(()=>{s.remove();if(sc&&sc.isConnected){sc.textContent=W;const p=sc.parentElement;p.classList.remove('jump');void p.offsetWidth;p.classList.add('jump')}},820)}
 function confetti(n=60){const c=['#ff6b6b','#ffd23f','#4cc96b','#3a86ff','#ff6bd5','#7b6cf6'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDelay=Math.random()*.8+'s';d.style.animationDuration=1.6+Math.random()*1.4+'s';fx.appendChild(d);setTimeout(()=>d.remove(),4000)}}
 
 /* ---- Pháo hoa ---- */
@@ -540,7 +546,7 @@ function fwStep(){const g=fwC.getContext('2d');g.clearRect(0,0,fwC.width,fwC.hei
  fwP=fwP.filter(p=>p.l>0);for(const p of fwP){p.x+=p.vx;p.y+=p.vy;p.vy+=.07*devicePixelRatio;p.vx*=.985;p.vy*=.985;p.l-=.013;g.globalAlpha=Math.max(p.l,0);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
  if(fwP.length)requestAnimationFrame(fwStep);else{fwRun=false;g.clearRect(0,0,fwC.width,fwC.height)}}
 let seq=0;
-function screen(name,html){micAbort();clearTimeout(songT);songT=0;songStop();if(name!=='reward')GS={ok:0,bad:0};cur=name+'#'+(++seq);sayId++;noHint();app.innerHTML=html;return cur}
+function screen(name,html){micAbort();clearTimeout(songT);songT=0;songStop();if(name!=='reward')GS={ok:0,bad:0,q:0,f:0,miss:false};cur=name+'#'+(++seq);sayId++;noHint();app.innerHTML=html;return cur}
 const alive=n=>cur===n;
 
 /* ================= BÀI HÔM NAY ================= */
@@ -615,8 +621,8 @@ function abcMenu(){
  $$('.menu .tile').forEach(b=>b.addEventListener('click',()=>{ting();backTo=abcMenu;abcGame(+b.dataset.i)}));
  say(ins('abc'),insT('abc'));
 }
-function runEn(t,g){greeted=true;({gift:giftGame,listen:listenGame,mem:memGame,drag:dragGame,speak:speakGame})[g](t)}
-function runMath(m){greeted=true;({count:countGame,compare:compareGame,pattern:patternGame,add:addGame,sub:subGame,odd:oddGame,shape:shapeGame,clock:clockGame})[m]()}
+function runEn(t,g){greeted=true;RETRY=()=>runEn(t,g);({gift:giftGame,listen:listenGame,mem:memGame,drag:dragGame,speak:speakGame})[g](t)}
+function runMath(m){greeted=true;RETRY=()=>runMath(m);({count:countGame,compare:compareGame,pattern:patternGame,add:addGame,sub:subGame,odd:oddGame,shape:shapeGame,clock:clockGame})[m]()}
 const exitTo=()=>{(backTo||home)()};
 
 /* ================= TIẾNG ANH 1: HỘP QUÀ ================= */
@@ -646,7 +652,7 @@ function listenGame(t){
  const nm=screen('listen',topBar(dots(6,0))+`<div class="stage"><p class="bubble"></p><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button><div class="choices" id="ch"></div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
  const order=sh(t.items);let k=0,first=true,lock=false;
- const q=()=>say(en(order[k].q),order[k].q);
+ const q=()=>order[k]&&say(en(order[k].q),order[k].q);
  $('#spk').addEventListener('click',q);
  async function round(){
   if(!alive(nm))return;
@@ -680,7 +686,7 @@ function memGame(t){
   noHint();popS();b.classList.add('up');const a=cards[+b.dataset.i];open.push([b,a]);say(en(a.w),a.w);
   if(open.length<2)return;
   lock=true;const [[b1,a1],[b2,a2]]=open;open=[];await wait(800);if(!alive(nm))return;
-  if(a1===a2){ting();fireworks();b1.classList.add('got');b2.classList.add('got');got++;setDots(3,got);addStar(b2);pipAnim('jump');stat('mem',1);await say([[praise(),'en'],[a1.s,'en']],a1.s);
+  if(a1===a2){ting();fireworks();b1.classList.add('got');b2.classList.add('got');got++;setDots(3,got);addStar(b2,1);pipAnim('jump');stat('mem',1);await say([[praise(),'en'],[a1.s,'en']],a1.s);
    if(!alive(nm))return;if(got===3){doneEn(t,'mem');reward(t.id+'-mem',1);return}}
   else{boop();pipAnim('tilt');stat('mem',0);await wait(500);b1.classList.remove('up');b2.classList.remove('up')}
   lock=false;
@@ -690,7 +696,7 @@ function memGame(t){
 /* ================= ABC ================= */
 const POS=[[3,4],[35,0],[67,6],[4,50],[36,44],[67,52]];
 const ltrSay=x=>[[x.L+'.','en'],[x.p+', '+x.p+', '+x.w+'!','en']];
-function abcGame(gi){
+function abcGame(gi){RETRY=()=>abcGame(gi);
  const [a,b]=ABCG[gi];const set=ABC.slice(a,b);const cols=['#ff6b6b','#3a86ff','#ffd23f','#4cc96b','#ff9f1c','#8e5cf7'];
  const nm=screen('abc',topBar(dots(6,0))+`<div class="stage"><p class="bubble"></p><div class="sky">${set.map((x,i)=>`<button class="ball" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;animation-delay:${i*.4}s" aria-label="${x.L}"><span class="pic">${IMG(x.e)}</span><span class="bb" style="background:${cols[i]};${i===2?'color:#1d3557':''}">${x.L}</span></button>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
@@ -711,7 +717,7 @@ function abcCatch(gi){
  const nm=screen('abc2',topBar(dots(6,0))+`<div class="stage"><p class="bubble"></p><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button><div class="choices" id="ch"></div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
  const order=sh(set);let k=0,lock=false;
- const q=()=>{const x=order[k];return say([['Find the letter '+x.L+'.','en'],[x.p+', '+x.w+'.','en']],'Find '+x.L+'!')};
+ const q=()=>{const x=order[k];if(!x)return;return say([['Find the letter '+x.L+'.','en'],[x.p+', '+x.w+'.','en']],'Find '+x.L+'!')};
  $('#spk').addEventListener('click',q);
  async function round(){
   if(!alive(nm))return;const x=order[k];const opts=sh([x,...sh(set.filter(y=>y!==x)).slice(0,2)]);
@@ -732,13 +738,13 @@ function abcCatch(gi){
 
 /* ================= ÔN TẬP (từ hay sai được hỏi lại trước) ================= */
 function reviewPool(){const ids=Object.keys(S.seen).filter(id=>ITEM[id]);return ids.map(id=>{const a=S.wk[id]||[0,0];return [id,(a[1]+1)/(a[0]+a[1]+2)+Math.random()*.25]}).sort((x,y)=>y[1]-x[1]).map(x=>ITEM[x[0]])}
-function reviewGame(){
+function reviewGame(){RETRY=reviewGame;
  const pool=reviewPool();if(pool.length<6){const [t,g]=nextEn();return runEn(t,g)}
  const order=pool.slice(0,6);
  const nm=screen('review',topBar(dots(6,0))+`<div class="stage"><p class="bubble"></p><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button><div class="choices" id="ch"></div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
  let k=0,first=true,lock=false;
- const q=()=>say(en(order[k].q),order[k].q);
+ const q=()=>order[k]&&say(en(order[k].q),order[k].q);
  $('#spk').addEventListener('click',q);
  async function round(){
   if(!alive(nm))return;const tgt=order[k];
@@ -901,7 +907,7 @@ function dragGame(t){
  bindTop(exitTo);
  const order=sh(t.items);let k=0,first=true,lock=false;
  const line=it=>it.d;
- const q=()=>say(en(line(order[k])),line(order[k]));
+ const q=()=>order[k]&&say(en(line(order[k])),line(order[k]));
  $('#spk').addEventListener('click',q);
  async function round(){
   if(!alive(nm))return;
@@ -974,7 +980,7 @@ function storyMenu(){
  $$('.menu .tile').forEach(b=>b.addEventListener('click',()=>{ting();backTo=storyMenu;storyGame(+b.dataset.i)}));
  say(ins('stories'),insT('stories'));
 }
-function storyGame(si){
+function storyGame(si){RETRY=null;
  const st=STORIES[si];let pg=0;
  const nm=screen('story',topBar(dots(st.pages.length,1))+`<div class="stage"><div class="scene" id="scn"></div><p class="cap" id="cap"></p><div class="srow"><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button><button class="next" id="nx" aria-label="Trang sau">${NEXT}</button></div></div>`);
  bindTop(exitTo);
@@ -990,7 +996,7 @@ function storyGame(si){
  $('#nx').addEventListener('click',()=>{ting();pg++;if(pg<st.pages.length)show();else storyQuiz(si)});
  show();
 }
-function storyQuiz(si){
+function storyQuiz(si){RETRY=()=>storyQuiz(si);
  const st=STORIES[si];const [ans]=st.quiz;const opts=sh(st.quiz);
  const qq='Where is the '+ans[1]+'?';
  const nm=screen('storyq',topBar('')+`<div class="stage"><p class="bubble"></p><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button><div class="choices" id="ch">${opts.map(o=>`<button class="card pop" data-e="${o[0]}" aria-label="${o[1]}"><span class="em">${IMG(o[0])}</span></button>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
@@ -1097,9 +1103,19 @@ const pipLv=()=>{const n=Object.keys(S.badge).length;return n>=6?3:n>=3?2:n>=1?1
 function pipH(){const l=pipLv();return PIP+(l>=1?`<img class="acc a1" src="e/1f9e2.svg" alt="">`:'')+(l>=2?`<img class="acc a2" src="e/1f3c5.svg" alt="">`:'')+(l>=3?`<img class="acc a3" src="e/1f451.svg" alt="">`:'')}
 function starRow(n,big){return `<span class="srow3${big?' big':''}">${[0,1,2].map(i=>i<n?STAR:STAR0).join('')}</span>`}
 function pickSticker(rare){const pool=STK.filter(x=>x.r===(rare?1:0));const fresh=pool.filter(x=>!S.pst[x.id]);const src=fresh.length?fresh:pool;const pk=src[Math.random()*src.length|0];S.pst[pk.id]=(S.pst[pk.id]||0)+1;return [pk.h(),pk.r,pk.id]}
+const PASS=2/3; // đạt khi đúng ngay lần đầu từ 2/3 số câu
+function failScreen(){
+ const f=GS.f,q=GS.q,need=Math.ceil(q*PASS-1e-9),again=RETRY;
+ const nm=screen('fail',topBar('')+`<div class="stage"><p class="bubble"></p><div class="result">${[0,1,2].map(()=>`<span class="rs">${STAR0}</span>`).join('')}</div><div class="plus">${f}/${q}</div><div class="pip">${pipH()}</div><div class="srow">${again?`<button class="next ready" id="again" aria-label="Chơi lại">${REPLAY}</button>`:''}<button class="ib" id="hm" aria-label="Về nhà" style="width:80px;height:80px">${HOME}</button></div></div>`);
+ bindTop();pipAnim('tilt');boop();
+ $('#hm').addEventListener('click',()=>{boop();home()});
+ if(again)$('#again').addEventListener('click',()=>{ting();again()});
+ say([...ins('fail'),...en("Let's try again!")],insT('fail'));
+}
 function reward(key,memMode){
- const tot=GS.ok+GS.bad;let st;
- if(memMode)st=GS.bad<=2?3:GS.bad<=5?2:1;else{const a=tot?GS.ok/tot:1;st=a>=.85?3:a>=.6?2:1}
+ let st;
+ if(memMode||!GS.q)st=memMode?(GS.bad<=2?3:GS.bad<=5?2:1):3;else{const a=GS.f/GS.q;st=a>=.9?3:a>=.75?2:a>=PASS-1e-9?1:0}
+ if(st===0){failScreen();return}
  S.best[key]=Math.max(S.best[key]||0,st);S.stars+=st;
  let dayDone=false;if(fromPath&&key!=='review-x'){fromPath=false;const D=dayPlan();if(D.i<D.plan.length){D.i++;if(D.i===D.plan.length){dayDone=true;S.stars+=5}}}
  save();
@@ -1212,7 +1228,7 @@ function parent(){
  <h3>Giọng Pip hướng dẫn</h3><div class="row"><button class="pb${S.lang==='vi'?' sel':''}" data-l="vi">Tiếng Việt</button><button class="pb${S.lang==='en'?' sel':''}" data-l="en">English</button></div>
  <h3>Tốc độ đọc</h3><div class="row">${[[.8,'Chậm'],[1,'Vừa'],[1.15,'Nhanh']].map(([r,t])=>`<button class="pb${S.rate===r?' sel':''}" data-r="${r}">${t}</button>`).join('')}</div>
  <h3>Mức Toán (chạm để đổi)</h3><div class="row">${[['count','Đếm'],['compare','So sánh'],['pattern','Quy luật'],['add','Cộng'],['sub','Trừ'],['odd','Khác loại'],['shape','Hình/vị trí'],['clock','Xem giờ']].map(([k,n])=>`<button class="pb${S.lv[k]?' sel':''}" data-m="${k}">${n}: ${S.lv[k]?'Nâng cao':'Cơ bản'}</button>`).join('')}</div>
- <div class="row"><button class="pb" id="test">Nghe thử giọng</button><button class="pb red" id="rs">Xoá tiến độ</button><button class="pb sel" id="cl">Đóng</button></div>
+ <div class="row"><button class="pb" id="test">Nghe thử giọng</button><button class="pb red" id="rs">Xoá tiến độ</button><button class="pb sel" id="cl">Đóng</button></div><div id="rsbox" hidden class="row"><input id="rspw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật mã" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #cdd8e2;width:9em"><button class="pb red" id="rsok">Xoá toàn bộ</button><span id="rsmsg" style="color:#b00020;align-self:center"></span></div><p id="rsmsg2" hidden style="color:#1f7a3a">Đã xoá toàn bộ tiến độ.</p>
  <p class="note">Từ tiếng Anh luôn đọc bằng tiếng Anh. Âm phonics do giọng máy đọc nên chỉ gần đúng. Tiến độ lưu trên máy này và trong tài khoản Claude của bạn. Hình minh họa: Twemoji (CC BY 4.0).</p>`;
  pw.classList.add('on');
  pp.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.l;save();parent()}));
@@ -1220,7 +1236,8 @@ function parent(){
  pp.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.m;S.lv[k]=S.lv[k]?0:1;S.run[k]=0;save();parent()}));
  pp.querySelector('#test').addEventListener('click',()=>say([...ins('hello'),...en('This is a cat. Meow!')]));
  pp.querySelector('#cl').addEventListener('click',()=>{pw.classList.remove('on');home(true)});
- const rs=pp.querySelector('#rs');rs.addEventListener('click',()=>{if(rs.dataset.c){const l=S.lang,r=S.rate;S=blank();S.lang=l;S.rate=r;save();parent()}else{rs.dataset.c=1;rs.textContent='Chạm lần nữa để xoá'}});
+ const rs=pp.querySelector('#rs');rs.addEventListener('click',()=>{const box=pp.querySelector('#rsbox');box.hidden=!box.hidden;if(!box.hidden)pp.querySelector('#rspw').focus()});
+ pp.querySelector('#rsok').addEventListener('click',()=>{const pw=pp.querySelector('#rspw'),msg=pp.querySelector('#rsmsg');if(pw.value==='1993'){const l=S.lang,r=S.rate;S=blank();S.lang=l;S.rate=r;save();parent();pp.querySelector('#rsmsg2').hidden=false}else{pw.value='';msg.textContent='Sai mật mã.'}});
 }
 
 /* ================= NÓI THEO (MICRO) ================= */
@@ -1271,11 +1288,12 @@ function speakGame(t){
   if(ok===false){
    tries++;stat('speak',0);wstat(it().id,0);
    if(tries<2){boop();pipAnim('tilt');await say([['Say it again!','en'],[tgt(),'en']],tgt());lock=false;return}
-   pipAnim('jump');await say([['Good try!','en'],[tgt(),'en']],tgt());
+   qFail();pipAnim('jump');await say([['Good try!','en'],[tgt(),'en']],tgt());
    if(!alive(nm))return;next();return;
   }
-  if(ok===null){GS.ok++;const a=S.st.speakE||[0,0];a[0]++;a[1]++;S.st.speakE=a;save()}else{stat('speak',1);wstat(it().id,1)}
-  ting();fireworks();pipAnim('jump');addStar(mic);S.seen[it().id]=1;$('#pc').classList.add('good','wig');
+  addStar(mic);
+  if(ok===null){GS.ok++;GS.q++;GS.f++;const a=S.st.speakE||[0,0];a[0]++;a[1]++;S.st.speakE=a;save()}else{stat('speak',1);wstat(it().id,1)}
+  ting();fireworks();pipAnim('jump');S.seen[it().id]=1;$('#pc').classList.add('good','wig');
   await say([[ok===null?'Great job!':praise(),'en'],[tgt(),'en']],tgt());
   if(!alive(nm))return;next();
  }
@@ -1318,7 +1336,7 @@ function songMenu(){
  $$('.menu .tile').forEach(b=>b.addEventListener('click',()=>{ting();backTo=songMenu;songGame(+b.dataset.i)}));
  say(ins('songs'),insT('songs'));
 }
-function songGame(si){
+function songGame(si){RETRY=null;
  const g=SONGS[si];
  const nm=screen('song',topBar(dots(Math.min(g.lines.length,12),0))+`<div class="stage"><p class="bubble"></p><div class="song-pic" id="sp">${g.abc?BALLS:IMG(g.e)}</div><div class="notes" id="nt"></div><div class="lyr" id="ly"></div><div class="srow"><button class="spk" id="again" aria-label="Hát lại câu này">${SPK}</button><button class="next" id="nx" aria-label="Câu tiếp">${NEXT}</button></div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
