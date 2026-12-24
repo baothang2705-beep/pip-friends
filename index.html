@@ -336,6 +336,7 @@ img{-webkit-touch-callout:none}
 .act-drop .em{animation:aHop .6s ease-in-out 2}
 .obj.bump .em{animation:pulse .5s}
 @keyframes pulse{50%{transform:scale(1.12)}}
+.shctl{display:flex;gap:22px;justify-content:center;flex:none}.shctl .spk{background:#3a86ff}.shctl .spk svg{width:50%}.shctl .spk.nx{background:#4cc96b}
 .hero{position:relative;width:min(70vw,300px);aspect-ratio:16/10;border-radius:26px;border:0;background:linear-gradient(135deg,#ffcf3f,#ff8a3d);box-shadow:0 6px 0 #c9631d;display:grid;place-items:center;padding:12px}
 .hero .em{width:46%;height:auto;display:block}.hero .pov{position:absolute;right:10px;bottom:10px;width:54px;height:54px;border-radius:50%;background:#ff4d4d;display:grid;place-items:center;padding:12px;box-shadow:0 3px 0 #0003;animation:pulse 1.4s infinite}
 .hero.seen .pov{animation:none;background:#4cc96b}
@@ -515,7 +516,7 @@ async function speakTTS(parts,my){
   catch(e){if(e?.code==='not_granted'){TT=null;if(my===sayId)await synth(parts,my)}}}
  else await synth(parts,my)}
 function stopVoice(){try{TT?.stop?.()}catch(e){}try{window.speechSynthesis?.cancel()}catch(e){}try{curFin?.(true);if(AEL&&!AEL.paused)AEL.pause()}catch(e){}}
-function say(parts,bubble){const n=parts.reduce((x,p)=>x+String(p[0]).length,0);return Promise.race([say0(parts,bubble),wait(4000+n*150/(S.rate||1))])}
+function say(parts,bubble){const n=parts.reduce((x,p)=>x+String(p[0]).length,0);return Promise.race([say0(parts,bubble),wait(2500+n*95/(S.rate||1))])}
 async function say0(parts,bubble){
  const my=++sayId;
  if(bubble!==undefined)setBubble(bubble);
@@ -764,40 +765,40 @@ function listenGame(t){
 const SHOWBG={greet:['#ffe7f3','#ffc2df'],feel:['#fff3c4','#ffd98a'],needs:['#e3f6ff','#b8e3f7'],day:['#ffeccf','#ffcf99'],school:['#fff4d6','#e8c08a'],act:['#c9f1ff','#8fd46b'],animals:['#bfe9ff','#8fd46b'],colors:['#f3e8ff','#d6c2ff'],shapes:['#e6fbf3','#a9ead2'],family:['#ffe9e1','#ffc6b3'],body:['#fff0e0','#ffd2a8'],food:['#ffe9c7','#f6c28b'],toys:['#e8f0ff','#bcd0ff'],vehicles:['#bfe9ff','#a9b4bf'],clothes:['#fde7ff','#f2b8ff'],weather:['#cfe8ff','#a6d98a']};
 const SHOWA={greet:'wave',feel:'pulse',needs:'pulse',day:'float',school:'drop',act:'hop',animals:'hop',colors:'spin',shapes:'spin',family:'hop',body:'pulse',food:'drop',toys:'spin',vehicles:'drive',clothes:'swing',weather:'float'};
 function showGame(t){
- const items=t.items.slice();let k=0,busy=false,rep=false;
+ const items=t.items.slice();let k=0,tok=0,finished=false;
  const [c1,c2]=SHOWBG[t.id]||['#cdeeff','#9fdc8a'];const A=SHOWA[t.id]||'drop';
- const nm=screen('show',topBar(dots(6,0))+`<div class="stage"><div class="scene" style="--c1:${c1};--c2:${c2}"><i class="sc1"></i><i class="sc2"></i><p class="bubble sb"></p><button class="obj" id="obj" aria-label="Nghe lại"></button><div class="word" id="wd"></div><div class="pip sp">${pipH()}</div><span class="earI">${IMG('1f442')}</span></div><button class="spk" id="spk" aria-label="Xem lại">${SPK}</button></div>`);
+ const nm=screen('show',topBar(dots(6,0))+`<div class="stage"><div class="scene" style="--c1:${c1};--c2:${c2}"><i class="sc1"></i><i class="sc2"></i><p class="bubble sb"></p><button class="obj" id="obj" aria-label="Nghe lại"></button><div class="word" id="wd"></div><div class="pip sp">${pipH()}</div><span class="earI">${IMG('1f442')}</span></div><div class="shctl"><button class="spk" id="spk" aria-label="Xem lại">${REPLAY}</button><button class="spk nx" id="nx" aria-label="Tiếp">${NEXT}</button></div></div>`);
  bindTop(exitTo);
- $('#spk').addEventListener('click',()=>{rep=true;if(!busy)popS()});
- $('#obj').addEventListener('click',()=>{const it=items[k];if(!it||busy)return;popS();bump();say(en(cap(it.w)+'!'))});
+ const ok=my=>alive(nm)&&my===tok;
  function bump(){const o=$('#obj');if(!o)return;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}
- async function karaoke(s){const b=$('.sb');if(!b)return;const ws=s.split(' ');b.innerHTML=ws.map(w=>`<span>${esc(w)}</span>`).join(' ');const sp=[...b.children];const per=Math.max(260,s.length*80/(S.rate||1)/ws.length);let j=0;const tick=()=>{sp.forEach((x,q)=>x.classList.toggle('on',q===j));j++};tick();const iv=setInterval(()=>{if(j>=ws.length)return clearInterval(iv);tick()},per);await say(en(s));clearInterval(iv);sp.forEach(x=>x.classList.add('on'))}
+ async function karaoke(s,my){const b=$('.sb');if(!b)return;const ws=s.split(' ');b.innerHTML=ws.map(w=>`<span>${esc(w)}</span>`).join(' ');const sp=[...b.children];const per=Math.max(260,s.length*80/(S.rate||1)/ws.length);let j=0;const tick=()=>{sp.forEach((x,q)=>x.classList.toggle('on',q===j));j++};tick();const iv=setInterval(()=>{if(j>=ws.length||!ok(my))return clearInterval(iv);tick()},per);await say(en(s));clearInterval(iv);sp.forEach(x=>x.classList.add('on'))}
  async function play(i){
-  busy=true;const it=items[i];const o=$('#obj'),wd=$('#wd'),sc=$('.scene');
-  o.className='obj';o.innerHTML=`<span class="em">${pic(it)}</span>`;void o.offsetWidth;o.classList.add('in-'+A);wd.innerHTML='';setBubble('');pipAnim('jump');
-  await wait(750);if(!alive(nm))return;
-  await say(en('Look!'),'Look!');if(!alive(nm))return;
-  wd.innerHTML=[...it.w].map((ch,j)=>`<span style="animation-delay:${j*.06}s">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');
+  const my=++tok;k=i;stopVoice();
+  if(i>=items.length){finish();return}
+  const it=items[i];setDots(6,i);S.seen[it.id]=1;srsAdd(it.id);
+  const o=$('#obj'),wd=$('#wd'),sc=$('.scene');sc.classList.remove('ear');
+  o.className='obj';o.innerHTML=`<span class="em">${pic(it)}</span>`;void o.offsetWidth;o.classList.add('in-'+A);
+  wd.innerHTML=[...it.w].map((ch,j)=>`<span style="animation-delay:${.5+j*.06}s">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');
+  setBubble(cap(it.w)+'!');pipAnim('jump');
+  await wait(500);if(!ok(my))return;
   o.classList.add('act-'+A);
-  await say(en(cap(it.w)+'!'),cap(it.w)+'!');if(!alive(nm))return;
-  if(it.x){bump();await say(en(it.x),it.x);if(!alive(nm))return}
-  await karaoke(it.s);if(!alive(nm))return;
-  await say(en('Say it with me!'),'Say it with me!');if(!alive(nm))return;
-  bump();await say(en(cap(it.w)+'!'),cap(it.w)+'!');if(!alive(nm))return;
-  sc.classList.add('ear');await wait(2300);if(!alive(nm))return;sc.classList.remove('ear');
-  busy=false;
+  await say(en(cap(it.w)+'!'),cap(it.w)+'!');if(!ok(my))return;
+  if(it.x){bump();await say(en(it.x),it.x);if(!ok(my))return}
+  await karaoke(it.s,my);if(!ok(my))return;
+  await say(en('Say it with me!'),'Say it with me!');if(!ok(my))return;
+  bump();await say(en(cap(it.w)+'!'),cap(it.w)+'!');if(!ok(my))return;
+  sc.classList.add('ear');await wait(1800);if(!ok(my))return;sc.classList.remove('ear');
+  play(i+1);
  }
- (async()=>{
-  await say(ins('show'),insT('show'));
-  for(k=0;k<items.length;k++){
-   if(!alive(nm))return;setDots(6,k);S.seen[items[k].id]=1;srsAdd(items[k].id);rep=false;
-   await play(k);if(!alive(nm))return;
-   if(rep){rep=false;k--}
-  }
+ async function finish(){if(finished)return;finished=true;const my=++tok;
   setDots(6,6);doneEn(t,'show');confetti(40);fanfare();pipAnim('jump');
-  await say(ins('showDone'),insT('showDone'));if(!alive(nm))return;
-  giftGame(t);
- })();
+  await say(ins('showDone'),insT('showDone'));if(!alive(nm))return;giftGame(t)}
+ $('#spk').addEventListener('click',()=>{popS();play(k)});
+ $('#nx').addEventListener('click',()=>{popS();play(k+1)});
+ $('#obj').addEventListener('click',()=>{const it=items[k];if(!it)return;popS();bump();say(en(cap(it.w)+'!'))});
+ {const o=$('#obj');o.innerHTML=`<span class="em">${pic(items[0])}</span>`;o.classList.add('in-'+A)}
+ say(ins('show'),insT('show')).then(()=>{if(alive(nm)&&tok===0)play(0)});
+ setTimeout(()=>{if(alive(nm)&&tok===0)play(0)},7000);
 }
 
 /* ================= TIẾNG ANH: LÁI MÁY BAY ================= */
