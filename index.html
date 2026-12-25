@@ -584,6 +584,41 @@ body[data-scr=fly] .sky .lane{border-top-color:#ffffff55}
 body[data-scr=clean] .room{flex:1}
 body[data-scr=bath] .tub{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+
+body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe7c7 0,#fff8ef 70%) #fff8ef}
+.gh{padding:max(10px,env(safe-area-inset-top)) 16px 20px;max-width:760px;margin:0 auto;color:#2b2d5c;overflow-y:auto;height:100%;-webkit-overflow-scrolling:touch}
+.gh-hd{display:flex;align-items:center;gap:8px;padding-top:6px}
+.gh-av,.gh-ib{position:relative;width:50px;height:50px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 4px 14px #f0a85a33;padding:0;flex:none}
+.gh-av img{width:42px}.gh-ib img,.gh-ib svg{width:28px;height:28px}
+.gh-ib .badge{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff5d8f}
+.gh-logo{font-weight:800;font-size:25px;line-height:1;flex:1;white-space:nowrap}.gh-logo b{color:#ff8a1f}
+.gh-pill{display:flex;align-items:center;gap:5px;background:#fff;border-radius:30px;padding:6px 12px 6px 8px;font-weight:800;font-size:20px;box-shadow:0 4px 14px #f0a85a33}.gh-pill svg,.gh-pill img{width:24px;height:24px}
+.gh-prog{margin:14px 0 0;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:9px 12px;box-shadow:0 4px 14px #f0a85a22}
+.gh-bar{flex:1;height:12px;border-radius:8px;background:#f3e6d6;overflow:hidden}.gh-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ffc83d,#ff8a1f)}
+.gh-prog>span{font-weight:800;font-size:15px;color:#b07a3e}.gh-gift svg{width:30px;height:30px;display:block}
+.gh-h{font-size:21px;margin:20px 4px 10px;font-weight:800;color:#2b2d5c}
+.gh-cd{position:relative;display:block;width:100%;border:0;padding:0;border-radius:24px;overflow:hidden;background-size:cover;box-shadow:0 8px 20px #b0703c33;height:170px;font:inherit;text-align:left;transition:scale .15s}
+.gh-cd:active,.gh-tp:active{scale:.96}
+.gh-hero{height:clamp(200px,52vw,300px);border-radius:28px}
+.gh-cd:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0007)}
+.gh-sp{position:absolute;z-index:1;filter:drop-shadow(0 6px 8px #0004)}
+.gh-lbl{position:absolute;left:16px;bottom:12px;z-index:2;color:#fff;font-weight:800;font-size:21px;text-shadow:0 2px 6px #0006;line-height:1.05}
+.gh-hero .gh-lbl{font-size:27px}.gh-lbl small{display:block;font-size:14px;font-weight:700;opacity:.9}
+.gh-st{position:absolute;left:12px;top:10px;z-index:2;background:#fffe;border-radius:20px;padding:3px 7px;display:flex;gap:1px}.gh-st svg{width:18px;height:18px}
+.gh-play{position:absolute;right:14px;top:12px;z-index:2;width:48px;height:48px;border-radius:50%;background:#ff8a1f;display:grid;place-items:center;box-shadow:0 4px 0 #d9650a}
+.gh-play:before{content:"";border-left:16px solid #fff;border-top:10px solid #0000;border-bottom:10px solid #0000;margin-left:4px}
+.gh-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gh-soon,.gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.gh-grid{margin-top:0}
+.gh-sn,.gh-tp{position:relative;background:#fff;border:0;border-radius:20px;padding:12px 4px 9px;text-align:center;font:800 14px/1.2 "Baloo 2",system-ui;box-shadow:0 4px 14px #f0a85a22;color:#2b2d5c;display:flex;flex-direction:column;align-items:center;gap:5px;transition:scale .15s}
+.gh-sn{color:#8a7a9a}
+.gh-c{width:62px;height:62px;border-radius:20px;display:grid;place-items:center}.gh-sn .gh-c{border-radius:50%}
+.gh-c img,.gh-c svg,.gh-c .duo{width:42px;height:42px}.gh-sn .gh-c img{opacity:.85}
+.gh-tl{font-size:15px}
+.gh-new{position:absolute;top:-7px;right:-4px;background:#ff5d8f;color:#fff;font-size:11px;border-radius:10px;padding:1px 7px}
+.gh-num{position:absolute;top:-6px;right:-4px;background:#ff5d8f;color:#fff;font-size:13px;border-radius:12px;padding:1px 8px}
+.gh-dots{display:flex;gap:3px}.gh-dots i{width:7px;height:7px;border-radius:50%;background:#eadfce}.gh-dots i.on{background:#3ccf7e}
+.gh-med{position:absolute;top:4px;right:6px;width:22px}
+@media(min-width:700px){.gh-grid{grid-template-columns:repeat(4,1fr)}.gh-cd{height:230px}.gh-hero{height:320px}.gh-c{width:76px;height:76px}.gh-c img,.gh-c svg{width:52px;height:52px}}
 </style>
 </head>
 <body>
@@ -891,7 +926,35 @@ function playToday(){greeted=true;const D=dayPlan();if(D.i<D.plan.length){runSta
 function doneEn(t,g){S.tp[t.id]={...(S.tp[t.id]||{}),[g]:1};if(g==='gift')S.best[t.id+'-gift']=3;S.plays++;save();claimBadge(t)}
 
 /* ================= MÀN NHÀ ================= */
+function gamesHome(silent){fromPath=false;
+ const A=[];const act=f=>(A.push(f),A.length-1);const go=fn=>()=>{backTo=home;fn()};
+ const st=k=>{const n=S.best[k]||0;return n?`<span class="gh-st">${STAR.repeat(n)}</span>`:''};
+ const TC=['#fff0c7','#ffe0ea','#dff0ff','#e5f8e0','#ffe6d6','#ece4ff','#dff7f4','#fde2ff'];
+ const big=(k,label,sub,bg,pos,sp,spSt,cls)=>`<button class="gh-cd ${cls}" data-a="${act(go(()=>runChore(k)))}" style="background-image:url(g/${bg}.webp);background-position:${pos}" aria-label="${esc(label)}">${st('ch-'+k)}${cls==='gh-hero'?'<span class="gh-play"></span>':''}<img class="gh-sp" src="g/${sp}.webp" style="${spSt}" alt=""><span class="gh-lbl">${sub?`<small>${sub}</small>`:''}${label}</span></button>`;
+ const soon=(e,c,l)=>`<div class="gh-sn"><span class="gh-new">Sắp có</span><span class="gh-c" style="background:${c}">${IMG(e)}</span>${l}</div>`;
+ const tile=(i,t)=>{const p=S.tp[t.id]||{},G=EGT(t);return `<button class="gh-tp" data-a="${act(()=>topicMenu(t))}" aria-label="${esc(t.vi)}"><span class="gh-c" style="background:${TC[i%TC.length]}">${pic(t.icon||t.items[0])}</span><span class="gh-tl">${esc(t.vi)}</span><span class="gh-dots">${G.map(g=>`<i${p[g]?' class="on"':''}></i>`).join('')}</span>${S.badge[t.id]?'<img class="gh-med" src="e/1f3c5.svg" alt="">':''}</button>`};
+ const due=srsDue().length;
+ const html=`<div class="gh"><div class="gh-hd"><button class="gh-av" id="gear" aria-label="Góc phụ huynh (giữ 1,5 giây)"><img src="g/pug.webp" alt=""><span class="ring"></span></button><div class="gh-logo">Pip <b>Games</b></div><button class="gh-ib" id="tH" aria-label="Nhà của Pip">${IMG('1f3e0')}</button><button class="gh-ib" id="tB" aria-label="Sổ sticker">${BOOK}${Object.keys(S.pst).length?'<span class="badge"></span>':''}</button><div class="gh-pill">${STAR}<span id="sc">${wallet()}</span></div></div>
+ <div class="gh-prog"><div class="gh-bar"><i style="width:${Math.min(100,(S.stars-S.ms*MS)/MS*100)}%"></i></div><span>${Math.max(0,S.stars-S.ms*MS)}/${MS}</span><span class="gh-gift">${giftSvg('#ffd23f','#ff6b6b',0)}</span></div>
+ <p class="bubble" style="display:none"></p>
+ <h2 class="gh-h">Việc nhà</h2>
+ ${big('cook','Làm bánh kếp','Nấu ăn','bg-kitchen','50% 38%','pancakes','width:min(46%,260px);right:2%;bottom:9%','gh-hero')}
+ <div class="gh-row">${big('bath','Tắm cho heo','','bg-bath','50% 55%','pig','width:66%;right:0;bottom:15%','')}${big('clean','Dọn phòng','','bg-living','50% 22%','broom','width:46%;right:4%;bottom:12%;rotate:18deg','')}</div>
+ <div class="gh-soon">${soon('1f6cf','#e5e3ff','Đi ngủ')}${soon('1f37d','#dff4ff','Rửa bát')}${soon('1f9fa','#e3f8e6','Giặt đồ')}</div>
+ <h2 class="gh-h">Học theo chủ đề</h2>
+ <div class="gh-grid">${TOPICS.map((t,i)=>tile(i,t)).join('')}</div>
+ <h2 class="gh-h">Chơi thêm</h2>
+ <div class="gh-grid"><button class="gh-tp" data-a="${act(go(()=>abcGame(Math.min(S.abc,ABCG.length-1))))}"><span class="gh-c" style="background:#fff0c7">${IMG('1f388')}</span><span class="gh-tl">Bắt chữ cái</span></button><button class="gh-tp" data-a="${act(go(()=>reviewGame()))}"><span class="gh-c" style="background:#ffe0ea">${IMG('1f501')}</span><span class="gh-tl">Ôn từ đã học</span>${due?`<span class="gh-num">${due}</span>`:''}</button></div>
+ <div style="height:30px"></div></div>`;
+ screen('home',html);
+ $$('[data-a]').forEach(b=>b.addEventListener('click',()=>{ting();A[+b.dataset.a]()}));
+ $('#tB').addEventListener('click',()=>{ting();book()});
+ $('#tH').addEventListener('click',()=>{ting();house()});
+ holdGear($('#gear'));
+ if(!silent&&greeted)say(ins('back'));
+}
 function home(silent){fromPath=false;
+ if(window.GAMES_ONLY)return gamesHome(silent);
  const MV={count:'Đếm số',compare:'Nhiều hơn',pattern:'Quy luật',add:'Phép cộng',sub:'Phép trừ',odd:'Khác loại',shape:'Hình khối',clock:'Xem giờ'};
  const SGV={twinkle:'Ngôi sao nhỏ',abc:'Bài hát ABC',mary:'Chú cừu nhỏ',row:'Chèo thuyền',farm:'Nông trại',bday:'Sinh nhật'};
  const STV={pets:'Thú cưng',rain:'Trời mưa',lunch:'Bữa trưa',cars:'Xe cộ',family:'Gia đình'};
