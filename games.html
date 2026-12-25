@@ -599,7 +599,7 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .gh-h{font-size:21px;margin:20px 4px 10px;font-weight:800;color:#2b2d5c}
 .gh-cd{position:relative;display:block;width:100%;border:0;padding:0;border-radius:24px;overflow:hidden;background-size:cover;box-shadow:0 8px 20px #b0703c33;height:170px;font:inherit;text-align:left;transition:scale .15s}
 .gh-cd:active,.gh-tp:active{scale:.96}
-.gh-hero{height:clamp(200px,52vw,300px);border-radius:28px}
+.gh-wide{height:clamp(170px,44vw,260px)}.gh-hero{height:clamp(200px,52vw,300px);border-radius:28px}
 .gh-cd:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0007)}
 .gh-sp{position:absolute;z-index:1;filter:drop-shadow(0 6px 8px #0004)}
 .gh-lbl{position:absolute;left:16px;bottom:12px;z-index:2;color:#fff;font-weight:800;font-size:21px;text-shadow:0 2px 6px #0006;line-height:1.05}
@@ -619,6 +619,15 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .gh-dots{display:flex;gap:3px}.gh-dots i{width:7px;height:7px;border-radius:50%;background:#eadfce}.gh-dots i.on{background:#3ccf7e}
 .gh-med{position:absolute;top:4px;right:6px;width:22px}
 @media(min-width:700px){.gh-grid{grid-template-columns:repeat(4,1fr)}.gh-cd{height:230px}.gh-hero{height:320px}.gh-c{width:76px;height:76px}.gh-c img,.gh-c svg{width:52px;height:52px}}
+
+.awstream{position:absolute;z-index:5;translate:-50% 0;height:0;background:linear-gradient(90deg,#8fd3ff,#e8f8ff 45%,#8fd3ff);border-radius:0 0 50% 50%;opacity:.85;transition:height .45s ease-in}
+.awspin{animation:awspin .7s linear infinite}@keyframes awspin{to{rotate:360deg}}
+.awshake{animation:awshake .12s linear infinite}@keyframes awshake{50%{translate:1.5px 0}}
+.awlit{position:absolute;translate:-50% -50%;border-radius:4px;background:#7dffb0;box-shadow:0 0 12px #7dffb0;z-index:3;animation:cuePulse 1s infinite}
+.awpaste{position:absolute;translate:-50% -50%;border-radius:40%;background:linear-gradient(#fff,#bfe6ff);box-shadow:0 0 0 2px #8ac8f0}
+.awdark{position:absolute;background:#0b1240;opacity:0;transition:opacity .8s;z-index:6;pointer-events:none}.aw .awzzz{z-index:12}
+.awzzz{position:absolute;z-index:8;color:#fff;font:800 34px "Baloo 2";text-shadow:0 2px 8px #000a;white-space:nowrap;animation:awzzz 2.4s ease-in-out infinite}@keyframes awzzz{50%{translate:10px -14px;opacity:.6}}
+.awin{animation:awin .5s ease-out}@keyframes awin{from{opacity:0;translate:-50% -56%}}
 </style>
 </head>
 <body>
@@ -940,7 +949,8 @@ function gamesHome(silent){fromPath=false;
  <h2 class="gh-h">Việc nhà</h2>
  ${big('cook','Làm bánh kếp','Nấu ăn','bg-kitchen','50% 38%','pancakes','width:min(46%,260px);right:2%;bottom:9%','gh-hero')}
  <div class="gh-row">${big('bath','Tắm cho heo','','bg-bath','50% 55%','pig','width:66%;right:0;bottom:15%','')}${big('clean','Dọn phòng','','bg-living','50% 22%','broom','width:46%;right:4%;bottom:12%;rotate:18deg','')}</div>
- <div class="gh-soon">${soon('1f6cf','#e5e3ff','Đi ngủ')}${soon('1f37d','#dff4ff','Rửa bát')}${soon('1f9fa','#e3f8e6','Giặt đồ')}</div>
+ <div class="gh-row">${big('wash','Giặt quần áo','','bg-laundry','50% 40%','w-basket-full','width:62%;right:2%;bottom:14%','')}${big('dish','Rửa bát','','bg-dish','50% 50%','d-plate-dirty','width:60%;right:4%;bottom:16%','')}</div>
+ <div style="margin-top:12px">${big('bed','Đi ngủ','','bg-bedroom','50% 34%','b-pug-sleep','width:min(44%,300px);right:5%;bottom:12%','gh-wide')}</div>
  <h2 class="gh-h">Học theo chủ đề</h2>
  <div class="gh-grid">${TOPICS.map((t,i)=>tile(i,t)).join('')}</div>
  <h2 class="gh-h">Chơi thêm</h2>
@@ -1441,7 +1451,117 @@ function choreMenu(){
  $$('.chm .tile').forEach(b=>b.addEventListener('click',()=>{ting();backTo=choreMenu;runChore(b.dataset.c)}));
  say(ins('chores'),insT('chores'));
 }
-function runChore(c){greeted=true;RETRY=()=>runChore(c);({cook:cookArt,clean:cleanArt,bath:bathArt})[c]()}
+/* ---------- GIẶT QUẦN ÁO ---------- */
+const SBI=n=>`<img src="${GI(n)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
+function washArt(){
+ RETRY=()=>washArt();
+ const ST=['basket','pick','carry','open','load','soap','close','start','spin','unload','hang'];
+ const icons=[SBI('w-basket'),SBI('w-shirt-dirty'),SBI('w-basket-full'),SBI('w-door-open'),SBI('w-drum'),SBI('w-detergent'),IMG('1f6aa'),IMG('1f518'),SBI('w-drum'),SBI('w-basket-full'),SBI('w-peg')];
+ const S=artStage(0,'wash','bg-bedroom',941/1672),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);
+ const CL=[['shirt','T-shirt',20,72,22,-12],['jeans','jeans',80,72,19,10],['socks','socks',17,90,12,-20],['dress','dress',83,90,17,14],['towel','towel',50,93,15,6]];
+ const KW={shirt:7,jeans:5.4,socks:3.8,dress:6,towel:5.6};
+ (async()=>{
+  const items={};for(const [k,,x,y,w,r] of CL){const e=S.put('w-'+k+'-dirty',x,y,w);e.style.rotate=r+'deg';items[k]=e}
+  let basket=S.put('w-basket',50,63,24);
+  await S1('Oh no! The clothes are on the floor!');if(!ok())return;await S1("Let's do the laundry!");if(!ok())return;
+  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
+   if(t==='basket'){await S1('Take the basket!');if(!ok())return;await S.tap(basket,true);if(!ok())return;popS();await S.move(basket,50,80,30,600)}
+   else if(t==='pick'){let left=CL.map(c=>c[0]).sort(()=>Math.random()-.5);
+    while(left.length){const k2=left[0],nmw=CL.find(c=>c[0]===k2)[1],L=`Put the ${nmw} in the basket!`;await S1(L);if(!ok())return;
+     if(!await artChoose(S,nm,items[k2],left.map(w=>items[w]),L,'wash'))return;popS();items[k2].style.zIndex=5;await S.move(items[k2],50,77,6,600);items[k2].remove();left.shift();S.swap(basket,'w-basket-full');basket.classList.remove('pop');void basket.offsetWidth;basket.classList.add('pop');if(left.length){await S1(praise());if(!ok())return}}}
+   else if(t==='carry'){await S1('Carry the basket to the washing machine!');if(!ok())return;await S.tap(basket,true);if(!ok())return;popS();await S.move(basket,125,80,30,800);
+    await S.scene('bg-laundry',756/1344);if(!ok())return;basket=S.put('w-basket-full',-20,82,34);await S.move(basket,72,82,34,800);await S1('This is the washing machine!');if(!ok())return;await S.zoom(25,51,2.2,900);await S.scene('bg-washer',756/1344);if(!ok())return;
+    S.door=S.hot(17,34,66,34);basket=S.put('w-basket-full',50,90,38);S.det=S.put('w-detergent',88,80,15);continue}
+   else if(t==='open'){await S1('Open the door!');if(!ok())return;await S.tap(S.door,true);if(!ok())return;popS();S.dopen=S.put('w-door-open',12,51,40);S.dopen.classList.add('pop')}
+   else if(t==='load'){await S1('Put the clothes in!');if(!ok())return;await S.tap(basket,true);if(!ok())return;
+    for(const [c] of CL){const e=S.put('w-'+c+'-dirty',50,86,14);e.style.zIndex=6;await S.move(e,50,52,7,380);e.remove();popS()}
+    S.swap(basket,'w-basket');S.drum=S.put('w-drum',50,50.6,52);S.drum.style.zIndex=3;S.dopen.style.zIndex=4}
+   else if(t==='soap'){await S1('Add the soap!');if(!ok())return;await S.tap(S.det,true);if(!ok())return;popS();S.det.style.zIndex=8;await S.move(S.det,30,20,14,600);S.det.classList.add('tilt');await wait(900);S.det.classList.remove('tilt');await S.move(S.det,88,80,15,500)}
+   else if(t==='close'){await S1('Close the door!');if(!ok())return;await S.tap([S.dopen,S.door],true);if(!ok())return;popS();S.dopen.remove()}
+   else if(t==='start'){await S1('Press the start button!');if(!ok())return;const b=S.hot(76,17,16,13);await S.tap(b,true);if(!ok())return;b.remove();ting();S.lit=S.div('awlit',70.9,24,9,3.2)}
+   else if(t==='spin'){S.drum.classList.add('awspin');S.as.classList.add('awshake');await S1('Swish, swish, swish!');if(!ok())return;await wait(1500);await S1('Round and round!');if(!ok())return;await wait(1200);
+    S.drum.classList.remove('awspin');S.as.classList.remove('awshake');for(let i=0;i<3;i++){ting();await wait(280)}await S1('Beep, beep! The clothes are clean!');if(!ok())return;continue}
+   else if(t==='unload'){await S1('Open the door and take out the clothes!');if(!ok())return;await S.tap(S.door,true);if(!ok())return;popS();S.dopen=S.put('w-door-open',12,51,40);S.drum.remove();
+    for(const [c] of CL){const e=S.put('w-'+c,50,52,7);e.style.zIndex=6;await S.move(e,50,88,12,380);e.remove();popS()}S.swap(basket,'w-basket-full');S.lit&&S.lit.remove()}
+   else if(t==='hang'){await S1("Let's hang the clothes outside!");if(!ok())return;await S.tap(basket,true);if(!ok())return;popS();await S.move(basket,50,130,38,600);
+    await S.scene('bg-laundry',756/1344);if(!ok())return;await S.zoom(70,30,2.1,900);if(!ok())return;
+    const bk=S.put('w-basket-full',70,46,14);const X=[57.5,64,70.5,77,83.5];
+    for(let i=0;i<CL.length;i++){const [c,nmw]=CL[i];await S1(`Hang the ${nmw}!`);if(!ok())return;const e=S.put('w-'+c,70,43,4);e.style.zIndex=6;await S.tap(e,true);if(!ok())return;popS();
+     const im=e;await S.move(im,X[i],26.6+KW[c]*0.45,KW[c],550);const pg=S.put('w-peg',X[i],26.4,1.3);pg.style.zIndex=7;ting()}
+    S.swap(bk,'w-basket')}
+   ting();if(k<ST.length-1&&!['pick','spin'].includes(t)){await say([[praise(),'en']],praise());if(!ok())return}}
+  stepBarI(icons,ST.length);sparkle(innerWidth/2,innerHeight*.4,16);confetti(60);fanfare();fireworks(4);
+  await S1('All done! The clothes are clean!');if(!ok())return;await S1('Great job!');if(!ok())return;await wait(400);S.done();reward('ch-wash');
+ })();
+}
+/* ---------- RỬA BÁT ---------- */
+function dishArt(){
+ RETRY=()=>dishArt();
+ const D=[['plate','plate',27,50,25,'d-plate'],['bowl','bowl',39,56,19,'d-bowl'],['cup','cup',18,58,13,'d-cup'],['spoon','spoon',40,46,7,'d-spoon']];
+ const RK={plate:[86,64,18],bowl:[84,71,15],cup:[90,74,10],spoon:[78,65,6]};
+ const ST=['water','soap','plate','bowl','cup','spoon','off'];
+ const icons=[IMG('1f6b0'),SBI('d-soap'),SBI('d-plate'),SBI('d-bowl'),SBI('d-cup'),SBI('d-spoon'),IMG('1f6b0')];
+ const S=artStage(0,'dish','bg-dish',756/1344),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);
+ const lever=S.hot(62,37,13,9);
+ const dirty={},clean={};for(const [k,,x,y,w] of D){dirty[k]=S.put('d-'+k+'-dirty',x,y,w);clean[k]=S.put('d-'+k,x,y,w);clean[k].style.opacity=0;clean[k].style.pointerEvents='none'}
+ const soap=S.put('d-soap',11,40,10),sponge=S.put('d-sponge',85,47,15);
+ const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};let bubbles=[];let stream=null;
+ const both=(k,x,y,w,ms)=>Promise.all([S.move(dirty[k],x,y,w,ms),S.move(clean[k],x,y,w,ms)]);
+ (async()=>{
+  await S1('Look! Lots of dirty dishes!');if(!ok())return;await S1("Let's wash the dishes!");if(!ok())return;
+  let left=D.map(d=>d[0]);
+  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
+   if(t==='water'){await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();stream=S.div('awstream',46.4,37.6,2.4,0);void stream.offsetWidth;stream.style.height='16%';await wait(500)}
+   else if(t==='soap'){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=8;await S.move(soap,85,36,10,600);soap.classList.add('tilt');await wait(700);for(let i=0;i<4;i++)bubbles.push(B(80+Math.random()*10,44+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,11,40,10,500);await S.zoom(33,52,1.8,900);if(!ok())return}
+   else if(t==='off'){await S.zoom(50,50,1,800);await S1('Turn off the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();stream.style.height='0%';await wait(400);stream.remove()}
+   else{const k2=left[Math.floor(Math.random()*left.length)],L=`Wash the ${k2}!`;await S1(L);if(!ok())return;
+    if(!await artChoose(S,nm,dirty[k2],left.map(w=>dirty[w]),L,'dish'))return;popS();left=left.filter(w=>w!==k2);
+    const w0=D.find(d=>d[0]===k2)[4];dirty[k2].style.zIndex=clean[k2].style.zIndex=6;await both(k2,30,50,Math.min(30,w0*1.5),600);
+    await S1('Scrub, scrub, scrub!');if(!ok())return;const h=S.hot(14,40,34,22);let n=0;
+    await rubZone(h,'',{nm,img:GI('d-sponge'),size:Math.min(190,innerWidth*.34),onMove:()=>{n++;if(bubbles.length<30&&n%2)bubbles.push(B(20+Math.random()*20,44+Math.random()*12,2+Math.random()*2.5));const f=Math.min(1,n/20);clean[k2].style.opacity=f;dirty[k2].style.opacity=1-f},check:()=>n>=20});h.remove();if(!ok())return;
+    await S1('Rinse it!');if(!ok())return;const sh=S.hot(41,36,11,22);await S.tap(sh,true);if(!ok())return;sh.remove();popS();await both(k2,46.4,52,Math.min(30,w0*1.5)*.85,500);
+    for(const b of bubbles){b.classList.add('pop');await wait(30)}await wait(300);bubbles.forEach(b=>b.remove());bubbles=[];
+    const [rx,ry,rw]=RK[k2];await both(k2,rx,ry,rw,700);dirty[k2].remove();sparkle(innerWidth*.8,innerHeight*.6,5)}
+   ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
+  stepBarI(icons,ST.length);sparkle(innerWidth*.8,innerHeight*.62,16);confetti(60);fanfare();fireworks(4);
+  await S1('The dishes are clean!');if(!ok())return;await S1('Great job!');if(!ok())return;await wait(400);S.done();reward('ch-dish');
+ })();
+}
+/* ---------- ĐI NGỦ ---------- */
+function bedArt(){
+ RETRY=()=>bedArt();
+ const ST=['pj','teeth','read','bed','teddy','cover','lamp'];
+ const icons=[SBI('b-pajamas'),SBI('b-brush'),SBI('b-book'),IMG('1f6cf'),SBI('b-teddy'),SBI('b-blanket'),SBI('b-lamp')];
+ const S=artStage(0,'bed','bg-bedroom',941/1672),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);
+ let lamp,book,pug,teddy,pj;
+ const room=pn=>{lamp=S.put('b-lamp',80,35.4,23);book=S.put('b-book',68.6,40.6,12);teddy=S.put('b-teddy',84,84,16);pug=S.put(pn,52,78,30)};
+ const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};
+ (async()=>{
+  room('b-pug-yawn');pj=S.put('b-pajamas',18,84,22);pug.style.left='-20%';pug.classList.add('walk');await S.move(pug,52,78,30,1400);pug.classList.remove('walk');
+  await S1('Yawn! The puppy is sleepy.');if(!ok())return;await S1("It's time for bed!");if(!ok())return;
+  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
+   if(t==='pj'){const L='Put on the pyjamas!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,pj,[pj,teddy],L,'bed'))return;popS();pj.style.zIndex=6;await S.move(pj,52,80,14,600);pj.remove();S.swap(pug,'b-pug-pj');pug.classList.add('pop');await wait(300)}
+   else if(t==='teeth'){await S1("Let's brush your teeth!");if(!ok())return;await S.tap(pug,true);if(!ok())return;popS();pug.classList.add('walk');await S.move(pug,130,78,30,800);
+    await S.scene('bg-bsink',941/1670);if(!ok())return;
+    const p2=S.put('b-pug-pj',58,68,42),brush=S.put('b-brush',40,45,17),paste=S.put('b-paste',72,46,15),cup=S.put('b-cup',85,58,11);
+    const L='Take the toothbrush!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,brush,[brush,paste,cup],L,'bed'))return;popS();brush.style.zIndex=6;await S.move(brush,36,56,20,600);
+    await S1('Put on the toothpaste!');if(!ok())return;await S.tap(paste,true);if(!ok())return;popS();paste.style.zIndex=7;await S.move(paste,39,50,14,600);paste.classList.add('tilt');await wait(600);const blob=S.div('awpaste',31,54.5,5,1.6);blob.style.zIndex=7;paste.classList.remove('tilt');await S.move(paste,72,46,15,500);
+    await S.zoom(58,62,1.6,800);if(!ok())return;await S1('Brush, brush, brush!');if(!ok())return;brush.style.opacity=0;blob.remove();
+    const h=S.hot(44,56,28,14);let n=0,foam=[];await rubZone(h,'',{nm,img:GI('b-brush'),size:Math.min(220,innerWidth*.4),anchor:[.85,.5],onMove:()=>{n++;if(foam.length<14&&n%2)foam.push(B(52+Math.random()*12,63+Math.random()*4,1.6+Math.random()*1.6));p2.classList.toggle('wig',n%2===0)},check:()=>n>=20});h.remove();if(!ok())return;
+    await S1('Rinse with water!');if(!ok())return;await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=8;await S.move(cup,62,64,10,600);for(const b of foam){b.classList.add('pop');await wait(40)}await wait(300);foam.forEach(b=>b.remove());await S.move(cup,85,58,11,500);
+    await S1('Clean teeth!');if(!ok())return;await S.scene('bg-bedroom',941/1672);if(!ok())return;room('b-pug-pj');pug.style.left='120%';pug.classList.add('walk');await S.move(pug,52,78,30,900);pug.classList.remove('walk')}
+   else if(t==='read'){await S1("Let's read a book!");if(!ok())return;await S.tap(book,true);if(!ok())return;popS();const bo=S.put('b-book-open',50,55,74);bo.style.zIndex=9;bo.classList.add('pop');
+    await S1('Once upon a time, there was a little puppy.');if(!ok())return;await S1('The end!');if(!ok())return;bo.classList.add('gone');await wait(400);bo.remove()}
+   else if(t==='bed'){await S1('Get into bed!');if(!ok())return;await S.tap(pug,true);if(!ok())return;popS();pug.style.zIndex=3;await S.move(pug,24,36,20,800);teddy.style.zIndex=3;S.move(teddy,50,60,14,700);await S.zoom(38,47,1.35,800)}
+   else if(t==='teddy'){const L='Take the teddy bear!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,teddy,[teddy,book],L,'bed'))return;popS();teddy.style.zIndex=3;await S.move(teddy,42,40,11,700)}
+   else if(t==='cover'){await S1('Tuck in the blanket!');if(!ok())return;const h=S.hot(2,41,50,13);await S.tap(h,true);if(!ok())return;h.remove();popS();S.swap(pug,'b-pug-sleep');S.move(pug,26,40.5,30,400);const cv=S.put('b-cover',27.63,47.28,55.26);cv.style.zIndex=4;cv.classList.add('awin');await wait(500)}
+   else if(t==='lamp'){await S.zoom(50,50,1,700);await S1('Turn off the lamp!');if(!ok())return;await S.tap(lamp,true);if(!ok())return;popS();lamp.remove();const dk=document.createElement('div');dk.className='awdark';Object.assign(dk.style,{inset:0});S.as.parentNode.appendChild(dk);void dk.offsetWidth;dk.style.opacity=.55;await wait(700)}
+   ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
+  stepBarI(icons,ST.length);const z=S.div('awzzz',36,30,0,0);z.textContent='z Z z';z.style.zIndex=12;sparkle(innerWidth*.6,innerHeight*.2,10);fanfare();
+  await S1('Good night, puppy!');if(!ok())return;await S1('Sweet dreams!');if(!ok())return;await wait(600);S.done();reward('ch-bed');
+ })();
+}
+function runChore(c){greeted=true;RETRY=()=>runChore(c);({cook:cookArt,clean:cleanArt,bath:bathArt,wash:washArt,dish:dishArt,bed:bedArt})[c]()}
 /* ===== Trò nhập vai tranh vẽ 2D (ảnh do phụ huynh tạo) ===== */
 const GI=n=>`g/${n}.webp`;
 function artStage(nm,scr,bg,ar,crop){
@@ -1458,6 +1578,7 @@ function artStage(nm,scr,bg,ar,crop){
   tap(els,pulse){const L=Array.isArray(els)?els:[els];if(pulse)L.forEach(e=>e.classList.add('cue'));return new Promise(res=>{const hs=L.map(e=>{const h=ev=>{ev.preventDefault();ev.stopPropagation();L.forEach((x,i)=>{x.removeEventListener('pointerdown',hs[i]);x.classList.remove('cue')});res(e)};e.addEventListener('pointerdown',h);return h})})},
   fx(x,y,html,cls){const e=S.div('afx '+(cls||''),x,y,0,0);e.innerHTML=html||'';return e},
   zoom(cx,cy,sc,ms=900){S.z=sc;const w=as.offsetWidth,h=as.offsetHeight,VW=aw.clientWidth,VH=aw.clientHeight,cl=(v,m)=>Math.max(-m,Math.min(m,v));let tx=-(cx/100*w-w/2)*sc,ty=-(cy/100*h-h/2)*sc;tx=cl(tx,Math.max(0,sc*w/2-VW/2));ty=cl(ty,Math.max(0,sc*h/2-VH/2));as.style.transition=`transform ${ms}ms cubic-bezier(.4,0,.2,1)`;as.style.transform=sc===1?'':`translate(${tx}px,${ty}px) scale(${sc})`;return wait(ms+50)},
+  async scene(bg2,ar2,crop2){as.style.transition='opacity .35s';as.style.opacity=0;await wait(360);as.innerHTML='';as.style.transition='none';as.style.transform='';S.z=1;as.style.backgroundImage=`url(${GI(bg2)})`;aw.querySelector('.abg').style.backgroundImage=`url(g/${bg2}-blur.jpg)`;ar=ar2;S.crop=crop2;fit();void as.offsetWidth;as.style.transition='opacity .45s';as.style.opacity=1;await wait(460)},
   done(){removeEventListener('resize',fit)}};
  fit();return S}
 async function artChoose(S,nm,target,pool,line,sk){window._AT=target;
