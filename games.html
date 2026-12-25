@@ -531,7 +531,7 @@ body[data-scr=bath] #ch{min-height:120px;background:none}
 @media (min-width:700px){.kit3{height:min(58dvh,680px)}}
 .kit3.kfull{height:calc(100dvh - 190px);min-height:420px;border-radius:24px;overflow:hidden}
 .kstage{justify-content:flex-start;padding-top:6px}
-.aw{position:fixed;inset:0;z-index:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;background:#fdf3dc}
+.aw{position:fixed;top:0;left:0;right:0;bottom:auto;height:max(100%,100lvh);z-index:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;background:#fdf3dc}
 .abg{position:absolute;inset:0;background-size:cover;background-position:center}
 body:has(.aw) .top{position:relative;z-index:9}body:has(.aw) .bubble{z-index:9;pointer-events:none;background:#fff;box-shadow:0 3px 0 #0002}body:has(.aw) .top .dots{background:#fff;border-radius:30px;padding:2px 8px}
 .as{position:relative;flex:none;animation:asin .45s ease-out;background-size:100% 100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;contain:layout paint}
@@ -565,7 +565,7 @@ body:has(.aw) .top{position:relative;z-index:9}body:has(.aw) .bubble{z-index:9;p
 .afx.splash{z-index:6;width:30%!important;height:8%!important;border-radius:50%;background:radial-gradient(#fff0,#bfeaff 60%,#fff0 70%);animation:spl .6s forwards}@keyframes spl{to{scale:1.6;opacity:0}}
 .topv{position:absolute;inset:0;z-index:11;opacity:0;scale:1.12;transition:opacity .4s,scale .4s;background-color:#cf8f55;background-image:repeating-linear-gradient(90deg,#0000 0 19.4%,#7a40161f 19.4% 20%),linear-gradient(90deg,#d99c60,#cb8a4f 50%,#d99c60)}
 .topv:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,#ffffff12 0 2px,#0000 2px 11px,#5a2a0a0d 11px 12px,#0000 12px 23px)}
-.topv.on{opacity:1;scale:1}.tbc{transform-origin:100px 100px;transition:transform .15s}
+.topv.on{opacity:1;scale:1}body:has(.topv.on) .aw{background:#cf8f55 linear-gradient(90deg,#d99c60,#cb8a4f 50%,#d99c60)}body:has(.topv.on) .abg{opacity:0;transition:opacity .4s}html:has(.aw){background:#cf8f55}.tbc{transform-origin:100px 100px;transition:transform .15s}
 .tsv svg{display:block;width:100%;height:auto}.tstove{position:absolute;left:4%;top:21%;width:92%;height:auto}
 .tflame.on{animation:fl .25s infinite alternate}.sizzle{animation:sz .18s infinite alternate}@keyframes sz{to{transform:translateY(-1.5%)}}
 .topv .ai{z-index:12}
@@ -1450,14 +1450,14 @@ function cookArt(){
  const stoveScene=async()=>{
   P.close();P=null;
   Q=scene('tvstove',`<svg class="tstove" viewBox="0 0 230 200"><defs><radialGradient id="gSt" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#c9cfd6"/></radialGradient></defs><rect x="8" y="10" width="220" height="190" rx="18" fill="#0002"/><rect x="2" y="2" width="220" height="190" rx="18" fill="url(#gSt)" stroke="#8d96a0" stroke-width="4"/>
-   <circle cx="100" cy="95" r="62" fill="#2e3237"/><circle cx="100" cy="95" r="54" fill="#3b4046"/>
+   <circle cx="100" cy="95" r="62" fill="#9aa3ad"/><circle cx="100" cy="95" r="54" fill="#b9c0c8"/>
    <g class="tflame" opacity="0">${Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,x=100+Math.cos(a)*30,y=95+Math.sin(a)*30;return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="9" fill="#4fc3ff" transform="rotate(${(a*180/Math.PI+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}<circle cx="100" cy="95" r="30" fill="none" stroke="#1e88e5" stroke-width="4" opacity=".8"/></g>
-   <circle cx="100" cy="95" r="17" fill="#555b62" stroke="#24282c" stroke-width="3"/>
-   ${[0,45,90,135].map(a=>`<rect x="38" y="91" width="124" height="8" rx="4" fill="#1d2024" transform="rotate(${a} 100 95)"/>`).join('')}
+   <circle cx="100" cy="95" r="17" fill="#6f7882" stroke="#4d555e" stroke-width="3"/>
+   ${[0,45,90,135].map(a=>`<rect x="38" y="91" width="124" height="8" rx="4" fill="#5d6670" transform="rotate(${a} 100 95)"/>`).join('')}
    <g class="tknob"><circle cx="196" cy="168" r="17" fill="#2f343a"/><circle cx="196" cy="168" r="13" fill="#59616a"/><rect class="kn" x="193" y="153" width="6" height="16" rx="3" fill="#ff7043"/></g></svg>`);
   const st=Q.o.querySelector('.tstove');Q.flame=st.querySelector('.tflame');Q.kn=st.querySelector('.kn');
   Q.knob=Q.hot(76,54,16,10);
-  Q.pan=Q.box(`<svg viewBox="0 0 260 160"><ellipse cx="86" cy="88" rx="78" ry="76" fill="#0003"/><rect x="146" y="70" width="110" height="22" rx="11" fill="#2a2a2a" stroke="#111" stroke-width="3"/><circle cx="80" cy="80" r="76" fill="#262626" stroke="#111" stroke-width="3"/><circle cx="80" cy="80" r="64" fill="#3c3c3c"/>
+  Q.pan=Q.box(`<svg viewBox="0 0 260 160"><ellipse cx="86" cy="88" rx="78" ry="76" fill="#0003"/><rect x="146" y="68" width="110" height="26" rx="13" fill="#b5703a" stroke="#7a4520" stroke-width="3"/><rect x="236" y="76" width="12" height="10" rx="5" fill="#7a4520"/><circle cx="80" cy="80" r="76" fill="#e53935" stroke="#9e1f1c" stroke-width="4"/><circle cx="80" cy="80" r="66" fill="#4a4f55"/><circle cx="80" cy="80" r="62" fill="#565c63"/>
    <circle class="P-but" cx="80" cy="80" r="40" fill="#ffe58a" opacity="0"/>
    <g class="P-cake" style="transform-origin:80px 80px;transform:scale(0)"><circle class="P-cf" cx="80" cy="80" r="52" fill="#f6dc9c" stroke="#e7c271" stroke-width="3"/><g class="P-bub" fill="#e6c27a">${[[62,66],[96,70],[76,98],[104,96],[58,92],[88,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5"/>`).join('')}</g></g>
    <ellipse cx="52" cy="44" rx="20" ry="7" fill="#fff2" transform="rotate(-35 52 44)"/></svg>`,40,84,58);
