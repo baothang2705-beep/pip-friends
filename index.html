@@ -881,7 +881,7 @@ function home(silent){fromPath=false;
  $('#tB').addEventListener('click',()=>{ting();book()});
  $('#tH').addEventListener('click',()=>{ting();house()});
  holdGear($('#gear'));
- if(window.GAMES_ONLY){const keep=['Trò chơi vui','Bắn bóng bay theo chủ đề','Học tiếng Anh theo chủ đề'];$$('.hrow').forEach(r=>{if(!keep.includes(r.querySelector('h2').textContent))r.style.display='none'});$('.hlogo').innerHTML='Pip <b>Games</b>'}
+ {const GR=['Trò chơi vui','Bắn bóng bay theo chủ đề','Học tiếng Anh theo chủ đề'];$$('.hrow').forEach(r=>{const g=GR.includes(r.querySelector('h2').textContent);if(window.GAMES_ONLY?!g:g)r.style.display='none'});if(window.GAMES_ONLY)$('.hlogo').innerHTML='Pip <b>Games</b>'}
  setBubble(insT(greeted?'back':'hello'));
  if(!silent&&greeted)say(ins('back'));
 }
