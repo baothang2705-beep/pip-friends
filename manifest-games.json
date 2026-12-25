@@ -1,0 +1,22 @@
+{
+ "name": "Pip Games",
+ "short_name": "Pip Games",
+ "start_url": "games.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "portrait",
+ "background_color": "#fdf3dc",
+ "theme_color": "#fdf3dc",
+ "icons": [
+  {
+   "src": "icon-games-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-games-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

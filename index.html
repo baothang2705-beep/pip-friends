@@ -2,7 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pip">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Pip & Friends</title>
 <meta name="claude:search" content="Pip & Friends là app học tiếng Anh và Toán cho bé mầm non chưa biết đọc, chạy trên điện thoại. Chim cánh cụt Pip hướng dẫn bằng giọng nói; bé học 10 chủ đề từ vựng qua hộp quà, nghe chọn hình và lật thẻ, chơi bóng bay chữ cái ABC với âm phonics, và các trò Toán đếm số, so sánh, quy luật, phép cộng. Có trò kéo thả, truyện tranh ngắn, hình học và xem đồng hồ. Mỗi trò xong được mở hộp quà nhận sticker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -525,8 +531,11 @@ body[data-scr=bath] #ch{min-height:120px;background:none}
 @media (min-width:700px){.kit3{height:min(58dvh,680px)}}
 .kit3.kfull{height:calc(100dvh - 190px);min-height:420px;border-radius:24px;overflow:hidden}
 .kstage{justify-content:flex-start;padding-top:6px}
-.aw{position:relative;width:100%;flex:none;height:calc(100dvh - 190px);min-height:420px;display:flex;align-items:flex-start;justify-content:center;touch-action:none}
-.as{position:relative;background-size:100% 100%;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #0004;touch-action:none;user-select:none;-webkit-user-select:none}
+.aw{position:fixed;inset:0;z-index:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;background:#fdf3dc}
+
+.abg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(18px) saturate(1.1)}
+body:has(.aw) .top{position:relative;z-index:9}body:has(.aw) .bubble{z-index:9;pointer-events:none;background:#fffffff0;box-shadow:0 4px 12px #0003}body:has(.aw) .top .dots{background:#ffffffd0;border-radius:30px;padding:2px 8px}
+.as{position:relative;flex:none;background-size:100% 100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .ai{position:absolute;transform:translate(-50%,-50%);height:auto;pointer-events:auto;filter:drop-shadow(0 4px 4px #0003);-webkit-user-drag:none;z-index:2}
 .ai.front{z-index:4;pointer-events:none;filter:none}.ai.pig{z-index:2}.ai.duck{z-index:5;animation:bob 2s ease-in-out infinite}
 .ahot{position:absolute;border-radius:16px;z-index:7}
@@ -1367,12 +1376,12 @@ function choreMenu(){
 function runChore(c){greeted=true;RETRY=()=>runChore(c);({cook:cookArt,clean:cleanArt,bath:bathArt})[c]()}
 /* ===== Trò nhập vai tranh vẽ 2D (ảnh do phụ huynh tạo) ===== */
 const GI=n=>`g/${n}.webp`;
-function artStage(nm,scr,bg,ar){
- const NM=screen(scr,topBar('x')+`<div class="stage kstage"><p class="bubble"></p><div class="aw" id="aw"><div class="as" id="as" style="background-image:url(${GI(bg)})"></div></div></div>`);
+function artStage(nm,scr,bg,ar,crop){
+ const NM=screen(scr,topBar('x')+`<div class="stage kstage"><p class="bubble"></p><div class="aw" id="aw"><div class="abg" style="background-image:url(${GI(bg)})"></div><div class="as" id="as" style="background-image:url(${GI(bg)})"></div></div></div>`);
  const aw=$('#aw'),as=$('#as');
- const fit=()=>{if(!as.isConnected)return;const r=aw.getBoundingClientRect();let h=r.height,w=h*ar;if(w>r.width){w=r.width;h=w/ar}as.style.width=w+'px';as.style.height=h+'px'};
- fit();addEventListener('resize',fit);
- const S={as,nm:NM,
+ const fit=()=>{if(!as.isConnected)return;const W=aw.clientWidth||innerWidth,H=aw.clientHeight||innerHeight;const cw=Math.min(W,H*ar),cv=Math.max(W,H*ar);let w=Math.min(cv,cw*(S.crop||1.1)),h=w/ar;as.style.width=w+'px';as.style.height=h+'px'};
+ addEventListener('resize',fit);
+ const S={as,nm:NM,crop,
   put(n,x,y,w,cls=''){const e=document.createElement('img');e.src=GI(n);e.className='ai '+cls;e.draggable=false;e.alt='';Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});as.appendChild(e);return e},
   div(cls,x,y,w,h){const e=document.createElement('div');e.className=cls;Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});as.appendChild(e);return e},
   hot(x,y,w,h){return S.div('ahot',x,y,w,h)},
@@ -1381,7 +1390,7 @@ function artStage(nm,scr,bg,ar){
   tap(els,pulse){const L=Array.isArray(els)?els:[els];if(pulse)L.forEach(e=>e.classList.add('cue'));return new Promise(res=>{const hs=L.map(e=>{const h=ev=>{ev.preventDefault();ev.stopPropagation();L.forEach((x,i)=>{x.removeEventListener('pointerdown',hs[i]);x.classList.remove('cue')});res(e)};e.addEventListener('pointerdown',h);return h})})},
   fx(x,y,html,cls){const e=S.div('afx '+(cls||''),x,y,0,0);e.innerHTML=html||'';return e},
   done(){removeEventListener('resize',fit)}};
- return S}
+ fit();return S}
 async function artChoose(S,nm,target,pool,line,sk){window._AT=target;
  for(;;){const e=await S.tap(pool);if(!alive(nm))return false;
   if(e===target){ting();stat(sk,1);return true}
@@ -1490,7 +1499,7 @@ function cleanArt(){
  const toys=sh(TOY).slice(0,4),trash=sh(TR);
  const ST=[...toys.map(x=>['toy',...x]),...trash.map(x=>['trash',...x]),['broom'],['sweep'],['cloth'],['wipe']];
  const icons=ST.map(s=>s[0]==='toy'||s[0]==='trash'?`<img src="${GI(s[2])}" alt="">`:IMG({broom:'1f9f9',sweep:'1f9f9',cloth:'1f9fd',wipe:'1f9fd'}[s[0]]));
- const S=artStage(0,'clean','bg-living',1024/1600),nm=S.nm;
+ const S=artStage(0,'clean','bg-living',1024/1600,1.02),nm=S.nm;
  bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
  const boxHot=S.hot(1,26,20,13),binHot=S.hot(80,20,12,15),broomHot=S.hot(87,9,12,27);
  const dirt=[];[[22,62],[48,70],[70,60],[35,84],[62,88],[82,76],[18,78]].forEach(([x,y])=>{const d=S.div('adirt',x,y,13,5);dirt.push(d)});
