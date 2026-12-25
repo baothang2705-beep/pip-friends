@@ -432,38 +432,69 @@ body[data-scr=home] #app{max-width:1100px;padding-left:0;padding-right:0}
 .bl.fade{opacity:.3;transition:opacity .3s}.bl.pop{animation:blPop .35s forwards}@keyframes blPop{60%{scale:1.35}to{scale:1.6;opacity:0}}
 .bl.no{animation:shakeX .4s 2}
 .shot{position:absolute;width:34px;height:34px;z-index:3;pointer-events:none;background:url(e/2b50.svg) center/contain no-repeat;filter:drop-shadow(0 0 6px #fff)}
-.kit2{position:relative;width:100%;flex:none;height:min(46dvh,440px);background:linear-gradient(transparent 60%,#c98d52 60% 64%,#e2b77f 64%);touch-action:none}
-.bowl2{position:absolute;left:2%;bottom:14%;width:44%;aspect-ratio:200/120;z-index:2;transition:transform .5s}
-.kit2.nost .bowl2{left:18%;width:64%}
-.bowl2:before{content:"";position:absolute;left:2%;right:2%;top:8%;height:30%;border-radius:50%;background:#8a4632}
-.bowl2 .bfront{position:absolute;inset:0;z-index:2;pointer-events:none}.bowl2 .bfront svg{width:100%;height:100%;display:block}
-.bin{position:absolute;left:8%;right:8%;bottom:64%;height:95%;z-index:1;pointer-events:none}
-.it2,.pc{position:absolute;width:42%;display:block}.it2{animation:ckDrop .45s cubic-bezier(.3,1.4,.5,1)}
-.it2 img,.pc img{width:100%;height:auto;display:block}
-.pc{width:26%;transition:left .2s,top .2s,rotate .2s}
-@keyframes ckDrop{from{translate:0 -160%;opacity:0}}@keyframes ckIn{from{opacity:0}}
-.stove{position:absolute;right:2%;bottom:5%;width:50%;height:62%;background:linear-gradient(#eef1f5,#cdd4dc);border-radius:18px;box-shadow:0 6px 0 #0002}
-.stove .burner{position:absolute;left:50%;top:34%;width:66%;aspect-ratio:2/1;translate:-50% -50%;border-radius:50%;background:#3a3f47;box-shadow:inset 0 0 0 7px #59606a}
-.stove .flame{position:absolute;left:50%;top:30%;width:70%;translate:-50% 0;opacity:0;transition:.3s;display:block;z-index:1}.stove .flame img{width:100%;display:block}
+.kit2{position:relative;width:100%;flex:none;height:min(48dvh,460px);touch-action:none}
+.kit2 .ctop{position:absolute;left:-12px;right:-12px;top:50%;bottom:13%;background:linear-gradient(#ecc894,#d7a467);border-radius:8px 8px 0 0;box-shadow:inset 0 3px 0 #f7dcb4}
+.kit2 .cfront{position:absolute;left:-12px;right:-12px;top:87%;bottom:-4px;background:linear-gradient(#b67e47,#94623a);box-shadow:0 10px 16px #0003}
+.shd{position:absolute;left:6%;right:6%;bottom:-7%;height:20%;border-radius:50%;background:radial-gradient(#00000055,transparent 70%);z-index:0;pointer-events:none}
+.bowl2{position:absolute;left:1%;bottom:17%;width:50%;aspect-ratio:200/150;z-index:2;transition:transform .5s;transform-origin:70% 60%}
+.kit2.nost .bowl2{left:17%;width:66%}
+.bowl2>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bowl2 .bback{z-index:1}.bowl2 .bfr{z-index:3;pointer-events:none}
+.cw{position:absolute;overflow:hidden;border-radius:50%;z-index:2;pointer-events:none}
+.bowl2 .cw{left:7%;width:86%;top:9.3%;height:40%}
+.cc{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%) scaleY(var(--sy,.35)) rotate(var(--r,0deg));transition:transform .15s,background .8s,filter .8s}
+.bowl2 .cc{--sy:.349}
+.cc.liq{box-shadow:inset 0 0 0 5px #0000000f,inset 18px 18px 30px #ffffff70}
+.pc{position:absolute;display:block;animation:pcIn .4s backwards;transition:left .3s,top .3s,opacity .6s,transform .6s}
+.pc svg{width:100%;height:auto;display:block}
+@keyframes pcIn{from{transform:translateY(-80%) scale(.4);opacity:0}}
+.pc.mash{opacity:.15;transform:scale(.5)}
+.cc.fried{filter:sepia(.4) saturate(1.4) brightness(.96)}
+.stove{position:absolute;right:1%;bottom:15%;width:46%;height:64%;z-index:1}
+.stove .stop{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(#f6f8fb,#d6dce4);border-radius:16px 16px 4px 4px;box-shadow:inset 0 2px 0 #fff}
+.stove .sfront{position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(#c5ccd5,#9fa9b5);border-radius:4px 4px 14px 14px;box-shadow:inset 0 2px 0 #dfe4ea}
+.stove .burner{position:absolute;left:50%;top:54%;width:72%;aspect-ratio:2/1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#22262b 42%,#50565f 45%,#3a3f47 70%);box-shadow:0 3px 0 #ffffff90}
+.stove .flame{position:absolute;left:50%;top:-30%;width:70%;translate:-50% 0;opacity:0;transition:.3s;display:block;z-index:1}.stove .flame img{width:100%;display:block}
 .stove.fire .flame{opacity:1;animation:flk .25s infinite alternate}@keyframes flk{to{scale:1.1 .9}}
-.pan2{position:absolute;left:50%;top:2%;width:104%;translate:-46% 0;opacity:0;transform:translateY(-50px);transition:.4s;z-index:2}
+.pan2{position:absolute;left:50%;top:9%;width:112%;aspect-ratio:220/130;translate:-46% 0;opacity:0;transform:translateY(-50px);transition:.4s;z-index:2}
 .pan2.on{opacity:1;transform:none}.pan2.gone{opacity:0}
-.pan2 svg{width:100%;display:block}
-.pin{position:absolute;left:8%;top:14%;width:64%;height:70%;pointer-events:none}
-.knob{position:absolute;left:50%;bottom:8%;translate:-50% 0;width:56px;height:56px;border-radius:50%;background:#fff;border:6px solid #8a939e;box-shadow:0 4px 0 #0003;z-index:3}
-.knob:after{content:"";position:absolute;left:50%;top:3px;width:7px;height:18px;margin-left:-3.5px;background:#e63946;border-radius:4px;transition:transform .3s;transform-origin:50% 19px}
+.pan2>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pan2 .pcw{left:7.3%;width:67.3%;top:16.9%;height:55.4%}
+.pan2 .cc{--sy:.486}
+.pin{position:absolute;left:7.3%;width:67.3%;top:16.9%;height:55.4%;pointer-events:none;z-index:3}
+.knob{position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#dfe3e8);border:6px solid #7d8692;box-shadow:0 4px 0 #0004;z-index:3}
+.knob:after{content:"";position:absolute;left:50%;top:3px;width:7px;height:17px;margin-left:-3.5px;background:#e63946;border-radius:4px;transition:transform .3s;transform-origin:50% 18px}
 .knob.on:after{transform:rotate(90deg)}
-.butter{position:absolute;left:34%;top:14%;width:32%;transition:1s}.butter img{width:100%;display:block}.butter.melt{scale:.3;opacity:0}
-.puddle{position:absolute;left:18%;top:18%;width:64%;height:62%;border-radius:50%;background:radial-gradient(#ffe680 30%,#ffd23f00 72%);animation:ckIn 1s}
-.cake{position:absolute;left:12%;top:6%;width:76%;height:86%;border-radius:50%;background:radial-gradient(#fff3c4,#ffd76a);box-shadow:inset 0 -6px 0 #e9b949;animation:ckIn .6s}
-.cake.flip{animation:cflip .8s}@keyframes cflip{50%{transform:translateY(-80px) rotateX(180deg)}}
-.cake.gold{background:radial-gradient(#ffc766,#d98b2b);box-shadow:inset 0 -6px 0 #b76b1c}
-.bowl2.tilt{transform:translate(40%,-30%) rotate(30deg)}
+.butter{position:absolute;left:36%;top:18%;width:28%;aspect-ratio:1.3;transition:1s}.butter i{position:absolute;inset:0;background:linear-gradient(#fff6b8 0 42%,#ffd84d 42%);border-radius:5px;box-shadow:0 4px 0 #dcae00}
+.butter.melt{scale:.3;opacity:0}
+.puddle{position:absolute;left:16%;top:16%;width:68%;height:66%;border-radius:50%;background:radial-gradient(#ffe680dd 30%,#ffd23f00 72%);animation:ckIn 1s}
+.cake{position:absolute;left:10%;top:6%;width:80%;height:86%;border-radius:50%;background:radial-gradient(circle at 45% 40%,#fff4c8,#f3cf74);box-shadow:inset 0 -6px 0 #e3b44f;animation:ckIn .6s}
+.cake.flip{animation:cflip .8s}@keyframes cflip{50%{transform:translateY(-90px) rotateX(180deg)}}
+.cake.gold{background:radial-gradient(circle at 45% 40%,#ffc96b,#cf8226);box-shadow:inset 0 -6px 0 #a9601a}
+@keyframes ckIn{from{opacity:0}}
+.bowl2.tilt{transform:translate(30%,-36%) rotate(40deg)}
 .bowl2.gone{opacity:0;transition:.4s}
+.kit2.pouring:after{content:"";position:absolute;left:52%;top:30%;width:14px;height:20%;background:var(--pc);border-radius:7px;z-index:5;rotate:-12deg;animation:ckIn .2s}
 .pan2.hot:after{content:"";position:absolute;left:22%;top:-34%;width:40%;height:46%;background:radial-gradient(circle at 30% 70%,#fff 0 16%,transparent 18%),radial-gradient(circle at 65% 35%,#fff 0 14%,transparent 16%);opacity:.8;animation:stm 1.4s infinite}
 @keyframes stm{to{translate:0 -24px;opacity:0}}
-.cue{animation:cuePulse 1s infinite}@keyframes cuePulse{50%{scale:1.06;filter:drop-shadow(0 0 12px #fff)}}
-.dish2{position:absolute;left:50%;top:46%;width:min(66%,320px);aspect-ratio:1;translate:-50% -50%;opacity:0;scale:.2;transition:.6s cubic-bezier(.2,1.5,.4,1);z-index:5;pointer-events:none}
+.fx{position:absolute;z-index:6;width:0;height:0;pointer-events:none;display:none}.fx.show{display:block}
+.fx img{width:100%;display:block}
+.fx .eg{position:absolute;width:72px;left:-36px;top:-64px;animation:fxIn .4s}
+.fx .eg.a{clip-path:inset(0 0 50% 0)}.fx .eg.b{clip-path:inset(50% 0 0 0)}
+.fx.crack .eg{transition:.35s;opacity:0}.fx.crack .eg.a{transform:translate(-34px,-12px) rotate(-40deg)}.fx.crack .eg.b{transform:translate(34px,-6px) rotate(40deg)}
+@keyframes fxIn{from{transform:translateY(-60px);opacity:0}}
+.fx .jug{position:absolute;width:78px;left:-12px;top:-92px;transform-origin:20% 85%;transition:transform .45s;animation:fxIn .3s}
+.fx.pour .jug{transform:rotate(-105deg)}
+.fx .stream{position:absolute;left:-30px;top:-34px;width:11px;height:0;border-radius:6px;transition:height .3s .4s}
+.fx.pour .stream{height:80px}
+.stream.milk{background:#fbfaf3;box-shadow:0 0 0 1px #0000001a}
+.stream.rice{width:15px;background:repeating-linear-gradient(#fff 0 4px,#efe6d2 4px 7px)}
+.fx .whole{position:absolute;width:80px;left:-40px;top:-76px;animation:fxIn .3s,fadeO .25s .85s forwards}
+@keyframes fadeO{to{opacity:0;transform:scale(.5) translateY(30px)}}
+.fx .knife{position:absolute;width:66px;left:2px;top:-118px;transform-origin:85% 85%;animation:chop .23s 3 .1s}
+@keyframes chop{50%{transform:translate(-8px,34px) rotate(-22deg)}}
+.cue{animation:cuePulse 1s infinite}@keyframes cuePulse{50%{scale:1.05;filter:drop-shadow(0 0 12px #fff)}}
+.dish2{position:absolute;left:50%;top:44%;width:min(66%,320px);aspect-ratio:1;translate:-50% -50%;opacity:0;scale:.2;transition:.6s cubic-bezier(.2,1.5,.4,1);z-index:7;pointer-events:none}
 .dish2.show{opacity:1;scale:1}.dish2 .plate,.dish2 .food{position:absolute;inset:0}.dish2 .food{inset:16%}.dish2 img{width:100%;display:block}
 .dots.stepbar{display:flex;gap:3px;align-items:center;justify-content:center}
 .stp{width:20px;height:20px;border-radius:50%;background:#ffffffaa;display:block;padding:3px;box-sizing:border-box;opacity:.55;flex:none;position:relative}
@@ -473,7 +504,8 @@ body[data-scr=home] #app{max-width:1100px;padding-left:0;padding-right:0}
 .recm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
 .recm .tile{aspect-ratio:1}
 .panc .em svg{width:100%;display:block}
-@media (min-width:700px){.stp{width:34px;height:34px}.stp.now{width:50px;height:50px}.kit2{height:min(50dvh,560px)}.knob{width:72px;height:72px}}
+body[data-scr=cook]{background:linear-gradient(#ffffff70 2px,transparent 2px) 0 0/46px 46px,linear-gradient(90deg,#ffffff70 2px,transparent 2px) 0 0/46px 46px,linear-gradient(#fdf1da,#f6dfb6)}
+@media (min-width:700px){.stp{width:34px;height:34px}.stp.now{width:50px;height:50px}.kit2{height:min(52dvh,580px)}.knob{width:72px;height:72px}.fx .eg,.fx .whole,.fx .jug{width:110px}.fx .knife{width:96px}}
 .tbin{position:absolute;left:4%;bottom:4%;width:26%;max-width:140px;padding:3%}
 .room .basket.away{opacity:0;transition:opacity .4s;pointer-events:none}
 .toy.trash{background:#f1f1f1d9}
@@ -487,7 +519,6 @@ body[data-scr=bath] #ch{min-height:120px;background:none}
 .tub .tubb{z-index:3}
 body[data-scr=fly]{background:linear-gradient(#3fa9f5,#9fdcff 70%,#d9f3ff)}
 body[data-scr=show]{background:linear-gradient(var(--c1,#cdeeff) 62%,var(--c2,#9fdc8a) 62%)}
-body[data-scr=cook]{background:linear-gradient(#fff1d6,#ffe2b0)}
 body[data-scr=cook] .cookc{background:#ffffff80;border-radius:24px;padding:10px}
 body[data-scr=clean]{background:repeating-linear-gradient(90deg,#ffe2bf 0 60px,#ffd9ad 60px 120px) top/100% 50% no-repeat,repeating-linear-gradient(90deg,#c98b52 0 90px,#b97c45 90px 92px) bottom/100% 50% no-repeat}
 body[data-scr=bath]{background:linear-gradient(#cdefff,#cdefff) top/100% 68% no-repeat,repeating-linear-gradient(0deg,#9fd9f2 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,#9fd9f2 0 2px,#bfe7f8 2px 46px)}
@@ -1309,18 +1340,32 @@ function sparkle(x,y,n=6){for(let i=0;i<n;i++){const s=document.createElement('d
 function blob(par,x,y,size,cls,html=''){const b=document.createElement('div');b.className=cls;b.style.left=x+'%';b.style.top=y+'%';b.style.width=size+'px';b.style.height=size+'px';b.innerHTML=html;par.appendChild(b);return b}
 const near=(el,x,y,m=10)=>{const r=el.getBoundingClientRect();return x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m};
 
-/* --- Nấu ăn: làm theo từng bước --- */
+/* --- Nấu ăn: làm theo từng bước, đồ ăn biến đổi như thật --- */
 const PANSVG=`<svg viewBox="0 0 220 110"><rect x="168" y="47" width="52" height="16" rx="8" fill="#5b3a29"/><ellipse cx="88" cy="58" rx="86" ry="48" fill="#3b3f46"/><ellipse cx="88" cy="55" rx="74" ry="39" fill="#5c626b"/></svg>`;
-const BOWLF=`<svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M4 26 Q100 52 196 26 Q192 112 100 118 Q8 112 4 26Z" fill="#ff7a59"/><path d="M4 26 Q100 52 196 26" stroke="#ffb199" stroke-width="7" fill="none"/><path d="M40 70 Q100 88 160 70" stroke="#ffffff66" stroke-width="6" fill="none"/></svg>`;
+const BOWL3D=`<svg class="bback" viewBox="0 0 200 150"><defs><radialGradient id="bIn" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#fff7ef"/><stop offset="1" stop-color="#e9c9b4"/></radialGradient></defs><ellipse cx="100" cy="40" rx="96" ry="36" fill="url(#bIn)"/><path d="M4 40 A96 36 0 0 1 196 40" stroke="#ffd9c7" stroke-width="5" fill="none"/></svg>`;
+const BOWLFR=`<svg class="bfr" viewBox="0 0 200 150"><defs><linearGradient id="bOut" x1="0" x2="1"><stop offset="0" stop-color="#ff9a76"/><stop offset=".45" stop-color="#ff7a59"/><stop offset="1" stop-color="#d9543a"/></linearGradient><linearGradient id="bShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M4 40 A96 36 0 0 0 196 40 Q192 128 120 145 Q100 149 80 145 Q8 128 4 40Z" fill="url(#bOut)"/><path d="M4 40 A96 36 0 0 0 196 40" stroke="#ffc4ad" stroke-width="6" fill="none"/><path d="M26 70 Q40 112 74 128" stroke="url(#bShine)" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`;
+const PAN3D=`<svg viewBox="0 0 220 130"><defs><linearGradient id="pSide" x1="0" x2="1"><stop offset="0" stop-color="#4a4f57"/><stop offset=".5" stop-color="#2c3036"/><stop offset="1" stop-color="#1d2024"/></linearGradient><radialGradient id="pIn" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#6d747e"/><stop offset="1" stop-color="#3d424a"/></radialGradient><linearGradient id="pH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a3c"/><stop offset="1" stop-color="#4e3020"/></linearGradient></defs><path d="M168 52 L214 44 Q220 50 214 58 L170 70Z" fill="url(#pH)"/><path d="M4 58 Q8 100 90 108 Q172 100 176 58Z" fill="url(#pSide)"/><ellipse cx="90" cy="58" rx="86" ry="44" fill="#23272c"/><ellipse cx="90" cy="58" rx="76" ry="37" fill="url(#pIn)"/><path d="M40 40 Q70 28 110 30" stroke="#ffffff30" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
 const COOKS=[
  {id:'rice',w:'fried rice',e:'1f958',steps:[['add','rice'],['add','egg'],['add','carrot'],['mix'],['fire'],['pan'],['butter'],['pour'],['stir'],['plate']]},
- {id:'pancakes',w:'pancakes',e:'1f95e',batter:1,steps:[['add','egg'],['add','milk'],['add','banana'],['mix'],['fire'],['pan'],['butter'],['pour'],['flip'],['plate']]},
+ {id:'pancakes',w:'pancakes',e:'1f95e',batter:'#f6d98f',steps:[['add','egg'],['add','milk'],['add','banana'],['mix'],['fire'],['pan'],['butter'],['pour'],['flip'],['plate']]},
  {id:'salad',w:'salad',e:'1f957',steps:[['add','lettuce'],['add','tomato'],['add','cucumber'],['add','cheese'],['mix'],['plate']]},
- {id:'smoothie',w:'a smoothie',e:'1f964',steps:[['add','banana'],['add','strawberry'],['add','milk'],['mix'],['cup']]}];
+ {id:'smoothie',w:'a smoothie',e:'1f964',batter:'#f59ab3',steps:[['add','banana'],['add','strawberry'],['add','milk'],['mix'],['cup']]}];
 const CLINE={mix:'Mix, mix, mix!',fire:'Turn on the stove!',pan:'Put the pan on the stove!',butter:'Add the butter!',pour:'Pour it into the pan!',stir:'Stir, stir, stir!',flip:'Flip it!',plate:'Put it on the plate!',cup:'Pour it into the cup!'};
 const CICON={mix:'1f944',fire:'1f525',butter:'1f9c8',pour:'1f963',stir:'1f944',flip:'1f95e',plate:'1f37d',cup:'1f964'};
 const cookLine=s=>s[0]==='add'?'Add the '+s[1]+'!':CLINE[s[0]];
 function stepBar(steps,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');d.innerHTML=steps.map((s,i)=>`<span class="stp${i<k?' ok':i===k?' now':''}">${s[0]==='add'?IMG(ING[s[1]]):s[0]==='pan'?PANSVG:IMG(CICON[s[0]])}</span>`).join('')}
+/* miếng đồ ăn đã thái (vẽ nhìn từ trên xuống) */
+const PIECE={
+ banana:{n:7,s:20,h:`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff2b8" stroke="#e8cc62" stroke-width="2"/><circle cx="10" cy="10" r="2.4" fill="#e9d48a"/><g fill="#b59a45"><circle cx="10" cy="6.8" r=".8"/><circle cx="13" cy="11.5" r=".8"/><circle cx="7" cy="11.5" r=".8"/></g></svg>`},
+ carrot:{n:12,s:12,h:`<svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="#f77f00"/><rect x="2" y="2" width="16" height="7" rx="3" fill="#ffa53b"/></svg>`},
+ tomato:{n:6,s:22,h:`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e63946"/><circle cx="10" cy="10" r="6.5" fill="#ff6b6b"/><g fill="#ffe08a"><ellipse cx="7" cy="8" rx="1.4" ry="2"/><ellipse cx="13" cy="8" rx="1.4" ry="2"/><ellipse cx="10" cy="13.5" rx="2" ry="1.4"/></g></svg>`},
+ cucumber:{n:7,s:20,h:`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#2f8f46"/><circle cx="10" cy="10" r="7.2" fill="#d6f2c4"/><g fill="#9fd08a"><circle cx="10" cy="7" r="1"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="12.5" cy="11.5" r="1"/></g></svg>`},
+ lettuce:{n:7,s:32,h:`<svg viewBox="0 0 30 24"><path d="M3 12 Q4 2 15 3 Q27 2 27 12 Q26 22 15 21 Q4 22 3 12Z" fill="#7ccc4f"/><path d="M5 12 Q15 9 25 12" stroke="#c8ef9e" stroke-width="2" fill="none"/></svg>`},
+ cheese:{n:8,s:14,h:`<svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" fill="#ffd23f"/><circle cx="7" cy="8" r="2" fill="#f0b400"/><circle cx="13" cy="13" r="1.6" fill="#f0b400"/></svg>`},
+ strawberry:{n:6,s:21,h:`<svg viewBox="0 0 20 20"><path d="M10 18 Q2 12 3 6 Q5 2 10 3 Q15 2 17 6 Q18 12 10 18Z" fill="#e5383b"/><path d="M10 15 Q6 11 6.5 7 Q8 5 10 6 Q12 5 13.5 7 Q14 11 10 15Z" fill="#ffd1d6"/></svg>`},
+ egg:{n:1,s:50,h:`<svg viewBox="0 0 40 40"><path d="M6 20 Q4 8 18 6 Q34 4 35 18 Q36 33 20 34 Q5 34 6 20Z" fill="#fffdf2" opacity=".95"/><circle cx="20" cy="19" r="8" fill="#ffb703"/><circle cx="17.5" cy="16.5" r="2.4" fill="#ffe08a"/></svg>`},
+ fleck:{n:10,s:11,h:`<svg viewBox="0 0 10 10"><path d="M1 5 Q2 1 5 1.5 Q9 1 9 5 Q8 9 5 8.5 Q1 9 1 5Z" fill="#ffd23f"/></svg>`}};
+const RICEBG='radial-gradient(ellipse 2.5px 5px at 30% 40%,#fff 60%,transparent 64%) 0 0/12px 10px,radial-gradient(ellipse 5px 2.5px at 75% 75%,#fff 60%,transparent 64%) 0 0/12px 10px,#efe6d2';
 function cookGame(){
  greeted=true;
  screen('cookm',topBar('',1)+`<div class="stage"><p class="bubble"></p><div class="menu recm">${COOKS.map((r,i)=>`<button class="tile" data-i="${i}" style="background:${['#ff9f1c','#ffcf3c','#4cc96b','#ff6bd5'][i]}" aria-label="${r.w}">${IMG(r.e)}${marks(3,S.best['ck-'+r.id]||0)}</button>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
@@ -1331,18 +1376,41 @@ function cookGame(){
 function cookRun(R){
  RETRY=()=>cookRun(R);
  const stove=R.steps.some(s=>s[0]==='fire');
- const nm=screen('cook',topBar('x')+`<div class="stage"><p class="bubble"></p><div class="kit2${stove?'':' nost'}" id="kit"><div class="bowl2" id="bowl"><div class="bin" id="bin"></div><div class="bfront">${BOWLF}</div></div>${stove?`<div class="stove" id="stove"><div class="burner"><i class="flame">${IMG('1f525')}</i></div><div class="pan2" id="pan">${PANSVG}<div class="pin" id="pin"></div></div><button class="knob" id="knob" aria-label="Bật bếp"></button></div>`:''}<div class="dish2" id="dish"><span class="plate">${IMG('1f37d')}</span><span class="food">${IMG(R.e)}</span></div></div><div class="choices cookc" id="ch"></div></div>`);
+ const nm=screen('cook',topBar('x')+`<div class="stage"><p class="bubble"></p><div class="kit2${stove?'':' nost'}" id="kit"><div class="ctop"></div><div class="cfront"></div>
+  <div class="bowl2" id="bowl"><i class="shd"></i>${BOWL3D}<div class="cw" id="bcw"><div class="cc" id="bcc"></div></div>${BOWLFR}</div>
+  ${stove?`<div class="stove" id="stove"><i class="shd"></i><div class="stop"><div class="burner"><i class="flame">${IMG('1f525')}</i></div></div><div class="sfront"><button class="knob" id="knob" aria-label="Bật bếp"></button></div><div class="pan2" id="pan">${PAN3D}<div class="cw pcw"><div class="cc" id="pcc"></div></div><div class="pin" id="pin"></div></div></div>`:''}
+  <div class="fx" id="fx"></div>
+  <div class="dish2" id="dish"><span class="plate">${IMG('1f37d')}</span><span class="food">${IMG(R.e)}</span></div></div><div class="choices cookc" id="ch"></div></div>`);
  bindTop(()=>cookGame());
- const bowl=$('#bowl'),bin=$('#bin'),pan=$('#pan'),pin=$('#pin'),ch=$('#ch'),stv=$('#stove'),knob=$('#knob'),dish=$('#dish');
- const SL=[[4,34],[40,18],[24,52],[60,44]];
- let k=0,nAdd=0;
+ const bowl=$('#bowl'),bcc=$('#bcc'),pan=$('#pan'),pcc=$('#pcc'),pin=$('#pin'),ch=$('#ch'),stv=$('#stove'),knob=$('#knob'),dish=$('#dish'),fx=$('#fx'),kit=$('#kit');
+ let k=0,rot=0;
  const setBk=el=>{$$('#bk').forEach(x=>x.removeAttribute('id'));if(el)el.id='bk'};
  const cue=el=>{$$('.cue').forEach(x=>x.classList.remove('cue'));if(el)el.classList.add('cue')};
  const speak=()=>{const s=R.steps[k];return s&&say(en(cookLine(s)),cookLine(s))};
- $('.stepbar')||stepBar(R.steps,0);
+ stepBar(R.steps,0);
  const tapOnce=el=>new Promise(res=>{const f=e=>{if(!alive(nm))return;e.preventDefault();el.removeEventListener('pointerdown',f);popS();res()};el.addEventListener('pointerdown',f)});
- const scatter=(box,html,n,sz)=>{box.innerHTML='';for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pc';p.style.left=(6+Math.random()*64)+'%';p.style.top=(10+Math.random()*50)+'%';p.style.width=sz+'%';p.style.rotate=(Math.random()*360|0)+'deg';p.innerHTML=html[i%html.length];box.appendChild(p)}};
- const ingHtml=()=>[...bin.querySelectorAll('.pc,.it2')].map(x=>x.innerHTML);
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ const place=(p,sz)=>{const r=Math.sqrt(Math.random())*(44-sz/2),a=rnd(0,6.283);p.style.left=(50+r*Math.cos(a)-sz/2)+'%';p.style.top=(50+r*Math.sin(a)-sz/2)+'%';p.style.rotate=(Math.random()*360|0)+'deg'};
+ const addPieces=(cc,kind,n)=>{const P=PIECE[kind];for(let i=0;i<(n||P.n);i++){const p=document.createElement('span');p.className='pc pc-'+kind;p.style.width=P.s+'%';p.innerHTML=P.h;place(p,P.s);p.style.animationDelay=(i*60)+'ms';cc.appendChild(p)}};
+ const setRot=(cc,d)=>{cc.style.setProperty('--r',d+'deg')};
+ /* hiệu ứng đưa nguyên liệu vào bát */
+ const fxAt=(el,dx,dy)=>{const r=el.getBoundingClientRect(),q=kit.getBoundingClientRect();fx.style.left=(r.left-q.left+r.width*dx)+'px';fx.style.top=(r.top-q.top+r.height*dy)+'px'};
+ async function addIng(w){
+  fx.className='fx';fx.innerHTML='';
+  if(w==='egg'){
+   fxAt(bowl,.5,.05);fx.innerHTML=`<span class="eg a">${IMG(ING.egg)}</span><span class="eg b">${IMG(ING.egg)}</span>`;fx.classList.add('show');await wait(450);
+   fx.classList.add('crack');tone([500,300],.05,'square',.12);await wait(250);addPieces(bcc,'egg');await wait(500);
+  }else if(w==='milk'||w==='rice'){
+   fxAt(bowl,.78,-.05);fx.innerHTML=`<span class="jug">${IMG(ING[w])}</span><i class="stream ${w}"></i>`;fx.classList.add('show','pour');await wait(500);
+   if(w==='milk'){bcc.style.background='#fbfaf3';bcc.classList.add('liq')}else{bcc.style.background=RICEBG}
+   await wait(700);
+  }else{
+   fxAt(bowl,.5,-.1);fx.innerHTML=`<span class="whole">${IMG(ING[w])}</span><span class="knife">${IMG('1f52a')}</span>`;fx.classList.add('show','chop');
+   for(let i=0;i<3;i++){await wait(230);popS()}
+   await wait(150);addPieces(bcc,w);await wait(300);
+  }
+  fx.className='fx';fx.innerHTML='';
+ }
  async function next(){
   if(!alive(nm))return;stepBar(R.steps,k);ch.innerHTML='';setBk(null);cue(null);
   if(k>=R.steps.length)return finish();
@@ -1356,30 +1424,35 @@ function cookRun(R){
    $$('#ch .drag').forEach(c=>draggable(c,async()=>{
     if(lock||!alive(nm))return false;
     if(c.dataset.w!==tgt){boop();stat('cook',0);say([['Hmm, try again!','en'],[cookLine(s),'en']],'Hmm, try again!');return false}
-    lock=true;ting();c.classList.add('inbox');stat('cook',1);addStar(into);
-    if(t==='add'){const it=document.createElement('span');it.className='it2';const p=SL[nAdd++%4];it.style.left=p[0]+'%';it.style.top=p[1]+'%';it.innerHTML=IMG(ING[tgt]);bin.appendChild(it)}
-    else{const b=document.createElement('span');b.className='butter';b.innerHTML=IMG(ING.butter);pin.appendChild(b);setTimeout(()=>{b.classList.add('melt');pin.insertAdjacentHTML('afterbegin','<i class="puddle"></i>')},700)}
-    into.classList.remove('jump');void into.offsetWidth;into.classList.add('jump');
+    lock=true;ting();c.classList.add('inbox');stat('cook',1);setBk(null);
+    if(t==='add')await addIng(tgt);
+    else{const b=document.createElement('span');b.className='butter';b.innerHTML='<i></i>';pin.appendChild(b);setTimeout(()=>{b.classList.add('melt');pin.insertAdjacentHTML('afterbegin','<i class="puddle"></i>')},600);await wait(900)}
+    if(!alive(nm))return true;addStar(into);
     await say([[praise(),'en']],praise());k++;next();return true}));
    await speak();return;
   }
   if(t==='mix'||t==='stir'){
-   const area=t==='mix'?bowl:pan,box=t==='mix'?bin:pin;cue(area);await speak();if(!alive(nm))return;
-   if(t==='mix'){const h=ingHtml();scatter(bin,h,Math.max(9,h.length*3),26)}
-   let n=0;await rubZone(area,'1f944',{nm,onMove:()=>{n++;box.querySelectorAll('.pc').forEach(p=>{p.style.left=(6+Math.random()*64)+'%';p.style.top=(10+Math.random()*50)+'%';p.style.rotate=(Math.random()*360|0)+'deg'});area.classList.toggle('wig',n%2===0);if(t==='stir')area.classList.add('hot')},check:()=>n>=24});
-   if(!alive(nm))return;ting();sparkle(innerWidth/2,innerHeight/2,6);await say([[praise(),'en']],praise());k++;return next();
+   const area=t==='mix'?bowl:pan,cc=t==='mix'?bcc:pcc;cue(area);await speak();if(!alive(nm))return;
+   let n=0;const N=24;
+   await rubZone(area,'1f944',{nm,onMove:()=>{n++;rot+=28;setRot(cc,rot);
+     if(t==='mix'&&n===Math.round(N*.5))mixLook();
+     if(t==='stir'){area.classList.add('hot');if(n===Math.round(N*.6))pcc.classList.add('fried')}},check:()=>n>=N});
+   if(!alive(nm))return;ting();await say([[praise(),'en']],praise());k++;return next();
   }
-  if(t==='fire'){const kb=knob;cue(kb);await speak();if(!alive(nm))return;await tapOnce(kb);kb.classList.add('on');stv.classList.add('fire');ting();await wait(500);k++;return next()}
+  if(t==='fire'){cue(knob);await speak();if(!alive(nm))return;await tapOnce(knob);knob.classList.add('on');stv.classList.add('fire');ting();await wait(600);k++;return next()}
   if(t==='pan'){
-   ch.innerHTML=`<div class="card pop drag panc" aria-label="pan" role="button"><span class="em">${PANSVG}</span></div>`;const st=stv;setBk(st);
-   draggable($('#ch .drag'),async()=>{if(!alive(nm))return false;ting();$('#ch .drag').classList.add('inbox');pan.classList.add('on');await wait(400);k++;next();return true});
+   ch.innerHTML=`<div class="card pop drag panc" aria-label="pan" role="button"><span class="em">${PANSVG}</span></div>`;setBk(stv);
+   draggable($('#ch .drag'),async()=>{if(!alive(nm))return false;ting();$('#ch .drag').classList.add('inbox');pan.classList.add('on');await wait(450);k++;next();return true});
    await speak();return;
   }
   if(t==='pour'){
    cue(bowl);await speak();if(!alive(nm))return;await tapOnce(bowl);cue(null);
-   bowl.classList.add('tilt');await wait(600);if(!alive(nm))return;
-   if(R.batter){bin.innerHTML='';pin.insertAdjacentHTML('beforeend','<i class="cake"></i>')}else{const h=ingHtml();bin.innerHTML='';scatter(pin,h,h.length,22);pin.querySelectorAll('.pc').forEach(p=>p.style.width='20%')}
-   ting();await wait(500);bowl.classList.remove('tilt');k++;return next();
+   const col=R.batter||'#efe6d2';kit.style.setProperty('--pc',col);
+   bowl.classList.add('tilt');await wait(550);kit.classList.add('pouring');await wait(700);if(!alive(nm))return;
+   if(R.batter){pin.insertAdjacentHTML('beforeend','<i class="cake"></i>')}
+   else{pcc.style.background=bcc.style.background;bcc.querySelectorAll('.pc').forEach(p=>{const q=p.cloneNode(true);place(q,parseFloat(q.style.width));pcc.appendChild(q)})}
+   bcc.innerHTML='';bcc.style.background='none';bcc.classList.remove('liq');
+   kit.classList.remove('pouring');ting();await wait(300);bowl.classList.remove('tilt');k++;return next();
   }
   if(t==='flip'){
    cue(pan);await speak();if(!alive(nm))return;await tapOnce(pan);cue(null);const c=$('.cake');c.classList.add('flip');ting();await wait(800);c.classList.add('gold');k++;return next();
@@ -1388,6 +1461,11 @@ function cookRun(R){
    const src=stove?pan:bowl;if(t==='cup')dish.querySelector('.plate').innerHTML='';cue(src);await speak();if(!alive(nm))return;await tapOnce(src);cue(null);
    src.classList.add('gone');if(stove)stv.classList.remove('fire');k++;return next();
   }
+ }
+ function mixLook(){
+  if(R.batter){bcc.style.background=R.batter;bcc.classList.add('liq');bcc.querySelectorAll('.pc').forEach(p=>p.classList.add('mash'))}
+  else if(R.id==='rice'){const e=bcc.querySelector('.pc-egg');if(e){e.remove();addPieces(bcc,'fleck')}}
+  bcc.querySelectorAll('.pc:not(.mash)').forEach(p=>place(p,parseFloat(p.style.width)));
  }
  async function finish(){
   stepBar(R.steps,R.steps.length);
