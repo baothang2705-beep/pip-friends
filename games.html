@@ -749,7 +749,7 @@ async function speakTTS(parts,my){
   catch(e){if(e?.code==='not_granted'){TT=null;if(my===sayId)await synth(parts,my)}}}
  else await synth(parts,my)}
 function stopVoice(){try{TT?.stop?.()}catch(e){}try{window.speechSynthesis?.cancel()}catch(e){}try{curFin?.(true);if(AEL&&!AEL.paused)AEL.pause()}catch(e){}}
-function say(parts,bubble){const n=parts.reduce((x,p)=>x+String(p[0]).length,0);return Promise.race([say0(parts,bubble),wait(2500+n*95/(S.rate||1))])}
+function say(parts,bubble){parts=parts.filter(p=>p[1]!=='vi');if(!parts.length)return Promise.resolve();if(bubble&&/[ăâđêôơưạảãáàặẳẵắằậẩẫấầẹẻẽéèệểễếềịỉĩíìọỏõóòộổỗốồợởỡớờụủũúùựửữứừỵỷỹýỳ]/i.test(bubble))bubble=parts.map(p=>p[0]).join(' ');const n=parts.reduce((x,p)=>x+String(p[0]).length,0);return Promise.race([say0(parts,bubble),wait(2500+n*95/(S.rate||1))])}
 async function say0(parts,bubble){
  const my=++sayId;
  if(bubble!==undefined)setBubble(bubble);
@@ -765,7 +765,7 @@ async function say0(parts,bubble){
  }
  if(my===sayId)spk?.classList.remove('talk');
 }
-const li=()=>S.lang==='en'?1:0;
+const li=()=>1;
 const ins=k=>[[L[k][li()],S.lang]];
 const insT=k=>L[k][li()];
 const en=t=>[[t,'en']];
@@ -1390,10 +1390,11 @@ function artStage(nm,scr,bg,ar,crop){
   put(n,x,y,w,cls=''){const e=document.createElement('img');e.src=GI(n);e.className='ai '+cls;e.draggable=false;e.alt='';Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});as.appendChild(e);return e},
   div(cls,x,y,w,h){const e=document.createElement('div');e.className=cls;Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});as.appendChild(e);return e},
   hot(x,y,w,h){return S.div('ahot',x,y,w,h)},
-  move(e,x,y,w,ms=700){ms=Math.round(ms*.75);const a=e.getBoundingClientRect();e.style.transition='none';e.style.transform='';e.style.left=x+'%';e.style.top=y+'%';if(w!=null)e.style.width=w+'%';const b=e.getBoundingClientRect();const k=b.width?a.width/b.width:1;e.style.transform=`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${k})`;void e.offsetWidth;e.style.transition=`transform ${ms}ms cubic-bezier(.3,1.2,.5,1)`;e.style.transform='none';return wait(ms).then(()=>{e.style.transition='';e.style.transform=''})},
+  move(e,x,y,w,ms=700){ms=Math.round(ms*.75);const a=e.getBoundingClientRect();e.style.transition='none';e.style.transform='';e.style.left=x+'%';e.style.top=y+'%';if(w!=null)e.style.width=w+'%';const b=e.getBoundingClientRect();const k=b.width?a.width/b.width:1;const z=S.z||1;e.style.transform=`translate(${(a.left+a.width/2-b.left-b.width/2)/z}px,${(a.top+a.height/2-b.top-b.height/2)/z}px) scale(${k})`;void e.offsetWidth;e.style.transition=`transform ${ms}ms cubic-bezier(.3,1.2,.5,1)`;e.style.transform='none';return wait(ms).then(()=>{e.style.transition='';e.style.transform=''})},
   swap(e,n){e.src=GI(n)},
   tap(els,pulse){const L=Array.isArray(els)?els:[els];if(pulse)L.forEach(e=>e.classList.add('cue'));return new Promise(res=>{const hs=L.map(e=>{const h=ev=>{ev.preventDefault();ev.stopPropagation();L.forEach((x,i)=>{x.removeEventListener('pointerdown',hs[i]);x.classList.remove('cue')});res(e)};e.addEventListener('pointerdown',h);return h})})},
   fx(x,y,html,cls){const e=S.div('afx '+(cls||''),x,y,0,0);e.innerHTML=html||'';return e},
+  zoom(cx,cy,sc,ms=900){S.z=sc;const w=as.offsetWidth,h=as.offsetHeight;as.style.transition=`transform ${ms}ms cubic-bezier(.4,0,.2,1)`;as.style.transform=sc===1?'':`translate(${-(cx/100*w-w/2)*sc}px,${-(cy/100*h-h/2)*sc}px) scale(${sc})`;return wait(ms+50)},
   done(){removeEventListener('resize',fit)}};
  fit();return S}
 async function artChoose(S,nm,target,pool,line,sk){window._AT=target;
@@ -1531,7 +1532,7 @@ function bathArt(){
  const front=S.put('tub-front',61.1,60.3,70.14,'front');
  const sham=S.put('shampoo',9,64,10);const duck=S.put('duck',40,52.5,10,'duck');duck.style.opacity=0;
  const setPig=(x,y,w,ms)=>Promise.all([S.move(pig,x,y,w,ms),S.move(clean,x,y,w,ms)]);
- let bubbles=[];const shower=on=>{let s=$('#shw');if(on&&!s){s=S.div('ashower',53.5,30,12,26);s.id='shw'}if(!on&&s)s.remove()};
+ const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};let bubbles=[];const shower=on=>{let s=$('#shw');if(on&&!s){s=S.div('ashower',53.5,30,12,26);s.id='shw'}if(!on&&s)s.remove()};
  (async()=>{
   pig.classList.add('walk');clean.classList.add('walk');await setPig(30,74,32,1600);pig.classList.remove('walk');clean.classList.remove('walk');
   for(let i=0;i<6;i++)S.div('amudd',18+i*5,80+Math.sin(i)*2,3,1.6);
@@ -1540,15 +1541,15 @@ function bathArt(){
    if(t==='go'){await S.tap([pig,clean],true);if(!ok())return;popS();pig.classList.add('walk');clean.classList.add('walk');await setPig(36,76,32,900);pig.classList.remove('walk');clean.classList.remove('walk')}
    else if(t==='water'){await S.tap(valve,true);if(!ok())return;popS();shower(true);water.style.transition='height 1.8s,top 1.8s';water.style.height='5.2%';await wait(1900);shower(false)}
    else if(t==='intub'){await S.tap([pig,clean],true);if(!ok())return;popS();pig.style.zIndex=clean.style.zIndex=3;await setPig(60,40,30,700);await setPig(60.5,49.5,30,300);
-    duck.style.transition='opacity .5s';duck.style.opacity=1;S.fx(60,52,'','splash')}
-   else if(t==='shampoo'){await S.tap(sham,true);if(!ok())return;popS();await S.move(sham,62,36,10,500);sham.classList.add('tilt');for(let i=0;i<6;i++){bubbles.push(S.div('abub',52+Math.random()*16,42+Math.random()*6,3+Math.random()*2,0))}await wait(700);sham.classList.remove('tilt');await S.move(sham,9,64,10,500)}
-   else if(t==='scrub'){const h=S.hot(44,32,34,20);let n=0;await rubZone(h,'1f9fd',{nm,onMove:()=>{n++;if(bubbles.length<40)bubbles.push(S.div('abub',46+Math.random()*28,36+Math.random()*14,2.5+Math.random()*3,0));const f=Math.min(1,n/26);clean.style.opacity=f;pig.style.opacity=1-f},check:()=>n>=26});h.remove();if(!ok())return;await S1('Bubbles!');if(!ok())return}
+    duck.style.transition='opacity .5s';duck.style.opacity=1;S.fx(60,52,'','splash');await wait(400);await S.zoom(60,46,1.9);sham.style.zIndex=8;S.move(sham,82,52,9,500)}
+   else if(t==='shampoo'){await S.tap(sham,true);if(!ok())return;popS();await S.move(sham,62,36,10,500);sham.classList.add('tilt');for(let i=0;i<6;i++){bubbles.push(B(52+Math.random()*16,42+Math.random()*6,3+Math.random()*2))}await wait(700);sham.classList.remove('tilt');await S.move(sham,82,52,9,500)}
+   else if(t==='scrub'){const h=S.hot(44,32,34,20);let n=0;await rubZone(h,'1f9fd',{nm,onMove:()=>{n++;if(bubbles.length<40)bubbles.push(B(46+Math.random()*28,36+Math.random()*14,2.5+Math.random()*3));const f=Math.min(1,n/26);clean.style.opacity=f;pig.style.opacity=1-f},check:()=>n>=26});h.remove();if(!ok())return;await S1('Bubbles!');if(!ok())return}
    else if(t==='rinse'){await S.tap([head,valve],true);if(!ok())return;popS();shower(true);for(const b of bubbles){b.classList.add('pop');await wait(45)}await wait(500);bubbles.forEach(b=>b.remove());bubbles=[]}
    else if(t==='off'){await S.tap(valve,true);if(!ok())return;popS();shower(false);water.style.height='0%'}
-   else if(t==='towel'){await S.tap(towelHot,true);if(!ok())return;popS();const tw=S.put('towel',88,41,16);tw.id='tw';await S.move(tw,64,38,18,600)}
+   else if(t==='towel'){const tw=S.put('towel',76,40,13);tw.id='tw';tw.style.zIndex=8;await S.tap(tw,true);if(!ok())return;popS();await S.move(tw,64,38,16,600)}
    else if(t==='dry'){const h=S.hot(44,32,34,20);const tw=$('#tw');let n=0;await rubZone(h,'1f9fd',{nm,onMove:()=>{n++;tw.style.left=(60+Math.sin(n)*6)+'%';clean.classList.toggle('wig',n%2===0)},check:()=>n>=22});h.remove();tw.remove();if(!ok())return}
    ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
-  stepBarI(icons,ST.length);clean.style.zIndex=6;await S.move(clean,57,74,34,700);clean.classList.add('happy');sparkle(innerWidth/2,innerHeight*.6,14);confetti(60);fanfare();fireworks(4);
+  stepBarI(icons,ST.length);sham.classList.add('gone');await S.zoom(50,50,1);clean.style.zIndex=6;await S.move(clean,57,74,34,700);clean.classList.add('happy');sparkle(innerWidth/2,innerHeight*.6,14);confetti(60);fanfare();fireworks(4);
   await S1('Your pig is clean!');if(!ok())return;await S1('Oink! Thank you!');if(!ok())return;await wait(400);S.done();reward('ch-bath');
  })();
 }
@@ -1577,9 +1578,9 @@ function cleanArt(){
     await say([[praise(),'en']],praise());if(!ok())return;continue}
    if(t==='broom'||t==='cloth'){await S1(t==='broom'?'Take the broom!':'Take the cloth!');if(!ok())return;await S.tap(t==='broom'?broomHot:cloth,true);if(!ok())return;popS();if(t==='cloth')cloth.style.opacity=0;ting();continue}
    const sw=t==='sweep';await S1(sw?'Sweep the floor!':'Wipe the table!');if(!ok())return;
-   const h=sw?S.hot(4,52,92,44):S.hot(36,26,32,12);let n=0;
+   await (sw?S.zoom(50,72,1.45):S.zoom(51,33,2.3));const h=sw?S.hot(4,52,92,44):S.hot(36,26,32,12);let n=0;
    await rubZone(h,sw?'1f9f9':'1f9fd',{nm,onMove:()=>{n++;if(sw)dirt.forEach(d=>d.style.opacity=Math.max(0,1-n/24));else spill.style.opacity=Math.max(0,1-n/20)},check:()=>n>=(sw?24:20)});
-   h.remove();if(!ok())return;ting();await say([[praise(),'en']],praise());if(!ok())return}
+   h.remove();if(!ok())return;ting();await say([[praise(),'en']],praise());if(!ok())return;await S.zoom(50,50,1)}
   stepBarI(icons,ST.length);const pug=S.put('pug',110,70,22,'pug');await S.move(pug,52,68,24,1200);pug.classList.add('happy');sparkle(innerWidth/2,innerHeight*.55,14);confetti(60);fanfare();fireworks(4);
   await S1('Wow! The room is clean!');if(!ok())return;await wait(400);S.done();reward('ch-clean');
  })();
@@ -2791,7 +2792,7 @@ function parent(){
  ${SKN.map(([k,n])=>{const a=S.st[k],p=pct(a);const lv=S.lv[k]!==undefined?` <small>${S.lv[k]?'Nâng cao':'Cơ bản'}</small>`:'';return `<div class="sk"><span>${n}${lv}</span><div class="bar"><i style="width:${p||0}%"></i></div><span>${p===null?'–':p+'%'}<small> ${a?a[0]+'/'+a[1]:''}</small></span></div>`}).join('')}
  <p class="note">% = số lần chạm đúng / tổng số lần chạm. Toán tự lên mức Nâng cao khi bé đúng ngay lần đầu từ 8/10 câu trở lên, hai lượt liền.</p>
  ${weak.length?`<p><b>Nên luyện thêm:</b> ${esc(weak.join(', '))}</p>`:''}
- <h3>Giọng Pip hướng dẫn</h3><div class="row"><button class="pb${S.lang==='vi'?' sel':''}" data-l="vi">Tiếng Việt</button><button class="pb${S.lang==='en'?' sel':''}" data-l="en">English</button></div>
+ <h3>Giọng Pip hướng dẫn</h3><div class="row"><button class="pb${S.lang==='en'?' sel':''}" data-l="en">English</button></div>
  <h3>Tốc độ đọc</h3><div class="row">${[[.8,'Chậm'],[1,'Vừa'],[1.15,'Nhanh']].map(([r,t])=>`<button class="pb${S.rate===r?' sel':''}" data-r="${r}">${t}</button>`).join('')}</div>
  <h3>Mức Toán (chạm để đổi)</h3><div class="row">${[['count','Đếm'],['compare','So sánh'],['pattern','Quy luật'],['add','Cộng'],['sub','Trừ'],['odd','Khác loại'],['shape','Hình/vị trí'],['clock','Xem giờ']].map(([k,n])=>`<button class="pb${S.lv[k]?' sel':''}" data-m="${k}">${n}: ${S.lv[k]?'Nâng cao':'Cơ bản'}</button>`).join('')}</div>
  <div class="row"><button class="pb" id="test">Nghe thử giọng</button><button class="pb red" id="rs">Xoá tiến độ</button><button class="pb sel" id="cl">Đóng</button></div><div id="rsbox" hidden class="row"><input id="rspw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật mã" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #cdd8e2;width:9em"><button class="pb red" id="rsok">Xoá toàn bộ</button><span id="rsmsg" style="color:#b00020;align-self:center"></span></div><p id="rsmsg2" hidden style="color:#1f7a3a">Đã xoá toàn bộ tiến độ.</p>
