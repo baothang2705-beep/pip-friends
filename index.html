@@ -432,9 +432,63 @@ body[data-scr=home] #app{max-width:1100px;padding-left:0;padding-right:0}
 .bl.fade{opacity:.3;transition:opacity .3s}.bl.pop{animation:blPop .35s forwards}@keyframes blPop{60%{scale:1.35}to{scale:1.6;opacity:0}}
 .bl.no{animation:shakeX .4s 2}
 .shot{position:absolute;width:34px;height:34px;z-index:3;pointer-events:none;background:url(e/2b50.svg) center/contain no-repeat;filter:drop-shadow(0 0 6px #fff)}
+.kit2{position:relative;width:100%;flex:none;height:min(46dvh,440px);background:linear-gradient(transparent 60%,#c98d52 60% 64%,#e2b77f 64%);touch-action:none}
+.bowl2{position:absolute;left:2%;bottom:14%;width:44%;aspect-ratio:200/120;z-index:2;transition:transform .5s}
+.kit2.nost .bowl2{left:18%;width:64%}
+.bowl2:before{content:"";position:absolute;left:2%;right:2%;top:8%;height:30%;border-radius:50%;background:#8a4632}
+.bowl2 .bfront{position:absolute;inset:0;z-index:2;pointer-events:none}.bowl2 .bfront svg{width:100%;height:100%;display:block}
+.bin{position:absolute;left:8%;right:8%;bottom:64%;height:95%;z-index:1;pointer-events:none}
+.it2,.pc{position:absolute;width:42%;display:block}.it2{animation:ckDrop .45s cubic-bezier(.3,1.4,.5,1)}
+.it2 img,.pc img{width:100%;height:auto;display:block}
+.pc{width:26%;transition:left .2s,top .2s,rotate .2s}
+@keyframes ckDrop{from{translate:0 -160%;opacity:0}}@keyframes ckIn{from{opacity:0}}
+.stove{position:absolute;right:2%;bottom:5%;width:50%;height:62%;background:linear-gradient(#eef1f5,#cdd4dc);border-radius:18px;box-shadow:0 6px 0 #0002}
+.stove .burner{position:absolute;left:50%;top:34%;width:66%;aspect-ratio:2/1;translate:-50% -50%;border-radius:50%;background:#3a3f47;box-shadow:inset 0 0 0 7px #59606a}
+.stove .flame{position:absolute;left:50%;top:30%;width:70%;translate:-50% 0;opacity:0;transition:.3s;display:block;z-index:1}.stove .flame img{width:100%;display:block}
+.stove.fire .flame{opacity:1;animation:flk .25s infinite alternate}@keyframes flk{to{scale:1.1 .9}}
+.pan2{position:absolute;left:50%;top:2%;width:104%;translate:-46% 0;opacity:0;transform:translateY(-50px);transition:.4s;z-index:2}
+.pan2.on{opacity:1;transform:none}.pan2.gone{opacity:0}
+.pan2 svg{width:100%;display:block}
+.pin{position:absolute;left:8%;top:14%;width:64%;height:70%;pointer-events:none}
+.knob{position:absolute;left:50%;bottom:8%;translate:-50% 0;width:56px;height:56px;border-radius:50%;background:#fff;border:6px solid #8a939e;box-shadow:0 4px 0 #0003;z-index:3}
+.knob:after{content:"";position:absolute;left:50%;top:3px;width:7px;height:18px;margin-left:-3.5px;background:#e63946;border-radius:4px;transition:transform .3s;transform-origin:50% 19px}
+.knob.on:after{transform:rotate(90deg)}
+.butter{position:absolute;left:34%;top:14%;width:32%;transition:1s}.butter img{width:100%;display:block}.butter.melt{scale:.3;opacity:0}
+.puddle{position:absolute;left:18%;top:18%;width:64%;height:62%;border-radius:50%;background:radial-gradient(#ffe680 30%,#ffd23f00 72%);animation:ckIn 1s}
+.cake{position:absolute;left:12%;top:6%;width:76%;height:86%;border-radius:50%;background:radial-gradient(#fff3c4,#ffd76a);box-shadow:inset 0 -6px 0 #e9b949;animation:ckIn .6s}
+.cake.flip{animation:cflip .8s}@keyframes cflip{50%{transform:translateY(-80px) rotateX(180deg)}}
+.cake.gold{background:radial-gradient(#ffc766,#d98b2b);box-shadow:inset 0 -6px 0 #b76b1c}
+.bowl2.tilt{transform:translate(40%,-30%) rotate(30deg)}
+.bowl2.gone{opacity:0;transition:.4s}
+.pan2.hot:after{content:"";position:absolute;left:22%;top:-34%;width:40%;height:46%;background:radial-gradient(circle at 30% 70%,#fff 0 16%,transparent 18%),radial-gradient(circle at 65% 35%,#fff 0 14%,transparent 16%);opacity:.8;animation:stm 1.4s infinite}
+@keyframes stm{to{translate:0 -24px;opacity:0}}
+.cue{animation:cuePulse 1s infinite}@keyframes cuePulse{50%{scale:1.06;filter:drop-shadow(0 0 12px #fff)}}
+.dish2{position:absolute;left:50%;top:46%;width:min(66%,320px);aspect-ratio:1;translate:-50% -50%;opacity:0;scale:.2;transition:.6s cubic-bezier(.2,1.5,.4,1);z-index:5;pointer-events:none}
+.dish2.show{opacity:1;scale:1}.dish2 .plate,.dish2 .food{position:absolute;inset:0}.dish2 .food{inset:16%}.dish2 img{width:100%;display:block}
+.dots.stepbar{display:flex;gap:3px;align-items:center;justify-content:center}
+.stp{width:20px;height:20px;border-radius:50%;background:#ffffffaa;display:block;padding:3px;box-sizing:border-box;opacity:.55;flex:none;position:relative}
+.stp img,.stp svg{width:100%;height:100%;display:block}
+.stp.now{width:34px;height:34px;padding:4px;background:#fff;opacity:1;box-shadow:0 0 0 3px #ffd23f}
+.stp.ok{opacity:1;background:#c9f3d2}
+.recm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.recm .tile{aspect-ratio:1}
+.panc .em svg{width:100%;display:block}
+@media (min-width:700px){.stp{width:34px;height:34px}.stp.now{width:50px;height:50px}.kit2{height:min(50dvh,560px)}.knob{width:72px;height:72px}}
+.tbin{position:absolute;left:4%;bottom:4%;width:26%;max-width:140px;padding:3%}
+.room .basket.away{opacity:0;transition:opacity .4s;pointer-events:none}
+.toy.trash{background:#f1f1f1d9}
+.tapw{position:absolute;right:4%;top:4%;width:22%;max-width:120px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0002;padding:3%;z-index:4}.tapw img{width:100%;display:block}
+.tapw.on{background:#d6f1ff}
+.water{position:absolute;left:10%;right:14%;bottom:13%;height:0;background:radial-gradient(#bfe9ff,#5ab8f5);border-radius:50%;transition:height 1s ease-out;z-index:0;pointer-events:none}
+.water.full{height:9%}
+body[data-scr=bath] .pet{top:56%}
+body[data-scr=bath] #ch{min-height:120px;background:none}
+.pet{transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1)}.pet.out{opacity:0;transform:translateY(-40px) scale(.6)}
+.tub .tubb{z-index:3}
 body[data-scr=fly]{background:linear-gradient(#3fa9f5,#9fdcff 70%,#d9f3ff)}
 body[data-scr=show]{background:linear-gradient(var(--c1,#cdeeff) 62%,var(--c2,#9fdc8a) 62%)}
-body[data-scr=cook]{background:linear-gradient(#ffe9c4 0 58%,#c98a4b 58% 61%,#e8b77d 61%)}
+body[data-scr=cook]{background:linear-gradient(#fff1d6,#ffe2b0)}
+body[data-scr=cook] .cookc{background:#ffffff80;border-radius:24px;padding:10px}
 body[data-scr=clean]{background:repeating-linear-gradient(90deg,#ffe2bf 0 60px,#ffd9ad 60px 120px) top/100% 50% no-repeat,repeating-linear-gradient(90deg,#c98b52 0 90px,#b97c45 90px 92px) bottom/100% 50% no-repeat}
 body[data-scr=bath]{background:linear-gradient(#cdefff,#cdefff) top/100% 68% no-repeat,repeating-linear-gradient(0deg,#9fd9f2 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,#9fd9f2 0 2px,#bfe7f8 2px 46px)}
 body[data-scr=fly] .sky,body[data-scr=show] .scene,body[data-scr=cook] .kitchen,body[data-scr=clean] .room,body[data-scr=bath] .tub{background:none;border-radius:0;box-shadow:none;max-height:none;overflow:visible}
@@ -515,9 +569,10 @@ const L={
  showDone:['Bé xem xong phim rồi! Giờ mình mở quà để học lại các từ nhé.',"Great watching! Now let's open the presents!"],
  fly:['Bé bắn bóng bay nhé! Nghe Pip gọi tên, rồi chạm vào quả bóng có hình đúng.','Shoot the right balloon!'],
  chores:['Mình cùng làm việc nhà với Pip nhé! Bé chọn nấu ăn, dọn nhà hay tắm cho thú cưng?',"Let's help at home! Cook, clean, or give a bath?"],
- cook:['Mình cùng nấu ăn nhé! Bé nghe Pip nói, rồi kéo đúng đồ ăn vào bát.',"Let's cook! Listen, then drag the food into the bowl!"],
- clean:['Nhà bừa quá! Mình cùng dọn nhà nhé. Bé cầm chổi, chà lên chỗ bẩn.',"What a mess! Let's clean up! Use the broom on the dirt!"],
- bath:['Bé cầm dụng cụ, rồi chà lên người bạn ấy nhé.','Hold the tool and rub, rub, rub!'],
+ cook:['Mình cùng nấu ăn nhé! Bé làm theo từng bước Pip nói.',"Let's cook! Do each step with Pip!"],
+ cookPick:['Hôm nay bé muốn nấu món gì?','What do you want to cook?'],
+ clean:['Nhà bừa quá! Mình cùng dọn nhà nhé. Bé làm theo từng bước Pip nói.',"What a mess! Let's clean up, step by step!"],
+ bath:['Mình cùng tắm cho bạn ấy nhé! Bé làm theo từng bước Pip nói.',"Let's give a bath, step by step!"],
  giftDone:['Giỏi quá! Giờ mình chơi trò tìm hình nhé.',"Great! Now let's find them!"],
  listen:['Bé nghe Pip nói, rồi chạm đúng hình nhé.','Listen, then tap the right picture!'],
  mem:['Bé lật thẻ, tìm hai thẻ giống nhau nhé.','Find two cards that match!'],
@@ -1225,7 +1280,7 @@ function draggable(el,onDrop){
 }
 
 /* ================= NHẬP VAI: VIỆC NHÀ ================= */
-const ING={carrot:'1f955',potato:'1f954',onion:'1f9c5',corn:'1f33d',lettuce:'1f96c',tomato:'1f345',cucumber:'1f952',egg:'1f95a',milk:'1f95b',butter:'1f9c8',banana:'1f34c',strawberry:'1f353',apple:'1f34e',cheese:'1f9c0'};
+const ING={rice:'1f35a',carrot:'1f955',potato:'1f954',onion:'1f9c5',corn:'1f33d',lettuce:'1f96c',tomato:'1f345',cucumber:'1f952',egg:'1f95a',milk:'1f95b',butter:'1f9c8',banana:'1f34c',strawberry:'1f353',apple:'1f34e',cheese:'1f9c0'};
 const RECIPES=[{id:'soup',w:'soup',e:'1f372',ing:['carrot','potato','corn']},{id:'salad',w:'salad',e:'1f957',ing:['lettuce','tomato','cucumber']},{id:'pancakes',w:'pancakes',e:'1f95e',ing:['egg','milk','butter']},{id:'smoothie',w:'a smoothie',e:'1f964',ing:['banana','strawberry','milk']}];
 const CHORES=[['cook','1f9d1-200d-1f373','#ff9f1c'],['clean','1f9f9','#3a86ff'],['bath','1f6c1','#4cc96b']];
 function choreMenu(){
@@ -1254,96 +1309,170 @@ function sparkle(x,y,n=6){for(let i=0;i<n;i++){const s=document.createElement('d
 function blob(par,x,y,size,cls,html=''){const b=document.createElement('div');b.className=cls;b.style.left=x+'%';b.style.top=y+'%';b.style.width=size+'px';b.style.height=size+'px';b.innerHTML=html;par.appendChild(b);return b}
 const near=(el,x,y,m=10)=>{const r=el.getBoundingClientRect();return x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m};
 
-/* --- Nấu ăn --- */
+/* --- Nấu ăn: làm theo từng bước --- */
+const PANSVG=`<svg viewBox="0 0 220 110"><rect x="168" y="47" width="52" height="16" rx="8" fill="#5b3a29"/><ellipse cx="88" cy="58" rx="86" ry="48" fill="#3b3f46"/><ellipse cx="88" cy="55" rx="74" ry="39" fill="#5c626b"/></svg>`;
+const BOWLF=`<svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M4 26 Q100 52 196 26 Q192 112 100 118 Q8 112 4 26Z" fill="#ff7a59"/><path d="M4 26 Q100 52 196 26" stroke="#ffb199" stroke-width="7" fill="none"/><path d="M40 70 Q100 88 160 70" stroke="#ffffff66" stroke-width="6" fill="none"/></svg>`;
+const COOKS=[
+ {id:'rice',w:'fried rice',e:'1f958',steps:[['add','rice'],['add','egg'],['add','carrot'],['mix'],['fire'],['pan'],['butter'],['pour'],['stir'],['plate']]},
+ {id:'pancakes',w:'pancakes',e:'1f95e',batter:1,steps:[['add','egg'],['add','milk'],['add','banana'],['mix'],['fire'],['pan'],['butter'],['pour'],['flip'],['plate']]},
+ {id:'salad',w:'salad',e:'1f957',steps:[['add','lettuce'],['add','tomato'],['add','cucumber'],['add','cheese'],['mix'],['plate']]},
+ {id:'smoothie',w:'a smoothie',e:'1f964',steps:[['add','banana'],['add','strawberry'],['add','milk'],['mix'],['cup']]}];
+const CLINE={mix:'Mix, mix, mix!',fire:'Turn on the stove!',pan:'Put the pan on the stove!',butter:'Add the butter!',pour:'Pour it into the pan!',stir:'Stir, stir, stir!',flip:'Flip it!',plate:'Put it on the plate!',cup:'Pour it into the cup!'};
+const CICON={mix:'1f944',fire:'1f525',butter:'1f9c8',pour:'1f963',stir:'1f944',flip:'1f95e',plate:'1f37d',cup:'1f964'};
+const cookLine=s=>s[0]==='add'?'Add the '+s[1]+'!':CLINE[s[0]];
+function stepBar(steps,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');d.innerHTML=steps.map((s,i)=>`<span class="stp${i<k?' ok':i===k?' now':''}">${s[0]==='add'?IMG(ING[s[1]]):s[0]==='pan'?PANSVG:IMG(CICON[s[0]])}</span>`).join('')}
 function cookGame(){
- const R=RECIPES[(S.cookI=(S.cookI||0)+1)%RECIPES.length];save();
- const nm=screen('cook',topBar(dots(R.ing.length,0))+`<div class="stage"><p class="bubble"></p><div class="kitchen"><div class="dish" id="dish">${IMG(R.e)}</div><div class="basket pot" id="bk">${IMG('1f963')}<i class="steam"></i></div></div><div class="choices cookc" id="ch"></div></div>`);
+ greeted=true;
+ screen('cookm',topBar('',1)+`<div class="stage"><p class="bubble"></p><div class="menu recm">${COOKS.map((r,i)=>`<button class="tile" data-i="${i}" style="background:${['#ff9f1c','#ffcf3c','#4cc96b','#ff6bd5'][i]}" aria-label="${r.w}">${IMG(r.e)}${marks(3,S.best['ck-'+r.id]||0)}</button>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
- let k=0,lock=false;
- const line=w=>'Add the '+w+'!';
- const q=()=>R.ing[k]&&say(en(line(R.ing[k])),line(R.ing[k]));
- async function round(){
-  if(!alive(nm))return;const tgt=R.ing[k];
-  const pool=sh(Object.keys(ING).filter(w=>!R.ing.includes(w))).slice(0,2);const opts=sh([tgt,...pool]);
-  $('#ch').innerHTML=opts.map(w=>`<div class="card pop drag" data-w="${w}" aria-label="${w}" role="button"><span class="em">${IMG(ING[w])}</span></div>`).join('');
-  $$('#ch .drag').forEach(c=>draggable(c,()=>drop(c,tgt)));
-  await q();
+ $$('.recm .tile').forEach(b=>b.addEventListener('click',()=>{ting();cookRun(COOKS[+b.dataset.i])}));
+ say(ins('cookPick'),insT('cookPick'));
+}
+function cookRun(R){
+ RETRY=()=>cookRun(R);
+ const stove=R.steps.some(s=>s[0]==='fire');
+ const nm=screen('cook',topBar('x')+`<div class="stage"><p class="bubble"></p><div class="kit2${stove?'':' nost'}" id="kit"><div class="bowl2" id="bowl"><div class="bin" id="bin"></div><div class="bfront">${BOWLF}</div></div>${stove?`<div class="stove" id="stove"><div class="burner"><i class="flame">${IMG('1f525')}</i></div><div class="pan2" id="pan">${PANSVG}<div class="pin" id="pin"></div></div><button class="knob" id="knob" aria-label="Bật bếp"></button></div>`:''}<div class="dish2" id="dish"><span class="plate">${IMG('1f37d')}</span><span class="food">${IMG(R.e)}</span></div></div><div class="choices cookc" id="ch"></div></div>`);
+ bindTop(()=>cookGame());
+ const bowl=$('#bowl'),bin=$('#bin'),pan=$('#pan'),pin=$('#pin'),ch=$('#ch'),stv=$('#stove'),knob=$('#knob'),dish=$('#dish');
+ const SL=[[4,34],[40,18],[24,52],[60,44]];
+ let k=0,nAdd=0;
+ const setBk=el=>{$$('#bk').forEach(x=>x.removeAttribute('id'));if(el)el.id='bk'};
+ const cue=el=>{$$('.cue').forEach(x=>x.classList.remove('cue'));if(el)el.classList.add('cue')};
+ const speak=()=>{const s=R.steps[k];return s&&say(en(cookLine(s)),cookLine(s))};
+ $('.stepbar')||stepBar(R.steps,0);
+ const tapOnce=el=>new Promise(res=>{const f=e=>{if(!alive(nm))return;e.preventDefault();el.removeEventListener('pointerdown',f);popS();res()};el.addEventListener('pointerdown',f)});
+ const scatter=(box,html,n,sz)=>{box.innerHTML='';for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pc';p.style.left=(6+Math.random()*64)+'%';p.style.top=(10+Math.random()*50)+'%';p.style.width=sz+'%';p.style.rotate=(Math.random()*360|0)+'deg';p.innerHTML=html[i%html.length];box.appendChild(p)}};
+ const ingHtml=()=>[...bin.querySelectorAll('.pc,.it2')].map(x=>x.innerHTML);
+ async function next(){
+  if(!alive(nm))return;stepBar(R.steps,k);ch.innerHTML='';setBk(null);cue(null);
+  if(k>=R.steps.length)return finish();
+  const s=R.steps[k],t=s[0];
+  if(t==='add'||t==='butter'){
+   const tgt=t==='add'?s[1]:'butter';const used=R.steps.filter(x=>x[0]==='add').map(x=>x[1]).concat('butter');
+   const opts=sh([tgt,...sh(Object.keys(ING).filter(w=>!used.includes(w))).slice(0,2)]);
+   ch.innerHTML=opts.map(w=>`<div class="card pop drag" data-w="${w}" aria-label="${w}" role="button"><span class="em">${IMG(ING[w])}</span></div>`).join('');
+   const into=t==='add'?bowl:pan;setBk(into);
+   let lock=false;
+   $$('#ch .drag').forEach(c=>draggable(c,async()=>{
+    if(lock||!alive(nm))return false;
+    if(c.dataset.w!==tgt){boop();stat('cook',0);say([['Hmm, try again!','en'],[cookLine(s),'en']],'Hmm, try again!');return false}
+    lock=true;ting();c.classList.add('inbox');stat('cook',1);addStar(into);
+    if(t==='add'){const it=document.createElement('span');it.className='it2';const p=SL[nAdd++%4];it.style.left=p[0]+'%';it.style.top=p[1]+'%';it.innerHTML=IMG(ING[tgt]);bin.appendChild(it)}
+    else{const b=document.createElement('span');b.className='butter';b.innerHTML=IMG(ING.butter);pin.appendChild(b);setTimeout(()=>{b.classList.add('melt');pin.insertAdjacentHTML('afterbegin','<i class="puddle"></i>')},700)}
+    into.classList.remove('jump');void into.offsetWidth;into.classList.add('jump');
+    await say([[praise(),'en']],praise());k++;next();return true}));
+   await speak();return;
+  }
+  if(t==='mix'||t==='stir'){
+   const area=t==='mix'?bowl:pan,box=t==='mix'?bin:pin;cue(area);await speak();if(!alive(nm))return;
+   if(t==='mix'){const h=ingHtml();scatter(bin,h,Math.max(9,h.length*3),26)}
+   let n=0;await rubZone(area,'1f944',{nm,onMove:()=>{n++;box.querySelectorAll('.pc').forEach(p=>{p.style.left=(6+Math.random()*64)+'%';p.style.top=(10+Math.random()*50)+'%';p.style.rotate=(Math.random()*360|0)+'deg'});area.classList.toggle('wig',n%2===0);if(t==='stir')area.classList.add('hot')},check:()=>n>=24});
+   if(!alive(nm))return;ting();sparkle(innerWidth/2,innerHeight/2,6);await say([[praise(),'en']],praise());k++;return next();
+  }
+  if(t==='fire'){const kb=knob;cue(kb);await speak();if(!alive(nm))return;await tapOnce(kb);kb.classList.add('on');stv.classList.add('fire');ting();await wait(500);k++;return next()}
+  if(t==='pan'){
+   ch.innerHTML=`<div class="card pop drag panc" aria-label="pan" role="button"><span class="em">${PANSVG}</span></div>`;const st=stv;setBk(st);
+   draggable($('#ch .drag'),async()=>{if(!alive(nm))return false;ting();$('#ch .drag').classList.add('inbox');pan.classList.add('on');await wait(400);k++;next();return true});
+   await speak();return;
+  }
+  if(t==='pour'){
+   cue(bowl);await speak();if(!alive(nm))return;await tapOnce(bowl);cue(null);
+   bowl.classList.add('tilt');await wait(600);if(!alive(nm))return;
+   if(R.batter){bin.innerHTML='';pin.insertAdjacentHTML('beforeend','<i class="cake"></i>')}else{const h=ingHtml();bin.innerHTML='';scatter(pin,h,h.length,22);pin.querySelectorAll('.pc').forEach(p=>p.style.width='20%')}
+   ting();await wait(500);bowl.classList.remove('tilt');k++;return next();
+  }
+  if(t==='flip'){
+   cue(pan);await speak();if(!alive(nm))return;await tapOnce(pan);cue(null);const c=$('.cake');c.classList.add('flip');ting();await wait(800);c.classList.add('gold');k++;return next();
+  }
+  if(t==='plate'||t==='cup'){
+   const src=stove?pan:bowl;if(t==='cup')dish.querySelector('.plate').innerHTML='';cue(src);await speak();if(!alive(nm))return;await tapOnce(src);cue(null);
+   src.classList.add('gone');if(stove)stv.classList.remove('fire');k++;return next();
+  }
  }
- async function drop(c,tgt){
-  if(lock||!alive(nm))return false;
-  if(c.dataset.w!==tgt){boop();stat('cook',0);say([['Hmm, try again!','en'],[line(tgt),'en']],'Hmm, try again!');return false}
-  lock=true;ting();c.classList.add('inbox');const bk=$('#bk');bk.classList.remove('jump');void bk.offsetWidth;bk.classList.add('jump');addStar(bk);stat('cook',1);
-  k++;setDots(R.ing.length,k);await say([[praise(),'en']],praise());lock=false;if(!alive(nm))return true;
-  if(k<R.ing.length){round();return true}
-  $('#ch').innerHTML='';
-  await say(en('Mix, mix, mix!'),'Mix, mix, mix!');if(!alive(nm))return true;
-  let n=0;const pot=$('#bk');
-  await rubZone(pot,'1f944',{nm,onMove:()=>{n++;pot.style.setProperty('--st',Math.min(1,n/40));pot.classList.toggle('wig',n%2===0)},check:()=>n>=40});
-  if(!alive(nm))return true;
-  const d=$('#dish');d.classList.add('show');fireworks(4);confetti(40);fanfare();
-  await say(en('Yummy! '+cap(R.w)+'!'),'Yummy! '+cap(R.w)+'!');if(!alive(nm))return true;
-  reward('ch-cook');return true;
+ async function finish(){
+  stepBar(R.steps,R.steps.length);
+  dish.classList.add('show');fireworks(4);confetti(40);fanfare();
+  await say(en('Yummy! '+cap(R.w)+'!'),'Yummy! '+cap(R.w)+'!');if(!alive(nm))return;
+  reward('ck-'+R.id);S.best['ch-cook']=Math.max(S.best['ch-cook']||0,S.best['ck-'+R.id]||0);save();
  }
- say(ins('cook'),insT('cook')).then(round);
+ say(ins('cook'),insT('cook')).then(next);
 }
 
-/* --- Dọn nhà --- */
+/* --- Dọn nhà: cất đồ chơi, bỏ rác, quét nhà --- */
 const TOYS=[['ball','26bd'],['teddy bear','1f9f8'],['car','1f697'],['robot','1f916'],['kite','1fa81'],['drum','1f941']];
+const TRASH=[['paper','1f4f0'],['can','1f96b'],['juice box','1f9c3']];
+function stepBarI(list,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');d.innerHTML=list.map((h,i)=>`<span class="stp${i<k?' ok':i===k?' now':''}">${h}</span>`).join('')}
 function cleanGame(){
- const toys=sh(TOYS).slice(0,4);
- const nm=screen('clean',topBar(dots(toys.length,0))+`<div class="stage"><p class="bubble"></p><div class="room" id="room"><div class="basket tbox" id="bk">${IMG('1f4e6')}</div></div></div>`);
- bindTop(exitTo);
- const room=$('#room');
- const spots=[[14,58],[46,70],[72,52],[26,84],[50,88],[88,56],[36,55]].map(([x,y])=>{const b=blob(room,x,y,62,'dirt');b.hp=4;return b});
- (async()=>{
-  await say(ins('clean'),insT('clean'));if(!alive(nm))return;
-  await say(en('Sweep the floor!'),'Sweep the floor!');if(!alive(nm))return;
-  await rubZone(room,'1f9f9',{nm,onMove:(x,y)=>{spots.forEach(s=>{if(s.hp>0&&near(s,x,y,26)){s.hp--;s.style.opacity=s.hp/4;if(!s.hp){s.remove();popS();sparkle(x,y,4)}}})},check:()=>spots.every(s=>s.hp<=0)});
-  if(!alive(nm))return;ting();fireworks(2);await say([[praise(),'en']],praise());if(!alive(nm))return;
-  const pos=sh([[6,8],[38,6],[66,10],[10,40],[44,38],[70,36]]);
-  toys.forEach(([w,e],i)=>{const t=document.createElement('div');t.className='card drag toy';t.dataset.w=w;t.setAttribute('aria-label',w);t.innerHTML=`<span class="em">${IMG(e)}</span>`;t.style.left=pos[i][0]+'%';t.style.top=pos[i][1]+'%';t.style.rotate=(Math.random()*40-20)+'deg';room.appendChild(t)});
-  const order=sh(toys.map(x=>x[0]));let k=0,lock=false;
-  const line=w=>'Put the '+w+' in the box!';
-  room.querySelectorAll('.toy').forEach(t=>draggable(t,async()=>{
-   if(lock||!alive(nm))return false;const tgt=order[k];
-   if(t.dataset.w!==tgt){boop();stat('clean',0);say([['Hmm, try again!','en'],[line(tgt),'en']],'Hmm, try again!');return false}
-   lock=true;ting();t.classList.add('inbox');const bk=$('#bk');bk.classList.remove('jump');void bk.offsetWidth;bk.classList.add('jump');addStar(bk);stat('clean',1);
-   k++;setDots(toys.length,k);await say([[praise(),'en']],praise());lock=false;if(!alive(nm))return true;
-   if(k<order.length)say(en(line(order[k])),line(order[k]));
-   else{room.classList.add('shine');confetti(50);fanfare();fireworks(4);await say(en('Wow! The room is clean!'),'Wow! The room is clean!');if(alive(nm))reward('ch-clean')}
-   return true}));
-  say(en(line(order[0])),line(order[0]));
- })();
+ const toys=sh(TOYS).slice(0,4),trash=sh(TRASH);
+ const order=[...sh(toys).map(x=>['toy',...x]),...trash.map(x=>['trash',...x]),['sweep']];
+ const icons=order.map(s=>IMG(s[0]==='sweep'?'1f9f9':s[2]));
+ const nm=screen('clean',topBar('x')+`<div class="stage"><p class="bubble"></p><div class="room" id="room"><div class="basket tbox" id="box">${IMG('1f4e6')}</div><div class="basket tbin" id="bin">${IMG('1f5d1')}</div></div></div>`);
+ bindTop(exitTo);stepBarI(icons,0);
+ const room=$('#room'),box=$('#box'),bin=$('#bin');
+ const setBk=el=>{[box,bin].forEach(x=>x.removeAttribute('id'));if(el)el.id='bk'};
+ const spots=[[30,62],[50,72],[70,62],[40,86],[62,88],[20,78],[80,80]].map(([x,y])=>{const b=blob(room,x,y,62,'dirt');b.hp=4;return b});
+ const pos=sh([[4,6],[29,3],[54,7],[77,12],[6,33],[33,30],[60,34]]);
+ [...toys.map(x=>['toy',...x]),...trash.map(x=>['trash',...x])].forEach(([kind,w,e],i)=>{const t=document.createElement('div');t.className='card drag toy'+(kind==='trash'?' trash':'');t.dataset.w=w;t.setAttribute('aria-label',w);t.innerHTML=`<span class="em">${IMG(e)}</span>`;t.style.left=pos[i][0]+'%';t.style.top=pos[i][1]+'%';t.style.rotate=(Math.random()*40-20)+'deg';room.appendChild(t)});
+ let k=0,lock=false;
+ const line=s=>s[0]==='toy'?'Put the '+s[1]+' in the box!':s[0]==='trash'?'Throw the '+s[1]+' in the bin!':'Sweep the floor!';
+ const cueOn=()=>{box.classList.toggle('cue',order[k]&&order[k][0]==='toy');bin.classList.toggle('cue',order[k]&&order[k][0]==='trash')};
+ async function step(){
+  if(!alive(nm))return;stepBarI(icons,k);const s=order[k];
+  if(s[0]==='sweep'){
+   setBk(null);box.classList.add('away');bin.classList.add('away');cueOn();
+   await say(en(line(s)),line(s));if(!alive(nm))return;
+   await rubZone(room,'1f9f9',{nm,onMove:(x,y)=>{spots.forEach(p=>{if(p.hp>0&&near(p,x,y,26)){p.hp--;p.style.opacity=p.hp/4;if(!p.hp){p.remove();popS();sparkle(x,y,4)}}})},check:()=>spots.every(p=>p.hp<=0)});
+   if(!alive(nm))return;k++;stepBarI(icons,k);room.classList.add('shine');confetti(50);fanfare();fireworks(4);
+   await say(en('Wow! The room is clean!'),'Wow! The room is clean!');if(alive(nm))reward('ch-clean');return;
+  }
+  setBk(s[0]==='toy'?box:bin);cueOn();say(en(line(s)),line(s));
+ }
+ room.querySelectorAll('.toy').forEach(t=>draggable(t,async()=>{
+  if(lock||!alive(nm))return false;const s=order[k];if(!s||s[0]==='sweep')return false;
+  if(t.dataset.w!==s[1]){boop();stat('clean',0);say([['Hmm, try again!','en'],[line(s),'en']],'Hmm, try again!');return false}
+  lock=true;ting();t.classList.add('inbox');const bk=$('#bk');bk.classList.remove('jump');void bk.offsetWidth;bk.classList.add('jump');addStar(bk);stat('clean',1);
+  k++;await say([[praise(),'en']],praise());lock=false;if(alive(nm))step();return true}));
+ (async()=>{await say(ins('clean'),insT('clean'));step()})();
 }
 
-/* --- Tắm thú cưng --- */
+/* --- Tắm thú cưng: mở nước, cho vào bồn, xà phòng, xả, lau khô --- */
 const PETS=[['dog','1f415','Woof! Thank you!'],['pig','1f416','Oink! Thank you!'],['sheep','1f411','Baa! Thank you!']];
 function bathGame(){
  const [w,e,thx]=PETS[(S.petI=(S.petI||0)+1)%PETS.length];save();
- const nm=screen('bath',topBar(dots(3,0))+`<div class="stage"><p class="bubble"></p><div class="tub" id="tub"><div class="pet" id="pet">${IMG(e)}</div><div class="tubb">${IMG('1f6c1')}</div></div></div>`);
- bindTop(exitTo);
- const tub=$('#tub'),pet=$('#pet');
+ const icons=['1f6bf',e,'1f9fc','1f6bf','1f9fd'].map(c=>IMG(c));
+ const nm=screen('bath',topBar('x')+`<div class="stage"><p class="bubble"></p><div class="tub" id="tub"><button class="tapw" id="tapw" aria-label="Mở nước">${IMG('1f6bf')}</button><div class="water" id="water"></div><div class="pet out" id="pet">${IMG(e)}</div><div class="tubb">${IMG('1f6c1')}</div></div><div class="choices cookc" id="ch"></div></div>`);
+ bindTop(exitTo);stepBarI(icons,0);
+ const tub=$('#tub'),pet=$('#pet'),tapw=$('#tapw'),ch=$('#ch');
  const mud=[[18,22],[52,16],[30,48],[64,44],[44,70],[76,64]].map(([x,y])=>{const b=blob(pet,x,y,46,'mud');b.hp=3;return b});
  const fx=(cls,x,y)=>{const r=tub.getBoundingClientRect();const b=document.createElement('div');b.className=cls;b.style.left=(x-r.left)+'px';b.style.top=(y-r.top)+'px';tub.appendChild(b);return b};
+ const S1=t=>say(en(t),t);
  (async()=>{
-  await say(en('Oh no! Your '+w+' is dirty!'),'Oh no! Your '+w+' is dirty!');if(!alive(nm))return;
+  await S1('Oh no! Your '+w+' is dirty!');if(!alive(nm))return;
   await say(ins('bath'),insT('bath'));if(!alive(nm))return;
-  // 1. xà phòng
-  await say(en('Soap! Rub, rub, rub!'),'Soap! Rub, rub, rub!');if(!alive(nm))return;
+  // 1. mở nước
+  tapw.classList.add('cue');await S1('Turn on the water!');if(!alive(nm))return;
+  await new Promise(res=>tapw.addEventListener('click',()=>{popS();res()},{once:true}));if(!alive(nm))return;
+  tapw.classList.remove('cue');tapw.classList.add('on');$('#water').classList.add('full');ting();await wait(900);stepBarI(icons,1);
+  // 2. cho vào bồn
+  ch.innerHTML=`<div class="card pop drag" aria-label="${w}" role="button"><span class="em">${IMG(e)}</span></div>`;tub.id='bk';
+  await new Promise(res=>{draggable($('#ch .drag'),async()=>{if(!alive(nm))return false;ting();$('#ch .drag').classList.add('inbox');res();return true});S1('Put the '+w+' in the tub!')});
+  if(!alive(nm))return;tub.removeAttribute('id');pet.classList.remove('out');ch.innerHTML='';await wait(500);stepBarI(icons,2);
+  // 3. xà phòng
+  await S1('Soap! Rub, rub, rub!');if(!alive(nm))return;
   let bubbles=[];
   await rubZone(tub,'1f9fc',{nm,onMove:(x,y)=>{if(!near(pet,x,y,20))return;if(bubbles.length<60)bubbles.push(fx('bub',x+(Math.random()*30-15),y+(Math.random()*30-15)));mud.forEach(m=>{if(m.hp>0&&near(m,x,y,16)){m.hp--;m.style.opacity=m.hp/3}})},check:()=>mud.every(m=>m.hp<=0)&&bubbles.length>=14});
-  if(!alive(nm))return;setDots(3,1);ting();await say(en('Bubbles!'),'Bubbles!');if(!alive(nm))return;
-  // 2. nước
-  await say(en('Water! Wash the bubbles away!'),'Water! Wash the bubbles away!');if(!alive(nm))return;
+  if(!alive(nm))return;stepBarI(icons,3);ting();await S1('Bubbles!');if(!alive(nm))return;
+  // 4. xả nước
+  await S1('Water! Wash the bubbles away!');if(!alive(nm))return;
   await rubZone(tub,'1f6bf',{nm,onMove:(x,y)=>{const d=fx('drop',x+10,y+30);setTimeout(()=>d.remove(),700);bubbles.forEach(b=>{if(!b.gone&&near(b,x,y+40,40)){b.gone=1;b.classList.add('popb');setTimeout(()=>b.remove(),300)}})},check:()=>bubbles.every(b=>b.gone)});
-  if(!alive(nm))return;setDots(3,2);ting();
-  // 3. lau khô
-  await say(en('Dry, dry, dry!'),'Dry, dry, dry!');if(!alive(nm))return;
+  if(!alive(nm))return;stepBarI(icons,4);ting();
+  // 5. lau khô
+  await S1('Dry, dry, dry!');if(!alive(nm))return;
   let n=0;await rubZone(tub,'1f9fd',{nm,onMove:(x,y)=>{if(near(pet,x,y,20)){n++;pet.classList.toggle('wig',n%2===0)}},check:()=>n>=30});
-  if(!alive(nm))return;setDots(3,3);
+  if(!alive(nm))return;stepBarI(icons,5);
   pet.classList.add('clean');sparkle(innerWidth/2,innerHeight/2,12);confetti(50);fanfare();fireworks(4);
-  await say(en('Your '+w+' is clean!'),'Your '+w+' is clean!');if(!alive(nm))return;
-  await say(en(thx),thx);if(!alive(nm))return;
+  await S1('Your '+w+' is clean!');if(!alive(nm))return;
+  await S1(thx);if(!alive(nm))return;
   reward('ch-bath');
  })();
 }
