@@ -701,6 +701,33 @@ body[data-scr=soccer] .stage{position:relative;z-index:3;pointer-events:none}bod
 .gh-soc:after{background:linear-gradient(180deg,#0000 55%,#0005)}
 .gh-sg{position:absolute;left:30%;top:20%;width:46%;height:34%;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#fff5 0 2px,#0000 2px 10px),repeating-linear-gradient(-45deg,#fff5 0 2px,#0000 2px 10px);z-index:1}
 .gh-sb{position:absolute;left:58%;bottom:14%;width:20%;max-width:90px;z-index:1}
+body[data-scr=cookmenu]{background:#fff6e9}
+body[data-scr=cookmenu] .cmstage{flex:none!important;min-height:0!important;height:auto!important;padding:14px 0 10px!important}body[data-scr=cookmenu] .cmstage .bubble{margin:0 auto}
+.cmw{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 16px calc(env(safe-area-inset-bottom) + 22px);max-width:min(560px,62vh);margin:0 auto;width:100%;box-sizing:border-box}
+.cmc{position:relative;border:0;border-radius:26px;aspect-ratio:.84;background:radial-gradient(circle at 50% 38%,#fff 0 30%,var(--c));box-shadow:0 6px 0 var(--d),0 12px 20px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;font:inherit;transition:scale .15s}
+.cmc:active,.cmc.atap{scale:.95}
+.cmc .cmi{width:78%;height:60%;object-fit:contain;filter:drop-shadow(0 6px 5px #0002)}
+.cmc b{font-weight:800;font-size:19px;color:#5b3a1e}
+.agrp{position:absolute;translate:-50% -50%;aspect-ratio:1;z-index:3;will-change:transform}
+.agrp>img{position:absolute;translate:-50% -50%;height:auto;pointer-events:none}
+.agrp.cue{animation:cuei 1s ease-in-out infinite}
+.aoven{position:absolute;translate:-50% -50%;z-index:2;border-radius:8px;background:linear-gradient(#24201e,#3e322a);box-shadow:inset 0 0 24px #000c;transition:background .8s,box-shadow .8s}
+.aoven:before,.aoven:after{content:"";position:absolute;left:5%;right:5%;height:3px;border-radius:2px;background:#8d939a}.aoven:before{top:48%}.aoven:after{top:78%}
+.aoven.hot{background:radial-gradient(ellipse at 50% 20%,#ffd180,#ff8f00 45%,#a33a00);box-shadow:inset 0 0 30px #7a2000}
+.adoor{z-index:5!important;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.4,0,.2,1)!important}
+.adoor.open{transform:perspective(900px) rotateX(-80deg)!important}
+.aknob{z-index:5!important;transition:rotate .5s}.aknob.on{rotate:120deg}
+.aolight{height:auto!important;position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%;z-index:4;background:radial-gradient(circle,#fff59d,#ffb300 45%,#ff6f0000 72%);opacity:0;transition:opacity .4s,scale .4s;pointer-events:none}.aolight.on{opacity:1;scale:2.2}
+.atimer{position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%;z-index:9;background:conic-gradient(#ff7043 var(--p,0%),#fff 0);box-shadow:0 4px 10px #0003;border:4px solid #fff}
+.atimer:after{content:"";position:absolute;inset:22%;border-radius:50%;background:#fff}
+.acutw{position:absolute;inset:0;scale:1 .84;z-index:4;pointer-events:none}.acut{position:absolute;left:50%;top:50%;width:90%;height:1.1%;background:#7a4314a0;translate:-50% -50%;border-radius:3px;z-index:4;scale:0 1;transition:scale .35s}.acut.on{scale:1 1}
+.acream{position:absolute;translate:-50% -50%;aspect-ratio:3.2;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#fdf3e3);box-shadow:0 2px 0 #eadcc6;transition:scale .2s}
+.aspr{height:auto!important;position:absolute;translate:-50% -50%;aspect-ratio:2.8;border-radius:3px;animation:bin .3s;pointer-events:none}
+.aflame{position:absolute;translate:-50% -50%;aspect-ratio:.6;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 72%,#fffbe0,#ffd54f 40%,#ff9800 78%);box-shadow:0 0 16px 6px #ffcc8099;z-index:9;animation:aflk .22s ease-in-out infinite alternate,bin .3s;pointer-events:none}
+.aflame.aout{transition:scale .3s,opacity .3s;scale:.2;opacity:0}
+@keyframes aflk{to{scale:.9 1.1}}
+.asauce{height:auto!important;position:absolute;translate:-50% -50%;aspect-ratio:2.1;border-radius:46% 46% 40% 40%/60% 60% 45% 45%;background:radial-gradient(ellipse at 40% 30%,#8a5a35,#5a3417 60%,#3f230e);transform-origin:50% 0;scale:1 0;transition:scale .6s cubic-bezier(.3,1.4,.5,1);pointer-events:none}.asauce.on{scale:1 1}
+.asauce:after{content:"";position:absolute;left:18%;top:70%;width:12%;height:70%;border-radius:0 0 50% 50%;background:#4a2a12;box-shadow:calc(var(--w,1px)*0) 0 0 #0000}
 </style>
 </head>
 <body>
@@ -1755,7 +1782,7 @@ function bedArt(){
   await S1('Good night, puppy!');if(!ok())return;await S1('Sweet dreams!');if(!ok())return;await wait(600);S.done();reward('ch-bed');
  })();
 }
-function runChore(c){greeted=true;RETRY=()=>runChore(c);({cook:cookArt,clean:cleanArt,bath:bathArt,wash:washArt,dish:dishArt,bed:bedArt})[c]()}
+function runChore(c){greeted=true;RETRY=()=>runChore(c);({cook:cookMenu,pancake:cookArt,pizza:pizzaArt,cake:cakeArt,ice:iceArt,clean:cleanArt,bath:bathArt,wash:washArt,dish:dishArt,bed:bedArt})[c]()}
 /* ===== Trò nhập vai tranh vẽ 2D (ảnh do phụ huynh tạo) ===== */
 const GI=n=>`g/${n}.webp`;
 function artStage(nm,scr,bg,ar,crop){
@@ -1783,7 +1810,150 @@ async function artChoose(S,nm,target,pool,line,sk){window._AT=target;
   await say([['Hmm, try again!','en'],[line,'en']],'Hmm, try again!');if(!alive(nm))return false}}
 const S1=t=>say(en(t),t);
 const artPre=L=>Promise.race([Promise.all(L.map(n=>{const i=new Image();i.src=n.includes('.')?n:GI(n);return i.decode?i.decode().catch(()=>0):0})),wait(3000)]);
-const cookBest=()=>{S.best['ch-cook']=Math.max(S.best['ch-cook']||0,S.best['ck-pancakes']||0);save()};
+/* ---------- NẤU ĂN: CHỌN MÓN ---------- */
+const COOKM=[['pancake','pancakes','Bánh kếp','Pancakes!','#ffe0b2','#f0a35e'],['pizza','p-done','Pizza','Pizza!','#ffccbc','#e57a5a'],['cake','c-done','Bánh sinh nhật','Birthday cake!','#f8d7ef','#d78bbd'],['ice','i-done','Kem ốc quế','Ice cream!','#d4f1f9','#7cc4d8']];
+const cookBest=()=>{S.best['ch-cook']=Math.max(S.best['ch-cook']||0,...['pancakes','pizza','cake','ice'].map(k=>S.best['ck-'+k]||0));save()};
+function cookMenu(){greeted=true;RETRY=()=>cookMenu();
+ screen('cookmenu',topBar('')+`<div class="stage cmstage"><p class="bubble"></p></div><div class="cmw">${COOKM.map(([k,img,vi,,c,d])=>`<button class="cmc" data-k="${k}" style="--c:${c};--d:${d}"><img class="cmi" src="${GI(img)}" alt=""><b>${vi}</b>${marks(3,S.best['ck-'+(k==='pancake'?'pancakes':k)]||0)}</button>`).join('')}</div>`);
+ bindTop(exitTo);let busy=false;
+ document.querySelectorAll('.cmc').forEach(b=>b.addEventListener('click',async()=>{if(busy)return;busy=true;popS();b.classList.add('atap');const m=COOKM.find(x=>x[0]===b.dataset.k);await S1(m[3]);runChore(m[0])}));
+ S1('What do you want to cook?');
+}
+const artGrp=(S,x,y,w,z)=>{const g=S.div('agrp',x,y,w,0);g.style.height='auto';if(z)g.style.zIndex=z;return g};
+const gput=(g,n,x,y,w)=>{const e=document.createElement('img');e.src=GI(n);e.alt='';e.draggable=false;Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});g.appendChild(e);return e};
+const artXF=(S,o,n,inGrp)=>{const e=inGrp?gput(o.parentNode,n,parseFloat(o.style.left),parseFloat(o.style.top),parseFloat(o.style.width)):S.put(n,parseFloat(o.style.left),parseFloat(o.style.top),parseFloat(o.style.width));if(o.style.zIndex)e.style.zIndex=o.style.zIndex;e.style.opacity=0;return e};
+const artIn=async(S,n,x,y,w,z)=>{const e=S.put(n,x,y,w);if(z)e.style.zIndex=z;e.style.left='118%';await S.move(e,x,y,w,650);return e};
+const artOut=(S,e)=>{e.style.pointerEvents='none';return S.move(e,125,parseFloat(e.style.top),null,500).then(()=>e.remove())};
+/* ---------- PIZZA ---------- */
+function pizzaArt(){
+ RETRY=()=>pizzaArt();
+ const TP={pep:['p-pep',15,[[33,38],[63,30],[56,66]],'pepperoni'],mush:['p-mush',13,[[47,28],[71,52],[33,62]],'mushrooms'],olive:['p-olive',9,[[50,48],[75,38],[44,77]],'olives']};
+ const ord=sh(['pep','mush','olive']);
+ const ST=['roll','sauce','cheese',...ord,'paddle','open','in','close','fire','out','cut'];
+ const icons=[SBI('p-pin'),SBI('p-saucebowl'),SBI('p-cheesebowl'),...ord.map(t=>SBI(TP[t][0])),SBI('p-paddle'),IMG('1f6aa'),SBI('p-cheese'),IMG('1f6aa'),IMG('1f525'),SBI('p-done'),IMG('1f52a')];
+ const S=artStage(0,'cook','bg-table',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
+ let g,base,paddle,door,knob,light,cav;
+ (async()=>{await artPre(['p-ball','p-flat','p-sauce','p-cheese','p-done','p-pin','p-saucebowl','p-cheesebowl','p-pep','p-mush','p-olive','p-paddle','bg-oven','o-door','o-knob','spoon','knife']);if(!ok())return;
+  g=artGrp(S,50,46,56,3);base=gput(g,'p-ball',50,50,60);g.classList.add('pop');
+  await S1("Let's make a pizza!");if(!ok())return;
+  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
+   if(t==='roll'){const pin=await artIn(S,'p-pin',50,76,54,6);await S1('Roll the dough!');if(!ok())return;await S.tap(pin,true);if(!ok())return;popS();pin.style.opacity=0;
+    const h=S.hot(20,30,60,32);let n=0;base.style.transition='width .25s';
+    await rubZone(h,'',{nm,img:GI('p-pin'),size:Math.min(260,innerWidth*.5),onMove:()=>{n++;base.style.width=Math.min(94,60+n*1.7)+'%';if(n===10){base.src=GI('p-flat')}},check:()=>n>=20});h.remove();if(!ok())return;base.src=GI('p-flat');base.style.width='94%';pin.remove()}
+   else if(t==='sauce'){const bw=await artIn(S,'p-saucebowl',24,80,22,6);const L='Take the tomato sauce!';await S1(L);if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,80,34,18,600);
+    await S1('Spread the sauce!');if(!ok())return;const s2=artXF(S,base,'p-sauce',1);const h=S.hot(20,30,60,32);let n=0;
+    await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),onMove:()=>{n++;s2.style.opacity=Math.min(1,n/20)},check:()=>n>=20});h.remove();if(!ok())return;base.remove();base=s2;base.style.opacity=1;artOut(S,bw)}
+   else if(t==='cheese'){const bw=await artIn(S,'p-cheesebowl',76,80,24,6);await S1('Sprinkle the cheese!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,62,32,22,600);bw.classList.add('tilt');
+    const c2=artXF(S,base,'p-cheese',1);c2.style.transition='opacity .9s';void c2.offsetWidth;c2.style.opacity=1;await wait(950);base.remove();base=c2;bw.classList.remove('tilt');artOut(S,bw)}
+   else if(TP[t]){const [im,w,spots,word]=TP[t];const piles={};const xs=[22,50,78];
+    sh(['pep','mush','olive']).forEach((q,i)=>{const p=artGrp(S,xs[i],80,26,6);[[30,38],[68,36],[48,68]].forEach(([x,y])=>gput(p,TP[q][0],x,y,TP[q][1]*2.7));piles[q]=p;p.classList.add('awin')});
+    const L=`Put on the ${word}!`;await S1(L);if(!ok())return;if(!await artChoose(S,nm,piles[t],Object.values(piles),L,'cook'))return;popS();
+    Object.entries(piles).forEach(([q,p])=>{if(q!==t)S.vanish(p)});const P=piles[t];
+    for(let i=0;i<3;i++){if(i){await S.tap(P,true);if(!ok())return;popS()}const pc=P.children[P.children.length-1];const r=pc.getBoundingClientRect(),gr=g.getBoundingClientRect();pc.remove();
+     const e=gput(g,im,(r.left+r.width/2-gr.left)/gr.width*100,(r.top+r.height/2-gr.top)/gr.height*100,w*1.15);e.style.transition='left .45s cubic-bezier(.33,0,.2,1),top .45s cubic-bezier(.33,0,.2,1),width .45s';void e.offsetWidth;Object.assign(e.style,{left:spots[i][0]+'%',top:spots[i][1]+'%',width:w+'%'});await wait(470);if(!ok())return}
+    P.remove()}
+   else if(t==='paddle'){paddle=await artIn(S,'p-paddle',50,81,66,2);await S1('Put the pizza on the paddle!');if(!ok())return;await S.tap(paddle,true);if(!ok())return;popS();await S.move(paddle,63,47,96,600);
+    await Promise.all([S.move(g,130,46,56,700),S.move(paddle,143,47,96,700)]);await S.scene('bg-oven',756/1344);if(!ok())return;
+    cav=S.div('aoven',51.06,57.85,58.47,20.9);door=S.put('o-door',50.93,56.92,75.93,'adoor');knob=S.put('o-knob',69.84,37.2,11.11,'aknob');light=S.div('aolight',51.06,37.05,4.8,0);
+    g=artGrp(S,51,88,40,6);base=gput(g,'p-cheese',50,50,94);for(const q of ord){TP[q][2].forEach(([x,y])=>gput(g,TP[q][0],x,y,TP[q][1]))}
+    paddle=S.put('p-paddle',64,89,68);paddle.style.zIndex=5}
+   else if(t==='open'){await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650)}
+   else if(t==='in'){await S1('Put the pizza in the oven!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=3;paddle.style.zIndex=3;
+    await Promise.all([S.move(g,51,60,30,700),S.move(paddle,63,61,51,700)]);await S.move(paddle,63,95,51,450);paddle.remove()}
+   else if(t==='close'){await S1('Close the oven door!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.remove('open');await wait(650)}
+   else if(t==='fire'){await S1('Turn on the oven!');if(!ok())return;await S.tap(knob,true);if(!ok())return;popS();knob.classList.add('on');light.classList.add('on');cav.classList.add('hot');
+    const tm=S.div('atimer',51,25,14,0);tm.style.height='auto';const sayP=S1('The pizza is baking.');for(let i=1;i<=30;i++){tm.style.setProperty('--p',(i/30*100)+'%');if(i===18){base.src=GI('p-done');base.style.width='100%';[...g.children].forEach(c=>{if(c!==base)c.remove()})}await wait(100);if(!ok())return}
+    await sayP;if(!ok())return;tm.remove();ting();knob.classList.remove('on');light.classList.remove('on');cav.classList.remove('hot');await S1('Ding! The pizza is ready!');if(!ok())return}
+   else if(t==='out'){await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);
+    await S1('Take out the pizza!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=7;await S.move(g,51,84,44,700);await S.scene('bg-table',756/1344);if(!ok())return;
+    g=artGrp(S,50,47,80,3);base=gput(g,'p-done',50,50,100);g.classList.add('pop')}
+   else if(t==='cut'){const kn=await artIn(S,'knife',76,82,30,6);await S1('Cut the pizza!');if(!ok())return;await S.tap(kn,true);if(!ok())return;popS();kn.style.opacity=0;
+    const cw=document.createElement('div');cw.className='acutw';g.appendChild(cw);const cuts=[0,45,90,135].map(a=>{const c=document.createElement('i');c.className='acut';c.style.rotate=a+'deg';cw.appendChild(c);return c});const h=S.hot(12,26,76,44);let n=0;
+    await rubZone(h,'',{nm,img:GI('knife'),size:Math.min(200,innerWidth*.4),onMove:()=>{n++;const j=Math.floor(n/5);if(cuts[j-1])cuts[j-1].classList.add('on')},check:()=>n>=20});h.remove();cuts.forEach(c=>c.classList.add('on'));kn.remove();if(!ok())return}
+   ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
+  stepBarI(icons,ST.length);sparkle(innerWidth*.5,innerHeight*.45,16);confetti(60);fanfare();fireworks(4);
+  await S1('Yummy! Pizza!');if(!ok())return;await wait(400);S.done();reward('ck-pizza');cookBest();
+ })();
+}
+/* ---------- BÁNH SINH NHẬT ---------- */
+function cakeArt(){
+ RETRY=()=>cakeArt();
+ const ST=['stand','cream','layer','cover','pink','berry','sprinkle','candles','light','blow'];
+ const icons=[SBI('c-layer'),SBI('c-cream'),SBI('c-layer'),SBI('c-white'),SBI('c-bag'),SBI('c-berry'),SBI('c-sprinkles'),SBI('c-candle2'),IMG('1f525'),IMG('1f382')];
+ const S=artStage(0,'cook','bg-kitchen',941/1672,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
+ const CX=50,TOP=57.6;let cake,stand,top=0,flames=[],cands=[];
+ const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};
+ (async()=>{await artPre(['c-layer','c-two','c-white','c-pink','c-cream','c-bag','c-stand','c-berries','c-berry','c-sprinkles','c-candle1','c-candle2','c-candle3','c-candle4','spoon']);if(!ok())return;
+  await S.zoom(50,62,1.3,700);if(!ok())return;
+  stand=S.put('c-stand',CX,63.5,40);const lay=S.put('c-layer',29,67,20);lay.classList.add('awin');
+  await S1("Let's make a birthday cake!");if(!ok())return;
+  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
+   if(t==='stand'){await S1('Put the cake on the stand!');if(!ok())return;await S.tap(lay,true);if(!ok())return;popS();lay.style.zIndex=3;await S.move(lay,CX,TOP-6.4,30,700);cake=lay;top=TOP-12.8}
+   else if(t==='cream'||t==='cover'){const bw=await artIn(S,'c-cream',70,68,18,6);await S1(t==='cream'?'Spread the cream!':'Cover the cake with cream!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,70,59,17,500);
+    let tgt,h;if(t==='cream'){tgt=S.div('acream',CX,top+1,29,0);tgt.style.height='auto';tgt.style.zIndex=4;tgt.style.scale=0;h=S.hot(30,top-6,40,14)}else{tgt=artXF(S,cake,'c-white');tgt.style.zIndex=4;Object.assign(tgt.style,{width:'33%',top:(TOP-8.1+1.5)+'%'});h=S.hot(28,top-4,44,24)}
+    let n=0;await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),onMove:()=>{n++;const f=Math.min(1,n/20);if(t==='cream')tgt.style.scale=f;else tgt.style.opacity=f},check:()=>n>=20});h.remove();if(!ok())return;
+    if(t==='cover'){cake.remove();cake=tgt;cake.style.zIndex=3;top=TOP-14.7}else S.cr=tgt;artOut(S,bw)}
+   else if(t==='layer'){const l2=await artIn(S,'c-layer',70,68,19,6);await S1('Put on the second layer!');if(!ok())return;await S.tap(l2,true);if(!ok())return;popS();l2.style.zIndex=5;await S.move(l2,CX,top-5.6,30,700);
+    const two=S.put('c-two',CX,TOP-7.5+.8,31);two.style.zIndex=3;cake.remove();l2.remove();S.cr&&S.cr.remove();cake=two;top=TOP-14.2}
+   else if(t==='pink'){const bag=await artIn(S,'c-bag',70,65,20,6);await S1('Squeeze the pink cream!');if(!ok())return;await S.tap(bag,true);if(!ok())return;popS();bag.style.opacity=0;
+    const pk=artXF(S,cake,'c-pink');pk.style.zIndex=4;Object.assign(pk.style,{width:'32%',top:(TOP-8.6+1.6)+'%'});const h=S.hot(28,top-5,44,14);let n=0;
+    await rubZone(h,'',{nm,img:GI('c-bag'),size:Math.min(190,innerWidth*.36),anchor:[.12,.88],onMove:()=>{n++;pk.style.opacity=Math.min(1,n/20)},check:()=>n>=20});h.remove();if(!ok())return;cake.remove();cake=pk;cake.style.zIndex=3;bag.remove();top=TOP-15.6}
+   else if(t==='berry'){const bw=await artIn(S,'c-berries',70,67,18,6);await S1('Put on the strawberries!');if(!ok())return;
+    for(const x of [41,50,59]){await S.tap(bw,true);if(!ok())return;popS();const b=S.put('c-berry',69,63,5);b.style.zIndex=7;await S.move(b,x,top+1.4,5.5,450);if(!ok())return}artOut(S,bw)}
+   else if(t==='sprinkle'){const bw=await artIn(S,'c-sprinkles',70,68,17,6);await S1('Add the sprinkles!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,66,50,18,500);bw.classList.add('tilt');
+    const C=['#ff5d8f','#ffd23f','#4cc9f0','#7bd389','#b388ff','#ff9f43'];for(let i=0;i<26;i++){const d=S.div('aspr',CX-13+Math.random()*26,top+5+Math.random()*9,1.3,0);d.style.background=C[i%6];d.style.rotate=(Math.random()*180)+'deg';d.style.zIndex=5;if(i%3===0)await wait(40)}
+    await wait(300);bw.classList.remove('tilt');artOut(S,bw)}
+   else if(t==='candles'){const xs=[38.5,46,54,61.5];const box=artGrp(S,70,68,20,6);[1,2,3,4].forEach((c,i)=>gput(box,'c-candle'+c,26+i*16,50,10));box.classList.add('awin');
+    await S1('Put on four candles!');if(!ok())return;
+    for(let i=0;i<4;i++){await S.tap(box,true);if(!ok())return;popS();const cv=box.children[0];cv.remove();const c=S.put('c-candle'+(i+1),70,67,3);c.style.zIndex=6;await S.move(c,xs[i],top-3.6,3,450);cands.push(c);if(!ok())return;await say(en(['One!','Two!','Three!','Four!'][i]),['One!','Two!','Three!','Four!'][i]);if(!ok())return}box.remove()}
+   else if(t==='light'){await S1('Light the candles!');if(!ok())return;await S.tap(cands,true);if(!ok())return;popS();
+    const dk=document.createElement('div');dk.className='awdark';Object.assign(dk.style,{inset:0});S.as.parentNode.appendChild(dk);void dk.offsetWidth;dk.style.opacity=.45;S.dk=dk;
+    for(const c of cands){const f=S.div('aflame',parseFloat(c.style.left),top-8.2,2.4,0);f.style.height='auto';flames.push(f);await wait(220)}
+    await S1('Happy birthday to you!');if(!ok())return}
+   else if(t==='blow'){await S1('Make a wish! Blow out the candles!');if(!ok())return;await S.tap([...cands,cake],true);if(!ok())return;popS();
+    for(const f of flames){f.classList.add('aout');await wait(120)}await wait(300);flames.forEach(f=>f.remove());S.dk.style.opacity=0;await wait(500);S.dk.remove()}
+   ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
+  stepBarI(icons,ST.length);sparkle(innerWidth*.5,innerHeight*.45,16);confetti(80);fanfare();fireworks(5);
+  await S1('Hooray! Happy birthday!');if(!ok())return;await wait(400);S.done();reward('ck-cake');cookBest();
+ })();
+}
+/* ---------- KEM ỐC QUẾ ---------- */
+function iceArt(){
+ RETRY=()=>iceArt();
+ const F={pink:['strawberry','i-pink','i-tub-pink'],choc:['chocolate','i-choc','i-tub-choc'],van:['vanilla','i-van','i-tub-van'],mint:['mint','i-mint','i-tub-mint']};
+ const SX={pink:23.8,choc:41.3,van:59.8,mint:77.4},TY=61.4;
+ const want=sh(Object.keys(F)).slice(0,2);
+ const ST=['cone','scoop','f1','f2','sauce','sprinkle','cherry','give'];
+ const icons=[SBI('i-cone'),SBI('i-scoop'),SBI(F[want[0]][1]),SBI(F[want[1]][1]),SBI('i-sauce'),SBI('i-sprinkles'),SBI('i-cherry'),SBI('pug')];
+ const S=artStage(0,'cook','bg-ice',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
+ const ice=[];const add=(e,z)=>{e.style.zIndex=z;ice.push(e);return e};let scooper,pug,cone;
+ (async()=>{await artPre(['i-cone','i-pink','i-choc','i-van','i-mint','i-scoop','i-tub-pink','i-tub-choc','i-tub-van','i-tub-mint','i-sauce','i-holder','i-sprinkles','i-cherry','pug']);if(!ok())return;
+  const tubs={};for(const k in F){tubs[k]=S.put(F[k][2],SX[k],TY,14)}
+  const holder=S.put('i-holder',50,48.4,14);scooper=S.put('i-scoop',27,51,16);const cups=S.hot(78,40,15,13);
+  pug=S.put('pug',72,86,26);pug.style.left='120%';pug.classList.add('walk');await S.move(pug,72,86,26,1200);pug.classList.remove('walk');
+  await S1('Hello! I want an ice cream, please!');if(!ok())return;
+  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
+   if(t==='cone'){await S1('Take a cone!');if(!ok())return;await S.tap(cups,true);if(!ok())return;popS();cups.remove();cone=add(S.put('i-cone',85.3,44,8),4);cone.classList.add('pop');await S.move(cone,50,43,9,700)}
+   else if(t==='scoop'){await S1('Take the scooper!');if(!ok())return;await S.tap(scooper,true);if(!ok())return;popS();scooper.style.zIndex=9;await S.move(scooper,30,44,16,500)}
+   else if(t==='f1'||t==='f2'){const q=want[t==='f1'?0:1],[word,ball]=F[q];const L=`${word[0].toUpperCase()+word.slice(1)} ice cream, please!`;await S1(L);if(!ok())return;
+    if(!await artChoose(S,nm,tubs[q],Object.values(tubs),L,'cook'))return;popS();const tx=SX[q];await S.move(scooper,tx-5,TY-6,16,600);if(!ok())return;scooper.classList.add('wig');await wait(500);scooper.classList.remove('wig');
+    const b=S.put(ball,tx+.5,TY-7.6,8);b.style.zIndex=10;b.classList.add('pop');await wait(250);const by=t==='f1'?37.4:33.2;
+    await Promise.all([S.move(scooper,44.5,by+1.6,16,650),S.move(b,50,by,8,650)]);await S.move(b,50,by,12.5,250);add(b,t==='f1'?5:6);await S.move(scooper,30,44,16,450);
+    if(t==='f2'){artOut(S,scooper);await S.zoom(50,42,1.4,800);if(!ok())return}}
+   else if(t==='sauce'){const bt=await artIn(S,'i-sauce',30,47,7,9);await S1('Pour the chocolate sauce!');if(!ok())return;await S.tap(bt,true);if(!ok())return;popS();await S.move(bt,58,24,7,550);bt.classList.add('tilt');
+    const sc=add(S.div('asauce',50,31.6,11.5,0),7);void sc.offsetWidth;sc.classList.add('on');await wait(700);bt.classList.remove('tilt');artOut(S,bt)}
+   else if(t==='sprinkle'){const bw=await artIn(S,'i-sprinkles',68,50.6,10,9);await S1('Add the sprinkles!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,60,26,9,500);bw.classList.add('tilt');
+    const C=['#ff5d8f','#ffd23f','#4cc9f0','#7bd389','#b388ff','#fff'];for(let i=0;i<16;i++){const d=S.div('aspr',45.5+Math.random()*9,30.4+Math.random()*3.4,1,0);d.style.background=C[i%6];d.style.rotate=(Math.random()*180)+'deg';add(d,8);if(i%3===0)await wait(40)}
+    await wait(250);bw.classList.remove('tilt');artOut(S,bw)}
+   else if(t==='cherry'){const ch=await artIn(S,'i-cherry',39,50.8,5,9);await S1('Put the cherry on top!');if(!ok())return;await S.tap(ch,true);if(!ok())return;popS();await S.move(ch,50,28.2,5,600);add(ch,9)}
+   else if(t==='give'){await S.zoom(50,50,1,700);if(!ok())return;await S1('Give the ice cream to the puppy!');if(!ok())return;await S.tap(cone,true);if(!ok())return;popS();
+    const dx=8,dy=31;await Promise.all(ice.map(e=>{e.style.zIndex=(+e.style.zIndex||0)+10;return S.move(e,parseFloat(e.style.left)+dx,parseFloat(e.style.top)+dy,null,800)}));
+    pug.classList.remove('pop');void pug.offsetWidth;pug.classList.add('pop');sparkle(innerWidth*.66,innerHeight*.72,10);await S1('Yum! Thank you!');if(!ok())return}
+   ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
+  stepBarI(icons,ST.length);confetti(60);fanfare();fireworks(4);
+  await S1('Yummy! Ice cream!');if(!ok())return;await wait(400);S.done();reward('ck-ice');cookBest();
+ })();
+}
 /* ---------- NẤU ĂN: BÁNH KẾP ---------- */
 function cookArt(){
  RETRY=()=>cookArt();
