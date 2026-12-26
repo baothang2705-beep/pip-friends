@@ -1,0 +1,132 @@
+# bed | Trước giờ đi ngủ
+R It's getting late. Are you going to bed soon? | Muộn rồi. Bạn sắp ngủ chưa?
+U Yes, I'm gonna brush my teeth first. | Rồi, tôi đi đánh răng đã.
+R Good idea. What time do you have to get up tomorrow? | Được đấy. Mai mấy giờ bạn phải dậy?
+U I have to get up at six. | Sáu giờ tôi phải dậy.
+R That's early! Did you set an alarm? | Sớm thế! Bạn đặt báo thức chưa?
+U Not yet. Thanks for reminding me. | Chưa. Cảm ơn đã nhắc.
+R No problem. Do you need another blanket? It's cold tonight. | Không có gì. Bạn cần thêm chăn không? Tối nay lạnh.
+U Yes, please. I'm freezing. | Có, cho tôi xin. Tôi lạnh cóng.
+R Here you go. Sleep tight! | Đây nhé. Ngủ ngon!
+U Good night. See you in the morning. | Ngủ ngon. Sáng mai gặp.
+# morning | Buổi sáng vội vàng
+R Good morning! Did you sleep well? | Chào buổi sáng! Bạn ngủ ngon không?
+U Not really. I woke up three times. | Không hẳn. Tôi tỉnh giấc ba lần.
+R Oh no. Do you want some coffee? | Ôi. Uống cà phê không?
+U Yes, please. I really need it. | Có. Tôi rất cần nó.
+R How do you take it? | Bạn uống thế nào?
+U With milk and no sugar, please. | Có sữa, không đường nhé.
+R Sure. Aren't you running late? | Được. Bạn không bị trễ à?
+U Oh no! I have to leave right now. | Thôi chết! Tôi phải đi ngay.
+R Don't forget your keys! | Đừng quên chìa khoá!
+U Thanks! I'll grab breakfast on the way. | Cảm ơn! Tôi mua đồ ăn sáng trên đường.
+# home | Chia việc nhà
+R I'm so hungry. Who's cooking tonight? | Đói quá. Tối nay ai nấu?
+U I'll cook dinner tonight. | Tối nay tôi nấu.
+R Great! What are you making? | Tuyệt! Bạn nấu gì?
+U I'm making chicken and rice. | Tôi nấu gà với cơm.
+R Yum. Do we need anything from the store? | Ngon. Cần mua gì ở cửa hàng không?
+U Yes, we're out of eggs. | Có, nhà hết trứng rồi.
+R Okay, I'll get some. Anything else? | Được, tôi mua. Còn gì nữa không?
+U Could you take out the trash, too? | Bạn đổ rác luôn được không?
+R Sure. And who's doing the dishes? | Được. Thế ai rửa bát?
+U You are! I'm cooking, remember? | Bạn chứ ai! Tôi nấu mà, nhớ không?
+# food | Đi ăn nhà hàng
+R Good evening. How many people? | Chào buổi tối. Mấy người ạ?
+U A table for two, please. | Cho tôi bàn hai người.
+R Right this way. Are you ready to order? | Mời đi lối này. Mình gọi món chưa ạ?
+U Not yet. What do you recommend? | Chưa. Bạn gợi ý món gì?
+R Our grilled salmon is very popular. | Cá hồi nướng rất được ưa chuộng.
+U Sounds good. I'll have that. | Nghe ngon đấy. Cho tôi món đó.
+R Would you like anything to drink? | Anh chị dùng đồ uống gì không?
+U Just water, please. | Nước lọc thôi.
+R Here you are. Is everything okay? | Của anh chị đây. Mọi thứ ổn chứ ạ?
+U It's delicious. Can we get the check, please? | Ngon lắm. Cho chúng tôi tính tiền nhé.
+# move | Hỏi đường
+R Hi there. You look lost. Can I help you? | Chào bạn. Trông bạn như bị lạc. Tôi giúp gì được không?
+U Yes, how do I get to the train station? | Vâng, đến ga tàu đi thế nào?
+R Go straight for two blocks, then turn left. | Đi thẳng hai dãy phố rồi rẽ trái.
+U Two blocks, then turn left. Got it. | Hai dãy phố rồi rẽ trái. Tôi hiểu rồi.
+R It's right next to the bank. | Nó ngay cạnh ngân hàng.
+U How long does it take to walk there? | Đi bộ mất bao lâu?
+R About ten minutes. Do you need a ride? | Khoảng mười phút. Bạn cần đi nhờ xe không?
+U No thanks, I can walk. | Không cần, tôi đi bộ được.
+R Okay. Have a nice day! | Được rồi. Chúc một ngày vui!
+U Thank you so much for your help. | Cảm ơn bạn nhiều vì đã giúp.
+# shop | Mua áo khoác
+R Hi! Can I help you find something? | Chào bạn! Bạn cần tìm gì ạ?
+U Yes, I'm looking for a jacket. | Vâng, tôi tìm áo khoác.
+R What size do you wear? | Bạn mặc cỡ nào?
+U I usually wear a medium. | Tôi thường mặc cỡ M.
+R How about this one? | Cái này thì sao?
+U I like it. Can I try it on? | Tôi thích. Tôi thử được không?
+R Of course. The fitting room is over there. | Tất nhiên. Phòng thử ở đằng kia.
+U It fits well. How much is it? | Vừa lắm. Bao nhiêu tiền?
+R It's on sale for forty dollars. | Đang giảm còn bốn mươi đô.
+U Great, I'll take it. | Tuyệt, tôi lấy.
+# work | Nhờ đồng nghiệp
+R Hey, do you have a minute? | Này, bạn rảnh một phút không?
+U Sure, what's up? | Có, chuyện gì thế?
+R Can you help me with this report? | Giúp tôi bản báo cáo này được không?
+U I'm a little busy. When's the deadline? | Tôi hơi bận. Hạn chót khi nào?
+R It's Friday afternoon. | Chiều thứ Sáu.
+U Okay, I can help you after lunch. | Được, sau bữa trưa tôi giúp.
+R You're the best! Can you send me your notes? | Bạn tuyệt nhất! Gửi tôi ghi chú của bạn nhé?
+U I'll send them to you right now. | Tôi gửi ngay đây.
+R Thanks. See you in the meeting. | Cảm ơn. Gặp bạn ở cuộc họp.
+U See you there. | Gặp ở đó nhé.
+# phone | Gọi điện hẹn gặp
+R Hello, this is Sarah speaking. | A lô, Sarah nghe đây.
+U Hi Sarah, this is Minh calling. | Chào Sarah, tôi là Minh.
+R Hi Minh! How can I help you? | Chào Minh! Tôi giúp gì được?
+U I'd like to set up a meeting with you. | Tôi muốn hẹn gặp bạn.
+R Sure. Are you available tomorrow at nine? | Được. Chín giờ sáng mai bạn rảnh không?
+U Sorry, could you say that again? | Xin lỗi, bạn nói lại được không?
+R Tomorrow at nine in the morning. | Chín giờ sáng mai.
+U Yes, that works for me. | Được, tiện cho tôi.
+R Perfect. I'll text you the address. | Tuyệt. Tôi nhắn địa chỉ cho bạn.
+U Thank you. Talk to you later. | Cảm ơn. Nói chuyện sau nhé.
+# health | Đi khám bệnh
+R Hello. What seems to be the problem? | Chào bạn. Bạn bị sao?
+U I don't feel well. I have a headache. | Tôi không khoẻ. Tôi bị đau đầu.
+R I'm sorry to hear that. When did it start? | Tôi rất tiếc. Bắt đầu từ khi nào?
+U It started two days ago. | Từ hai ngày trước.
+R Do you have a fever? | Bạn có sốt không?
+U Yes, I had a fever last night. | Có, tối qua tôi bị sốt.
+R Are you allergic to any medicine? | Bạn có dị ứng thuốc gì không?
+U No, I'm not. | Không ạ.
+R Take this twice a day and get some rest. | Uống thuốc này ngày hai lần và nghỉ ngơi.
+U Okay. Thank you, doctor. | Vâng. Cảm ơn bác sĩ.
+# social | Làm quen ở bữa tiệc
+R Hi, I don't think we've met. I'm Toby. | Chào, hình như mình chưa gặp nhau. Tôi là Toby.
+U Hi Toby, nice to meet you. I'm Minh. | Chào Toby, rất vui được gặp. Tôi là Minh.
+R Nice to meet you too. Where are you from? | Tôi cũng vậy. Bạn từ đâu đến?
+U I'm from Vietnam. How about you? | Tôi đến từ Việt Nam. Còn bạn?
+R I'm from a robot factory! So, what do you do? | Tôi đến từ nhà máy robot! Bạn làm nghề gì?
+U I work in finance. | Tôi làm trong ngành tài chính.
+R Interesting! Do you enjoy it? | Hay đấy! Bạn có thích không?
+U Yes, but it's stressful sometimes. | Có, nhưng đôi khi áp lực.
+R I get it. What do you do for fun? | Tôi hiểu. Bạn giải trí bằng gì?
+U I like hanging out with my family. | Tôi thích đi chơi với gia đình.
+# travel | Nhận phòng khách sạn
+R Welcome! How can I help you? | Chào mừng quý khách! Tôi giúp gì được ạ?
+U I'd like to check in, please. | Cho tôi nhận phòng.
+R Do you have a reservation? | Quý khách có đặt trước không?
+U Yes, I booked a room for two nights. | Có, tôi đặt phòng hai đêm.
+R May I see your passport? | Cho tôi xem hộ chiếu ạ.
+U Here you go. Is breakfast included? | Đây ạ. Có kèm bữa sáng không?
+R Yes, from six to ten on the first floor. | Có, từ sáu đến mười giờ ở tầng một.
+U Great. What time do we have to check out? | Tuyệt. Mấy giờ phải trả phòng?
+R By noon. Here's your key. Enjoy your stay! | Trước mười hai giờ trưa. Chìa khoá đây. Chúc quý khách vui vẻ!
+U Thank you very much. | Cảm ơn rất nhiều.
+# client | Buổi gặp khách hàng đầu tiên
+R Hi, thanks for meeting with me. | Chào anh, cảm ơn đã gặp tôi.
+U Thank you for your time today. | Cảm ơn anh đã dành thời gian hôm nay.
+R I want to invest, but I don't know where to start. | Tôi muốn đầu tư mà không biết bắt đầu từ đâu.
+U No problem. What are you investing for? | Không sao. Anh đầu tư nhằm mục đích gì?
+R I'm saving for my kids. Is it risky? | Tôi để dành cho con. Có rủi ro không?
+U Every investment has some risk. | Đầu tư nào cũng có rủi ro.
+R I see. Should I buy just one stock? | Tôi hiểu. Tôi có nên mua một cổ phiếu thôi không?
+U No, you should diversify your portfolio. | Không, anh nên đa dạng hoá danh mục.
+R That makes sense. What's next? | Hợp lý. Tiếp theo là gì?
+U I'll send you a summary tomorrow. | Mai tôi sẽ gửi anh bản tóm tắt.
