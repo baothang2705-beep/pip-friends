@@ -620,7 +620,7 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .gh-med{position:absolute;top:4px;right:6px;width:22px}
 @media(min-width:700px){.gh-grid{grid-template-columns:repeat(4,1fr)}.gh-cd{height:230px}.gh-hero{height:320px}.gh-c{width:76px;height:76px}.gh-c img,.gh-c svg{width:52px;height:52px}}
 
-.awstream{position:absolute;z-index:7;translate:-50% 0;height:0;border-radius:3px 3px 45% 45%;background:repeating-linear-gradient(180deg,#ffffff00 0 10px,#ffffff66 10px 14px) 0 0/100% 28px,linear-gradient(90deg,#6dbdeacc,#e6f7ffee 38%,#a8dbf8dd 62%,#62b3e3cc);animation:awflow .35s linear infinite;transition:height .45s ease-in;pointer-events:none}@keyframes awflow{to{background-position:0 28px,0 0}}.awsplash{position:absolute;z-index:7;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#ffffffcc 0 30%,#bfe8ff99 55%,#0000 72%);animation:awspl .4s ease-in-out infinite alternate;pointer-events:none}@keyframes awspl{to{scale:1.25 .85;opacity:.7}}
+.awstream{position:absolute;z-index:7;translate:-50% 0;height:0;border-radius:40% 40% 50% 50%/6% 6% 10% 10%;background:repeating-linear-gradient(180deg,#ffffff00 0 14px,#ffffff38 14px 18px) 0 0/100% 32px,linear-gradient(90deg,#7fc6efb0,#eaf8ffd8 40%,#bfe6fbcc 60%,#76bde8b0);-webkit-mask:linear-gradient(90deg,#0006,#000 25%,#000 75%,#0006);animation:awflow .3s linear infinite;transition:height .45s ease-in;pointer-events:none}@keyframes awflow{to{background-position:0 32px,0 0}}.awsplash{position:absolute;z-index:7;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#ffffffcc 0 30%,#bfe8ff99 55%,#0000 72%);animation:awspl .4s ease-in-out infinite alternate;pointer-events:none}@keyframes awspl{to{scale:1.25 .85;opacity:.7}}
 .awspin{animation:awspin .7s linear infinite}@keyframes awspin{to{rotate:360deg}}
 .awshake{animation:awshake .12s linear infinite}@keyframes awshake{50%{translate:1.5px 0}}
 .awlit{position:absolute;translate:-50% -50%;border-radius:4px;background:#7dffb0;box-shadow:0 0 12px #7dffb0;z-index:3;animation:cuePulse 1s infinite}
@@ -1554,29 +1554,29 @@ function washArt(){
 /* ---------- RỬA BÁT ---------- */
 function dishArt(){
  RETRY=()=>dishArt();
- const D=[['plate','plate',28,52,22,'d-plate'],['bowl','bowl',37,57.5,16,'d-bowl'],['cup','cup',20,57.5,11,'d-cup'],['spoon','spoon',40,49.5,6.5,'d-spoon']];
+ const D=[['plate','plate',28,52,22,'d-plate'],['bowl','bowl',37,57.5,16,'d-bowl'],['cup','cup',24,55,10,'d-cup'],['spoon','spoon',40,49.5,6.5,'d-spoon']];
  const RK={plate:[86,64,18],bowl:[84,71,15],cup:[90,74,10],spoon:[78,65,6]};
  const ST=['water','soap','plate','bowl','cup','spoon','off'];
  const icons=[IMG('1f6b0'),SBI('d-soap'),SBI('d-plate'),SBI('d-bowl'),SBI('d-cup'),SBI('d-spoon'),IMG('1f6b0')];
  const S=artStage(0,'dish','bg-dish',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
  const lever=S.hot(62,37,13,9);
  const dirty={},clean={};for(const [k,,x,y,w] of D){dirty[k]=S.put('d-'+k+'-dirty',x,y,w);clean[k]=S.put('d-'+k,x,y,w);clean[k].style.opacity=0;clean[k].style.pointerEvents='none'}
- const front=S.put('d-sinkfront',37.04,55.8,74.07);front.style.zIndex=5;front.style.pointerEvents='none';const soap=S.put('d-soap',15,40,10),sponge=S.put('d-sponge',85,47,15);
+ const front=S.put('d-sinkfront',37.04,58.04,74.07);front.style.zIndex=5;front.style.pointerEvents='none';const soap=S.put('d-soap',15,38.5,10),sponge=S.put('d-sponge',81,47,14);
  const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};let bubbles=[];let stream=null;
  const both=(k,x,y,w,ms)=>Promise.all([S.move(dirty[k],x,y,w,ms),S.move(clean[k],x,y,w,ms)]);
  (async()=>{await artPre(['d-sponge','d-plate','d-bowl','d-cup','d-spoon']);if(!ok())return;
   await S1('Look! Lots of dirty dishes!');if(!ok())return;await S1("Let's wash the dishes!");if(!ok())return;
   let left=D.map(d=>d[0]);
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
-   if(t==='water'){await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();stream=S.div('awstream',47.9,38.1,3.1,0);void stream.offsetWidth;stream.style.height='15.6%';await wait(450);S.spl=S.div('awsplash',47.9,53.6,7,2.2)}
-   else if(t==='soap'){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=8;await S.move(soap,85,36,10,600);soap.classList.add('tilt');await wait(700);for(let i=0;i<4;i++)bubbles.push(B(80+Math.random()*10,44+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,15,40,10,500);await S.zoom(36,47,1.6,900);if(!ok())return}
+   if(t==='water'){await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();stream=S.div('awstream',47.9,38.1,2.6,0);void stream.offsetWidth;stream.style.height='13%';await wait(450);S.spl=S.div('awsplash',47.4,51.1,6.5,2)}
+   else if(t==='soap'){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=8;await S.move(soap,81,36,10,600);soap.classList.add('tilt');await wait(700);for(let i=0;i<4;i++)bubbles.push(B(76+Math.random()*10,44+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,15,38.5,10,500);await S.zoom(36,47,1.6,900);if(!ok())return}
    else if(t==='off'){await S.zoom(50,50,1,800);await S1('Turn off the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();S.spl&&S.spl.remove();stream.style.transition='opacity .3s';stream.style.opacity=0;await wait(350);stream.remove()}
    else{const k2=left[Math.floor(Math.random()*left.length)],L=`Wash the ${k2}!`;await S1(L);if(!ok())return;
     if(!await artChoose(S,nm,dirty[k2],left.map(w=>dirty[w]),L,'dish'))return;popS();left=left.filter(w=>w!==k2);
     const w0=D.find(d=>d[0]===k2)[4];dirty[k2].style.zIndex=clean[k2].style.zIndex=6;await both(k2,32,44,Math.min(30,w0*1.6),600);
     await S1('Scrub, scrub, scrub!');if(!ok())return;const h=S.hot(16,34,32,20);let n=0;
     await rubZone(h,'',{nm,img:GI('d-sponge'),size:Math.min(190,innerWidth*.34),onMove:()=>{n++;if(bubbles.length<30&&n%2)bubbles.push(B(22+Math.random()*20,38+Math.random()*12,2+Math.random()*2.5));const f=Math.min(1,n/20);clean[k2].style.opacity=f;dirty[k2].style.opacity=1-f},check:()=>n>=20});h.remove();if(!ok())return;
-    await S1('Rinse it!');if(!ok())return;const sh=S.hot(42,37,12,19);await S.tap(sh,true);if(!ok())return;sh.remove();popS();await both(k2,47.9,50.5,Math.min(30,w0*1.5)*.85,500);
+    await S1('Rinse it!');if(!ok())return;const sh=S.hot(42,37,12,19);await S.tap(sh,true);if(!ok())return;sh.remove();popS();await both(k2,47.6,49,Math.min(30,w0*1.5)*.85,500);
     for(const b of bubbles){b.classList.add('pop');await wait(30)}await wait(300);bubbles.forEach(b=>b.remove());bubbles=[];
     const [rx,ry,rw]=RK[k2];await both(k2,rx,ry,rw,700);S.vanish(dirty[k2]);sparkle(innerWidth*.8,innerHeight*.6,5)}
    ting();if(k<ST.length-1){await say([[praise(),'en']],praise());if(!ok())return}}
