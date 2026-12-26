@@ -654,6 +654,30 @@ body[data-scr=balloon] .top{position:relative;z-index:4}body[data-scr=balloon] .
 .gh-bb{position:absolute;width:62px;height:76px;border-radius:50% 50% 48% 48%;z-index:1;box-shadow:inset -8px -10px 0 #0002,inset 8px 8px 0 #fff5}
 .gh-bb:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:40px;background:#fff9}
 .gh-bb.b1{background:#ff5a5f;left:44%;top:22%}.gh-bb.b2{background:#ffc93c;left:60%;top:38%;width:54px;height:66px}.gh-bb.b3{background:#38c172;left:74%;top:16%}.gh-bb.b4{background:#a877ff;left:86%;top:42%;width:48px;height:58px}
+
+body[data-scr=run]{background:#8fd3ff}
+.rw{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(#5ab8f5,#bfe8ff 70%);touch-action:none;user-select:none;-webkit-user-select:none}
+body[data-scr=run] .stage{position:relative;z-index:3;pointer-events:none}body[data-scr=run] .top{position:relative;z-index:4}body[data-scr=run] .bubble{background:#fff;pointer-events:none;position:fixed;top:calc(env(safe-area-inset-top) + 76px);left:50%;translate:-50% 0;margin:0;max-width:86vw}
+.rhill{position:absolute;left:0;right:0;bottom:13%;height:34%;background:radial-gradient(60% 100% at 25% 100%,#7fd08a 0 60%,#0000 61%) 0 100%/520px 100% repeat-x,radial-gradient(50% 90% at 75% 100%,#6cc479 0 60%,#0000 61%) 0 100%/520px 100% repeat-x}
+.rtree{position:absolute;left:0;right:0;bottom:15.5%;height:22%;background:url(e/1f333.svg) 0 100%/auto 70% repeat-x;background-size:110px 110px;background-repeat:repeat-x;opacity:.95}
+.rground{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#5cc15b 0 16px,#46a447 16px 22px,#0000 22px),repeating-linear-gradient(90deg,#c98d52 0 60px,#bd8048 60px 120px);border-top:4px solid #3e9a3f}
+.rpip{position:absolute;bottom:15.4%;z-index:5;aspect-ratio:1;will-change:transform}
+.rpb{width:100%;height:100%;transform-origin:50% 100%}.rpb svg{width:100%;height:100%;display:block}
+.rpip.walk .rpb{animation:rwalk .32s ease-in-out infinite}@keyframes rwalk{50%{translate:0 -6%;rotate:4deg}}
+.rpip.air .rpb{rotate:-8deg;scale:1.05 .95}
+.rpip.rtrip .rpb{animation:rtrip .5s}@keyframes rtrip{30%{rotate:-25deg}70%{rotate:10deg}}
+.rob{position:absolute;left:0;bottom:15.2%;z-index:4;will-change:transform}.rob svg{width:100%;display:block}
+.rq{position:absolute;z-index:6;aspect-ratio:1;border:0;padding:0;border-radius:28%;background:radial-gradient(circle at 35% 30%,#fff,#fff6d8 60%,#ffe08a);box-shadow:0 6px 0 #d9a52b,0 10px 18px #0003;border:4px solid #fff;display:grid;place-items:center;animation:rqin .45s ease-out both,rqf 2.4s ease-in-out .5s infinite alternate}
+.rqi{width:72%;height:72%;display:grid;place-items:center}.rqi img,.rqi svg,.rqi .duo{width:100%;height:100%}
+@keyframes rqin{from{scale:0;opacity:0}}@keyframes rqf{to{translate:0 -8px}}
+.rq.rbump{animation:rbump .3s}@keyframes rbump{40%{translate:0 -22px}}
+.rq.rgood{transition:scale .4s,opacity .4s;scale:1.3;opacity:0}
+.rq.bfade{transition:opacity .4s;opacity:0}.rq.bno{animation:bno .5s}
+.rgoal{position:absolute;bottom:15.5%;z-index:3;width:min(60vw,360px)}.rgoal img{width:100%}
+.gh-run{background:linear-gradient(#5ab8f5,#bfe8ff 62%,#5cc15b 62% 70%,#c98d52 70%)}
+.gh-run:after{background:linear-gradient(180deg,#0000 55%,#0005)}
+.gh-rp{position:absolute;left:52%;bottom:26%;width:28%;max-width:140px;z-index:1;animation:rwalk .4s ease-in-out infinite}.gh-rp svg{width:100%;height:auto;display:block}
+.gh-rl{position:absolute;right:6%;bottom:27%;width:56px;height:28px;border-radius:14px;background:#9a5b2e;border:3px solid #5e3416;z-index:1}
 </style>
 </head>
 <body>
@@ -979,6 +1003,7 @@ function gamesHome(silent){fromPath=false;
  <div style="margin-top:12px">${big('bed','Đi ngủ','','bg-bedroom','50% 34%','b-pug-sleep','width:min(44%,300px);right:5%;bottom:12%','gh-wide')}</div>
  <h2 class="gh-h">Trò chơi</h2>
  <button class="gh-cd gh-wide gh-bal" data-a="${act(go(()=>balloonGame()))}" aria-label="Bắn bóng bay">${st('balloon')}<span class="gh-play"></span><span class="gh-bb b1"></span><span class="gh-bb b2"></span><span class="gh-bb b3"></span><span class="gh-bb b4"></span><span class="gh-lbl">Bắn bóng bay</span></button>
+ <button class="gh-cd gh-wide gh-run" style="margin-top:12px" data-a="${act(go(()=>runGame()))}" aria-label="Pip chạy nhảy">${st('run')}<span class="gh-play"></span><span class="gh-rp">${PIP}</span><span class="gh-rl"></span><span class="gh-lbl">Pip chạy nhảy</span></button>
  <h2 class="gh-h">Học theo chủ đề</h2>
  <div class="gh-grid">${TOPICS.map((t,i)=>tile(i,t)).join('')}</div>
  <h2 class="gh-h">Chơi thêm</h2>
@@ -1203,6 +1228,59 @@ function flyGame(t){
  round();
 }
 
+/* ---------- PIP CHẠY NHẢY ---------- */
+function runGame(){
+ greeted=true;RETRY=()=>runGame();
+ const NQ=6;const pool=TOPICS.filter(t=>!t.abs&&t.items.every(i=>i.q));const rounds=[],used=new Set();
+ while(rounds.length<NQ){const t=pool[Math.floor(Math.random()*pool.length)];const tg=t.items[Math.floor(Math.random()*t.items.length)];if(used.has(tg.id))continue;used.add(tg.id);rounds.push({t,tg})}
+ const OB={log:`<svg viewBox="0 0 120 60"><rect x="4" y="10" width="112" height="46" rx="23" fill="#9a5b2e" stroke="#5e3416" stroke-width="4"/><path d="M20 22h60M30 40h70" stroke="#6e3d1b" stroke-width="4" stroke-linecap="round"/><ellipse cx="96" cy="33" rx="17" ry="21" fill="#e2b07a" stroke="#5e3416" stroke-width="4"/><ellipse cx="96" cy="33" rx="8" ry="11" fill="none" stroke="#a8743f" stroke-width="3"/></svg>`,
+  rock:`<svg viewBox="0 0 100 64"><path d="M8 60c-4-18 8-38 26-44 10-10 30-12 44-2 14 8 20 26 16 46z" fill="#9aa4ae" stroke="#5f6870" stroke-width="4"/><path d="M30 24c8-6 18-8 26-6" stroke="#c9d0d6" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+  bush:`<svg viewBox="0 0 110 70"><circle cx="30" cy="44" r="24" fill="#3fae4f"/><circle cx="58" cy="32" r="28" fill="#4cc15c"/><circle cx="84" cy="46" r="22" fill="#3fae4f"/><rect x="8" y="48" width="96" height="20" rx="10" fill="#3fae4f"/><circle cx="50" cy="22" r="5" fill="#ff7aa8"/><circle cx="74" cy="34" r="5" fill="#ffd23f"/><circle cx="30" cy="34" r="5" fill="#fff"/></svg>`};
+ const nm=screen('run',topBar(dots(NQ,0))+`<div class="stage"><p class="bubble"></p></div><div class="rw" id="rw"><i class="bsun"></i><i class="bcl c1"></i><i class="bcl c2"></i><div class="rhill" id="rh"></div><div class="rtree" id="rt"></div><div class="rground" id="rg"></div><div class="rpip" id="rp"><div class="rpb">${PIP}</div></div></div>`);
+ bindTop(exitTo);
+ const rw=$('#rw'),rp=$('#rp'),rh=$('#rh'),rt=$('#rt'),rg=$('#rg');
+ let W=rw.clientWidth,H=rw.clientHeight;const GY=()=>H*.16;const PX=()=>W*.2;
+ let x=0,speed=0,target=0,vy=0,py=0,phase='run',k=0,obs=[],nextOb=1.2,runT=0,qBls=[],cur=null,trip=0,last=performance.now(),dead=false;
+ const SZ=()=>Math.min(W*.26,170);
+ rp.style.width=SZ()+'px';rp.style.left=PX()+'px';
+ const jump=()=>{if(py<=0.5&&phase!=='q'){vy=H*1.25;popS()}};
+ rw.addEventListener('pointerdown',e=>{if(e.target.closest('.rq'))return;e.preventDefault();jump()});
+ function spawnOb(){const kinds=['log','rock','bush'],t=kinds[Math.floor(Math.random()*3)];const e=document.createElement('div');e.className='rob';e.innerHTML=OB[t];const w=Math.min(W*.2,130);e.style.width=w+'px';rw.appendChild(e);obs.push({e,x:W+w,w,h:w*.55,hit:false})}
+ function frame(now){if(dead||!alive(nm)){dead=true;return}const dt=Math.min(.05,(now-last)/1000);last=now;W=rw.clientWidth;H=rw.clientHeight;
+  speed+=(target-speed)*Math.min(1,dt*4);const v=speed*W;x+=v*dt;
+  rh.style.backgroundPositionX=(-x*.2)+'px';rt.style.backgroundPositionX=(-x*.5)+'px';rg.style.backgroundPositionX=(-x)+'px';
+  if(py>0||vy>0){vy-=H*3.6*dt;py=Math.max(0,py+vy*dt);if(py===0)vy=0}
+  const s=SZ();rp.style.transform=`translate(0,${-py}px)`;rp.classList.toggle('air',py>0);rp.classList.toggle('walk',speed>.05&&py===0);
+  if(phase==='run'){runT+=dt;nextOb-=dt;if(nextOb<=0&&runT<6){spawnOb();nextOb=1.6+Math.random()*1.2}
+   if(runT>=7.5&&!obs.length){phase='stop';target=0;setTimeout(ask,500)}}
+  for(const o of obs.slice()){o.x-=v*dt;o.e.style.transform=`translateX(${o.x}px)`;
+   const pl=PX()+s*.2,pr=PX()+s*.8;if(!o.hit&&o.x<pr&&o.x+o.w>pl&&py<o.h*.8){o.hit=true;boop();rp.classList.remove('rtrip');void rp.offsetWidth;rp.classList.add('rtrip');speed*=.4}
+   if(!o.hit&&o.x+o.w<pl&&!o.ok){o.ok=1;if(py>0)ting()}
+   if(o.x<-o.w-20){o.e.remove();obs.splice(obs.indexOf(o),1)}}
+  requestAnimationFrame(frame)}
+ async function ask(){if(!alive(nm))return;phase='q';cur=rounds[k];cur.miss=0;
+  const opts=sh([cur.tg,...sh(cur.t.items.filter(a=>a!==cur.tg)).slice(0,2)]);const s=SZ();const bw=Math.min(W*.22,150);
+  qBls=opts.map((it,i)=>{const b=document.createElement('button');b.className='rq';b.dataset.id=it.id;b.innerHTML=`<span class="rqi">${pic(it)}</span>`;b.style.width=bw+'px';
+   const cx=W*(.38+i*.24);b.style.left=(cx-bw/2)+'px';b.style.bottom=(GY()+s*.95+H*.06)+'px';b.style.animationDelay=(i*.15)+'s';b._cx=cx;rw.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pick(b)});return b});
+  window._AT=qBls.find(b=>b.dataset.id===cur.tg.id);
+  phase='qa';if(k===0)await say([['Jump and bump the right picture!','en'],...en(cur.tg.q)],cur.tg.q);else await say(en(cur.tg.q),cur.tg.q)}
+ let busy=false;
+ async function pick(b){if(busy||phase!=='qa'||!alive(nm))return;busy=true;const s=SZ();
+  const tx=b._cx-s/2;rp.style.transition='left .45s ease-in-out';rp.style.left=tx+'px';rp.classList.add('walk');await wait(470);rp.classList.remove('walk');
+  vy=H*1.0;popS();await wait(300);if(!alive(nm))return;b.classList.remove('rbump');void b.offsetWidth;b.classList.add('rbump');
+  if(b.dataset.id===cur.tg.id){ting();const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,14);fireworks();b.classList.add('rgood');qBls.forEach(o=>{if(o!==b)o.classList.add('bfade')});
+   if(!cur.miss){stat('run',1);wstat(cur.tg.id,1)}addStar(b);S.seen[cur.tg.id]=1;k++;setDots(NQ,k);
+   await say([[praise(),'en'],[cur.tg.s||cur.tg.w,'en']],cur.tg.s||cur.tg.w);if(!alive(nm))return;
+   qBls.forEach(o=>o.remove());qBls=[];await wait(200);rp.style.left=PX()+'px';await wait(460);rp.style.transition='';
+   busy=false;if(k>=NQ){finish();return}phase='run';runT=0;nextOb=1;target=.32}
+  else{boop();if(!cur.miss){cur.miss=1;stat('run',0);wstat(cur.tg.id,0)}b.classList.add('bno');await say([['Hmm, try again!','en']],'Hmm, try again!');b.classList.remove('bno');if(!alive(nm))return;
+   await wait(150);busy=false}}
+ async function finish(){phase='end';const g=document.createElement('div');g.className='rgoal';g.innerHTML=IMG('1f308');rw.appendChild(g);target=.3;g.style.left=(W*1.05)+'px';
+  await wait(60);g.style.transition='left 2.4s linear';g.style.left=(PX()+SZ()*.1)+'px';await wait(2400);target=0;if(!alive(nm))return;
+  vy=H*1.5;confetti(70);fanfare();fireworks(4);await say([['Hooray! You did it!','en']],'Hooray! You did it!');if(!alive(nm))return;await wait(500);dead=true;reward('run')}
+ (async()=>{await say([["Let's run, Pip!",'en']],"Let's run, Pip!");if(!alive(nm))return;target=.32})();
+ requestAnimationFrame(frame);
+}
 /* ---------- BẮN BÓNG BAY (trò riêng) ---------- */
 function balloonGame(){
  greeted=true;RETRY=()=>balloonGame();
