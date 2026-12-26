@@ -630,6 +630,30 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .awin{animation:awin .5s ease-out}@keyframes awin{from{opacity:0;translate:-50% -56%}}
 .atap{animation:atap .22s ease-out}@keyframes atap{50%{scale:1.12}}.agone{transition:opacity .3s,scale .3s!important;opacity:0!important;scale:.25!important;pointer-events:none}
 .awdrum{clip-path:circle(38% at 50% 50%)}.awhole,.awglass{position:absolute;translate:-50% -50%;aspect-ratio:1;height:auto!important;border-radius:50%;pointer-events:none}.awhole{z-index:2;background:radial-gradient(circle at 50% 45%,#9aa3ad 0 18%,#6c757f 40%,#3c434b 70%,#23282e 100%);box-shadow:inset 0 0 0 6px #2b3036,inset 0 10px 30px #0008}.awglass{z-index:4;background:linear-gradient(135deg,#ffffff00 30%,#ffffff55 42%,#ffffff00 52%,#ffffff00 60%,#ffffff33 66%,#ffffff00 72%);box-shadow:inset 0 0 0 5px #3a4048}
+
+body[data-scr=balloon]{background:#8fd3ff}
+.bsky{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(#5ab8f5,#a9e0ff 60%,#d9f3ff);touch-action:none}
+.bsun{position:absolute;right:8%;top:14%;width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff6b0,#ffd23f 60%,#ffc10700 72%)}
+.bcl{position:absolute;height:44px;border-radius:30px;background:#fff;opacity:.9;box-shadow:30px -14px 0 4px #fff,62px 0 0 -2px #fff;animation:bcl 40s linear infinite}
+.bcl.c1{top:20%;width:90px;left:-30%}.bcl.c2{top:42%;width:70px;left:-30%;animation-duration:55s;animation-delay:-20s}.bcl.c3{top:62%;width:80px;left:-30%;animation-duration:48s;animation-delay:-35s}
+@keyframes bcl{to{left:130%}}
+.bhill{position:absolute;bottom:-60px;border-radius:50%;background:#5fc46e}.bhill.h1{left:-20%;width:90%;height:180px}.bhill.h2{right:-25%;width:95%;height:150px;background:#4cb35d}
+.bball{position:absolute;bottom:0;width:min(23vw,170px);translate:-50% 0;animation:brise var(--d) linear infinite;z-index:2;cursor:pointer}
+@keyframes brise{from{transform:translateY(110%)}to{transform:translateY(calc(-100vh - 20%))}}
+.bsw{display:block;position:relative;animation:bsw 2.6s ease-in-out infinite alternate}@keyframes bsw{from{rotate:-6deg}to{rotate:6deg}}
+.bsvg{width:100%;display:block}
+.bpic{position:absolute;left:50%;top:39%;translate:-50% -50%;width:58%;aspect-ratio:1;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 2px 6px #0002}
+.bpic img,.bpic svg,.bpic .duo{width:76%;height:76%}
+.bball.bpop{animation-play-state:paused;pointer-events:none}.bball.bpop .bsw{animation:bpop .35s ease-out forwards}@keyframes bpop{60%{scale:1.35;opacity:1}to{scale:1.6;opacity:0}}
+.bball.bfade{animation-play-state:paused;transition:opacity .4s;opacity:0;pointer-events:none}
+.bball.bno .bsw{animation:bno .5s}@keyframes bno{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
+body[data-scr=balloon] .stage{position:relative;z-index:3;pointer-events:none}body[data-scr=balloon] .stage>*{pointer-events:auto}body[data-scr=balloon] .bsky{pointer-events:auto}
+body[data-scr=balloon] .top{position:relative;z-index:4}body[data-scr=balloon] .bubble{position:relative;z-index:4;background:#fff}
+.gh-bal{background:linear-gradient(#5ab8f5,#bfe8ff)}
+.gh-bal:after{background:linear-gradient(180deg,#0000 55%,#0005)}
+.gh-bb{position:absolute;width:62px;height:76px;border-radius:50% 50% 48% 48%;z-index:1;box-shadow:inset -8px -10px 0 #0002,inset 8px 8px 0 #fff5}
+.gh-bb:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:40px;background:#fff9}
+.gh-bb.b1{background:#ff5a5f;left:44%;top:22%}.gh-bb.b2{background:#ffc93c;left:60%;top:38%;width:54px;height:66px}.gh-bb.b3{background:#38c172;left:74%;top:16%}.gh-bb.b4{background:#a877ff;left:86%;top:42%;width:48px;height:58px}
 </style>
 </head>
 <body>
@@ -953,6 +977,8 @@ function gamesHome(silent){fromPath=false;
  <div class="gh-row">${big('bath','Tắm cho heo','','bg-bath','50% 55%','pig','width:66%;right:0;bottom:15%','')}${big('clean','Dọn phòng','','bg-living','50% 22%','broom','width:46%;right:4%;bottom:12%;rotate:18deg','')}</div>
  <div class="gh-row">${big('wash','Giặt quần áo','','bg-laundry','50% 40%','w-basket-full','width:62%;right:2%;bottom:14%','')}${big('dish','Rửa bát','','bg-dish','50% 50%','d-plate-dirty','width:60%;right:4%;bottom:16%','')}</div>
  <div style="margin-top:12px">${big('bed','Đi ngủ','','bg-bedroom','50% 34%','b-pug-sleep','width:min(44%,300px);right:5%;bottom:12%','gh-wide')}</div>
+ <h2 class="gh-h">Trò chơi</h2>
+ <button class="gh-cd gh-wide gh-bal" data-a="${act(go(()=>balloonGame()))}" aria-label="Bắn bóng bay">${st('balloon')}<span class="gh-play"></span><span class="gh-bb b1"></span><span class="gh-bb b2"></span><span class="gh-bb b3"></span><span class="gh-bb b4"></span><span class="gh-lbl">Bắn bóng bay</span></button>
  <h2 class="gh-h">Học theo chủ đề</h2>
  <div class="gh-grid">${TOPICS.map((t,i)=>tile(i,t)).join('')}</div>
  <h2 class="gh-h">Chơi thêm</h2>
@@ -1177,6 +1203,35 @@ function flyGame(t){
  round();
 }
 
+/* ---------- BẮN BÓNG BAY (trò riêng) ---------- */
+function balloonGame(){
+ greeted=true;RETRY=()=>balloonGame();
+ const N=8,X=[16,39,61,84],COLS=[['#ff5a5f','#c9182b'],['#ffc93c','#e59a00'],['#38c172','#1f8a4c'],['#4f9dff','#1f63c9'],['#a877ff','#6f3fd1'],['#ff7fc8','#d23f94']];
+ const pool=TOPICS.filter(t=>!t.abs&&t.items.every(i=>i.q));
+ const rounds=[];const used=new Set();
+ while(rounds.length<N){const t=pool[Math.floor(Math.random()*pool.length)];const tg=t.items[Math.floor(Math.random()*t.items.length)];if(used.has(tg.id))continue;used.add(tg.id);rounds.push({t,tg})}
+ const nm=screen('balloon',topBar(dots(N,0))+`<div class="stage"><p class="bubble"></p><div class="bsky" id="bsky"><i class="bsun"></i><i class="bcl c1"></i><i class="bcl c2"></i><i class="bcl c3"></i><i class="bhill h1"></i><i class="bhill h2"></i></div><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button></div>`);
+ bindTop(exitTo);const sky=$('#bsky');let k=0,busy=true,cur=null,bls=[];
+ const q=()=>cur&&say(en(cur.tg.q),cur.tg.q);$('#spk').addEventListener('click',q);
+ const BAL=(c)=>`<svg viewBox="0 0 120 170" class="bsvg"><defs><radialGradient id="g${c[0].slice(1)}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".18" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient></defs><path d="M60 150c0 8-6 10-2 20" stroke="#8a8a8a" stroke-width="2" fill="none"/><ellipse cx="60" cy="66" rx="54" ry="64" fill="url(#g${c[0].slice(1)})"/><path d="M53 128l7 10 7-10z" fill="${c[1]}"/><ellipse cx="38" cy="36" rx="10" ry="17" fill="#fff" opacity=".45" transform="rotate(-25 38 36)"/></svg>`;
+ function spawn(opts){bls.forEach(b=>b.remove());const cs=sh(COLS);
+  bls=opts.map((it,i)=>{const b=document.createElement('div');b.className='bball';b.dataset.id=it.id;b.style.left=X[i]+'%';b.style.setProperty('--d',(9+Math.random()*2.5)+'s');b.style.animationDelay=(-Math.random()*1.2-i*.5)+'s';
+   b.innerHTML=`<span class="bsw" style="animation-delay:${-i*.7}s">${BAL(cs[i])}<span class="bpic">${pic(it)}</span></span>`;
+   b.addEventListener('pointerdown',e=>{e.preventDefault();hit(b)});sky.appendChild(b);return b})}
+ async function hit(b){if(busy||!alive(nm))return;busy=true;
+  if(b.dataset.id===cur.tg.id){
+   ting();const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height*.4,14);fireworks();b.classList.add('bpop');bls.forEach(x=>{if(x!==b)x.classList.add('bfade')});
+   if(!cur.miss){stat('balloon',1);wstat(cur.tg.id,1)}addStar(b);S.seen[cur.tg.id]=1;k++;setDots(N,k);
+   await say([[praise(),'en'],[cur.tg.s||cur.tg.w,'en']],cur.tg.s||cur.tg.w);if(!alive(nm))return;
+   if(k>=N){reward('balloon')}else round();
+  }else{
+   boop();if(!cur.miss){cur.miss=1;stat('balloon',0);wstat(cur.tg.id,0)}b.classList.remove('bno');void b.offsetWidth;b.classList.add('bno');
+   await say([['Hmm, try again!','en']],'Hmm, try again!');if(!alive(nm))return;busy=false}
+ }
+ async function round(){cur=rounds[k];const others=sh(cur.t.items.filter(a=>a!==cur.tg)).slice(0,3);spawn(sh([cur.tg,...others]));window._AT=bls.find(b=>b.dataset.id===cur.tg.id);
+  cur.miss=0;busy=false;if(k===0)await say([['Pop the right balloon!','en'],...en(cur.tg.q)],cur.tg.q);else await q()}
+ round();
+}
 /* ================= TIẾNG ANH 3: LẬT THẺ ================= */
 function memGame(t){
  const pairs=sh(t.items).slice(0,3);const cards=sh([...pairs,...pairs]);
