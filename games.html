@@ -678,6 +678,29 @@ body[data-scr=run] .stage{position:relative;z-index:3;pointer-events:none}body[d
 .gh-run:after{background:linear-gradient(180deg,#0000 55%,#0005)}
 .gh-rp{position:absolute;left:52%;bottom:26%;width:28%;max-width:140px;z-index:1;animation:rwalk .4s ease-in-out infinite}.gh-rp svg{width:100%;height:auto;display:block}
 .gh-rl{position:absolute;right:6%;bottom:27%;width:56px;height:28px;border-radius:14px;background:#9a5b2e;border:3px solid #5e3416;z-index:1}
+
+body[data-scr=soccer]{background:#4cae4f}
+.sw{position:fixed;inset:0;z-index:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#4cae4f}
+body[data-scr=soccer] .stage{position:relative;z-index:3;pointer-events:none}body[data-scr=soccer] .top{position:relative;z-index:4}body[data-scr=soccer] .bubble{background:#fff;pointer-events:none;position:fixed;top:calc(env(safe-area-inset-top) + 76px);left:50%;translate:-50% 0;margin:0;max-width:86vw}
+.sstand{position:absolute;left:0;right:0;top:0;height:30%;background:radial-gradient(circle,#ff8a8a99 0 2px,#0000 3px) 0 0/26px 20px,radial-gradient(circle,#ffe07a99 0 2px,#0000 3px) 13px 10px/26px 20px,linear-gradient(#3a62a8,#4f7fcf)}
+.sstand:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:#1f3a6e}
+.spitch{position:absolute;left:0;right:0;top:30%;bottom:0;background:repeating-linear-gradient(180deg,#5cc15b 0 9%,#4fb14f 9% 18%)}
+.sline{position:absolute;border:4px solid #ffffffcc}.sline.l1{left:8%;right:8%;top:0;height:28%;border-top:0}.sline.l2{left:28%;right:28%;top:0;height:12%;border-top:0}
+.sspot{position:absolute;left:50%;top:69%;width:14px;height:10px;border-radius:50%;background:#fff;translate:-50% -50%}
+.sgoal{position:absolute;left:6%;right:6%;top:16%;height:25%;z-index:5}.sgoal-svg{width:100%;height:100%;display:block}
+.sgoal.snetw .sgoal-svg{animation:snetw .5s}@keyframes snetw{40%{scale:1.04 1.08}}
+.starget{position:absolute;top:40%;translate:-50% -50%;width:min(26%,17vh);aspect-ratio:1;border:0;padding:0;border-radius:22%;background:radial-gradient(circle at 35% 30%,#fff,#f4f7ff 70%,#dfe7f7);border:4px solid #fff;box-shadow:0 5px 0 #b9c6dd,0 8px 14px #0003;display:grid;place-items:center;animation:rqin .45s ease-out both;z-index:3}
+.sti{width:72%;height:72%;display:grid;place-items:center}.sti img,.sti svg,.sti .duo{width:100%;height:100%}
+.starget.rgood{transition:scale .4s,opacity .4s;scale:1.3;opacity:0}.starget.bfade{transition:opacity .4s;opacity:.25}.starget.bno{animation:bno .5s}
+.skeep{position:absolute;left:50%;top:36%;width:18%;translate:-50% -50%;z-index:6;transform-origin:50% 90%;pointer-events:none}
+.skeep.skeepc{animation:hop .5s 2}
+.sball{position:absolute;left:50%;top:78%;width:17%;translate:-50% -50%;z-index:7;pointer-events:none;filter:none}
+.sball.skick{animation:skick .2s}@keyframes skick{50%{scale:.85 1.1}}
+.sgoaltxt{position:absolute;left:50%;top:44%;translate:-50% -50%;z-index:6;font:800 64px "Baloo 2";color:#ffd23f;-webkit-text-stroke:3px #c2410c;text-shadow:0 6px 0 #0004;animation:sgoal 1.6s ease-out forwards;pointer-events:none}@keyframes sgoal{0%{scale:.2;opacity:0}20%{scale:1.2;opacity:1}80%{opacity:1}to{scale:1;opacity:0}}
+.gh-soc{background:linear-gradient(#3d6bb8 0 28%,#5cc15b 28% 46%,#4fb14f 46% 64%,#5cc15b 64%)}
+.gh-soc:after{background:linear-gradient(180deg,#0000 55%,#0005)}
+.gh-sg{position:absolute;left:30%;top:20%;width:46%;height:34%;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#fff5 0 2px,#0000 2px 10px),repeating-linear-gradient(-45deg,#fff5 0 2px,#0000 2px 10px);z-index:1}
+.gh-sb{position:absolute;left:58%;bottom:14%;width:20%;max-width:90px;z-index:1}
 </style>
 </head>
 <body>
@@ -1004,6 +1027,7 @@ function gamesHome(silent){fromPath=false;
  <h2 class="gh-h">Trò chơi</h2>
  <button class="gh-cd gh-wide gh-bal" data-a="${act(go(()=>balloonGame()))}" aria-label="Bắn bóng bay">${st('balloon')}<span class="gh-play"></span><span class="gh-bb b1"></span><span class="gh-bb b2"></span><span class="gh-bb b3"></span><span class="gh-bb b4"></span><span class="gh-lbl">Bắn bóng bay</span></button>
  <button class="gh-cd gh-wide gh-run" style="margin-top:12px" data-a="${act(go(()=>runGame()))}" aria-label="Pip chạy nhảy">${st('run')}<span class="gh-play"></span><span class="gh-rp">${PIP}</span><span class="gh-rl"></span><span class="gh-lbl">Pip chạy nhảy</span></button>
+ <button class="gh-cd gh-wide gh-soc" style="margin-top:12px" data-a="${act(go(()=>soccerGame()))}" aria-label="Đá bóng">${st('soccer')}<span class="gh-play"></span><span class="gh-sg"></span><img class="gh-sb" src="e/26bd.svg" alt=""><span class="gh-lbl">Đá bóng</span></button>
  <h2 class="gh-h">Học theo chủ đề</h2>
  <div class="gh-grid">${TOPICS.map((t,i)=>tile(i,t)).join('')}</div>
  <h2 class="gh-h">Chơi thêm</h2>
@@ -1228,6 +1252,41 @@ function flyGame(t){
  round();
 }
 
+/* ---------- ĐÁ BÓNG ---------- */
+function soccerGame(){
+ greeted=true;RETRY=()=>soccerGame();
+ const NQ=6;const pool=TOPICS.filter(t=>!t.abs&&t.items.every(i=>i.q));const rounds=[],used=new Set();
+ while(rounds.length<NQ){const t=pool[Math.floor(Math.random()*pool.length)];const tg=t.items[Math.floor(Math.random()*t.items.length)];if(used.has(tg.id))continue;used.add(tg.id);rounds.push({t,tg})}
+ const GOAL=`<svg viewBox="0 0 300 120" preserveAspectRatio="none" class="sgoal-svg"><defs><pattern id="snet" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/></pattern></defs><rect x="6" y="6" width="288" height="114" fill="#ffffff22"/><rect x="6" y="6" width="288" height="114" fill="url(#snet)"/><path d="M6 120V6h288v114" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M6 120V6h288v114" fill="none" stroke="#dfe6ee" stroke-width="3"/></svg>`;
+ const nm=screen('soccer',topBar(dots(NQ,0))+`<div class="stage"><p class="bubble"></p></div><div class="sw" id="sw"><div class="sstand"></div><div class="spitch"><i class="sline l1"></i><i class="sline l2"></i><i class="sspot"></i></div><div class="sgoal" id="sg">${GOAL}</div><img class="skeep" id="sk" src="${GI('pug')}" alt=""><img class="sball" id="sb" src="e/26bd.svg" alt=""></div>`);
+ bindTop(exitTo);const sw=$('#sw'),sg=$('#sg'),sk=$('#sk'),sb=$('#sb');let k=0,busy=true,cur=null,tgs=[];
+ const XS=[22,50,78];
+ const resetBall=()=>{sb.style.transition='none';sb.style.left='50%';sb.style.top='78%';sb.style.width='17%';sb.style.opacity=1;sb.style.rotate='0deg';sk.style.transition='left .3s, rotate .3s';sk.style.left='50%';sk.style.rotate='0deg'};
+ async function round(){cur=rounds[k];cur.miss=0;resetBall();tgs.forEach(t=>t.remove());
+  const opts=sh([cur.tg,...sh(cur.t.items.filter(a=>a!==cur.tg)).slice(0,2)]);
+  tgs=opts.map((it,i)=>{const b=document.createElement('button');b.className='starget';b.dataset.id=it.id;b.style.left=XS[i]+'%';b.innerHTML=`<span class="sti">${pic(it)}</span>`;b.style.animationDelay=(i*.12)+'s';b._i=i;b.addEventListener('pointerdown',e=>{e.preventDefault();kick(b)});sg.appendChild(b);return b});
+  window._AT=tgs.find(b=>b.dataset.id===cur.tg.id);busy=false;
+  if(k===0)await say([['Kick the ball to the right picture!','en'],...en(cur.tg.q)],cur.tg.q);else await say(en(cur.tg.q),cur.tg.q)}
+ let sx=0,sy=0;sw.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+ sw.addEventListener('pointerup',e=>{if(busy)return;const dy=sy-e.clientY,dx=e.clientX-sx;if(dy>40){const a=Math.atan2(dx,dy);const i=a<-.25?0:a>.25?2:1;const b=tgs.find(t=>t._i===i);if(b)kick(b)}});
+ async function kick(b){if(busy||!alive(nm))return;busy=true;const ok=b.dataset.id===cur.tg.id;
+  const gr=sg.getBoundingClientRect(),wr=sw.getBoundingClientRect(),br=b.getBoundingClientRect();
+  const tx=(br.left+br.width/2-wr.left)/wr.width*100,ty=(br.top+br.height/2-wr.top)/wr.height*100;
+  popS();sb.classList.remove('skick');void sb.offsetWidth;sb.classList.add('skick');
+  const dive=ok?XS[(b._i+1+Math.floor(Math.random()*2))%3]:XS[b._i];
+  sk.style.transition='left .45s ease-out, rotate .45s';sk.style.left=(dive<50?32:dive>50?68:50)+'%';sk.style.rotate=(dive<50?-35:dive>50?35:0)+'deg';
+  sb.style.transition='left .55s cubic-bezier(.3,.6,.4,1), top .55s cubic-bezier(.2,.7,.4,1), width .55s, rotate .55s';sb.style.left=tx+'%';sb.style.top=ty+'%';sb.style.width='8%';sb.style.rotate='540deg';
+  await wait(560);if(!alive(nm))return;
+  if(ok){ting();sg.classList.remove('snetw');void sg.offsetWidth;sg.classList.add('snetw');b.classList.add('rgood');tgs.forEach(o=>{if(o!==b)o.classList.add('bfade')});
+   const g=document.createElement('div');g.className='sgoaltxt';g.textContent='GOAL!';sw.appendChild(g);setTimeout(()=>g.remove(),1600);
+   fireworks(2);confetti(30);if(!cur.miss){stat('soccer',1);wstat(cur.tg.id,1)}addStar(b);S.seen[cur.tg.id]=1;k++;setDots(NQ,k);
+   await say([['Goal!','en'],[cur.tg.s||cur.tg.w,'en']],cur.tg.s||cur.tg.w);if(!alive(nm))return;
+   if(k>=NQ){fanfare();fireworks(4);await say([['You are a super player!','en']],'You are a super player!');if(!alive(nm))return;reward('soccer')}else round()}
+  else{boop();if(!cur.miss){cur.miss=1;stat('soccer',0);wstat(cur.tg.id,0)}b.classList.add('bno');sk.classList.add('skeepc');
+   sb.style.transition='left .5s, top .5s, width .5s';sb.style.top='62%';sb.style.width='12%';await wait(300);
+   await say([['Hmm, try again!','en']],'Hmm, try again!');b.classList.remove('bno');sk.classList.remove('skeepc');if(!alive(nm))return;resetBall();await wait(200);busy=false}}
+ round();
+}
 /* ---------- PIP CHẠY NHẢY ---------- */
 function runGame(){
  greeted=true;RETRY=()=>runGame();
