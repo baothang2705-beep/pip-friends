@@ -1,0 +1,503 @@
+# bed | Đi ngủ | Bedtime
+@ brush my teeth | đánh răng
+Nói với người nhà trước khi ngủ | I'm gonna brush my teeth. | Tôi đi đánh răng đây. | gonna = going to, cách nói hằng ngày
+Nhắc con đi đánh răng | Did you brush your teeth yet? | Con đánh răng chưa? | Người Mỹ hay hỏi "Did you... yet?"
+Giục cả nhà | Go brush your teeth and get ready for bed. | Đi đánh răng rồi chuẩn bị đi ngủ đi. | "Go brush" không cần "and" ở giữa
+Kể về thói quen | I always brush my teeth / right before I go to bed. | Tôi luôn đánh răng ngay trước khi đi ngủ. | right before = ngay trước khi
+Quên mất vì buồn ngủ | I was so tired last night / that I forgot to brush my teeth. | Tối qua tôi mệt quá nên quên đánh răng. | so... that = quá... đến nỗi
+@ pajamas | đồ ngủ, pijama
+Đi thay đồ | Let me change into my pajamas. | Để tôi thay đồ ngủ đã. | change into = thay sang bộ khác
+Tìm đồ | Where are my pajamas? | Đồ ngủ của tôi đâu rồi? | pajamas luôn ở số nhiều
+Nói thân mật | I'm already in my PJs. | Tôi mặc đồ ngủ rồi. | PJs là cách gọi ngắn, rất thân mật
+Ngày nghỉ lười biếng | It's Sunday, / so I'm staying in my pajamas all day. | Chủ nhật mà, tôi mặc đồ ngủ cả ngày. | 
+@ pillow | cái gối
+Xin thêm gối | Can I get another pillow? | Cho tôi xin thêm một cái gối được không? | "Can I get" tự nhiên hơn "Can you give me"
+Chê gối | This pillow is too hard. | Cái gối này cứng quá. | 
+Than đau cổ | My neck hurts. I need a softer pillow. | Tôi đau cổ. Tôi cần cái gối mềm hơn. | 
+Kể chuyện buồn ngủ | I fell asleep / as soon as my head hit the pillow. | Vừa đặt đầu xuống gối là tôi ngủ luôn. | Cụm bản xứ: my head hit the pillow
+@ blanket | cái chăn
+Thấy lạnh | I'm cold. Can you grab me a blanket? | Tôi lạnh. Lấy giúp tôi cái chăn được không? | grab = lấy nhanh, rất hay dùng
+Trách yêu | You're hogging the blanket! | Anh giành hết chăn rồi! | hog = chiếm hết phần
+Quan tâm người khác | Do you need an extra blanket? | Bạn có cần thêm chăn không? | 
+Trời lạnh | It's freezing tonight, / so let's get the thick blanket out. | Tối nay lạnh cóng, mình lấy cái chăn dày ra đi. | 
+@ bed | cái giường
+Báo đi ngủ | I'm going to bed. | Tôi đi ngủ đây. | go to bed không có "the"
+Dọn giường | I make my bed every morning. | Sáng nào tôi cũng dọn giường. | make the bed = dọn giường, không phải "làm giường"
+Giục con | It's time for bed. | Đến giờ đi ngủ rồi. | 
+Không muốn dậy | I just want to stay in bed / and do nothing today. | Hôm nay tôi chỉ muốn nằm trên giường và không làm gì cả. | 
+@ set an alarm | đặt báo thức
+Tự nhắc mình | I need to set an alarm. | Tôi cần đặt báo thức. | 
+Nhờ người khác | Can you set an alarm for six thirty? | Bạn đặt báo thức lúc sáu rưỡi giúp tôi nhé? | alarm for + giờ
+Ngủ quên | My alarm didn't go off. | Chuông báo thức của tôi không kêu. | go off = (chuông) reo
+Dặn dò | We have an early flight, / so don't forget to set your alarm. | Mình bay sớm, đừng quên đặt báo thức nhé. | 
+@ fall asleep | ngủ thiếp đi
+Trằn trọc | I can't fall asleep. | Tôi không ngủ được. | fall asleep = lúc chìm vào giấc ngủ
+Kể lại | He fell asleep on the couch. | Anh ấy ngủ quên trên ghế sofa. | 
+Hỏi thăm | How long does it take you to fall asleep? | Bạn mất bao lâu để ngủ được? | 
+Kể chuyện xem phim | I tried to finish the movie, / but I fell asleep halfway through. | Tôi cố xem hết phim nhưng ngủ mất giữa chừng. | halfway through = giữa chừng
+@ turn off the light | tắt đèn
+Nhờ tắt đèn | Can you turn off the light? | Bạn tắt đèn giúp tôi nhé? | 
+Nói gọn | Lights out! | Tắt đèn đi ngủ! | Bố mẹ hay nói với con
+Để lại đèn | Leave the light on, please. | Để đèn giúp tôi nhé. | leave on = để bật
+Người ngủ cuối | Whoever goes to bed last / turns off the lights. | Ai đi ngủ cuối thì tắt đèn. | 
+@ sleep in | ngủ nướng
+Kế hoạch cuối tuần | I'm going to sleep in tomorrow. | Mai tôi sẽ ngủ nướng. | sleep in là cố ý, oversleep là ngủ quên
+Rủ rê | Let's sleep in this weekend. | Cuối tuần này mình ngủ nướng đi. | 
+Tiếc nuối | I never get to sleep in anymore. | Giờ tôi chẳng bao giờ được ngủ nướng nữa. | get to = được, có dịp
+Có con nhỏ | Since we had kids, / we haven't been able to sleep in. | Từ khi có con, chúng tôi không ngủ nướng được nữa. | 
+@ good night | chúc ngủ ngon
+Chúc ngủ ngon | Good night. Sleep tight! | Chúc ngủ ngon nhé! | sleep tight = ngủ thật ngon
+Chúc thân mật | Sweet dreams. | Mơ đẹp nhé. | 
+Hỏi buổi sáng | Did you sleep well? | Bạn ngủ ngon không? | 
+Kết thúc tin nhắn | I'm heading to bed now. / Talk to you tomorrow. Good night! | Tôi đi ngủ đây. Mai nói chuyện nhé. Ngủ ngon! | head to = đi đến
+# morning | Buổi sáng | Morning routine
+@ wake up | thức dậy
+Hỏi giờ dậy | What time do you wake up? | Mấy giờ bạn dậy? | wake up = mở mắt, get up = ra khỏi giường
+Gọi dậy | Wake up! You're gonna be late. | Dậy đi! Trễ bây giờ. | 
+Kể thói quen | I usually wake up around six. | Tôi thường dậy khoảng sáu giờ. | around = khoảng
+Ngủ không ngon | I woke up three times last night, / so I'm exhausted. | Tối qua tôi tỉnh giấc ba lần nên giờ mệt rã rời. | 
+@ get up | ra khỏi giường
+Không muốn dậy | I don't want to get up. | Tôi không muốn dậy. | 
+Xin thêm chút | Five more minutes, then I'll get up. | Năm phút nữa thôi rồi tôi dậy. | 
+Hỏi | Why did you get up so early? | Sao bạn dậy sớm thế? | 
+Kể thói quen | I get up at five thirty / to go for a run before work. | Tôi dậy lúc năm rưỡi để chạy bộ trước giờ làm. | go for a run = đi chạy bộ
+@ take a shower | tắm vòi sen
+Báo đi tắm | I'm going to take a shower. | Tôi đi tắm đây. | take a shower, không nói "bath myself"
+Nói nhanh | I'll hop in the shower real quick. | Tôi tắm nhanh một cái. | hop in the shower: rất bản xứ
+Hỏi ai đang tắm | Is anyone in the shower? | Có ai đang tắm không? | 
+Giải thích không nghe máy | Sorry I missed your call. / I was in the shower. | Xin lỗi tôi lỡ cuộc gọi. Lúc đó tôi đang tắm. | miss a call = lỡ cuộc gọi
+@ get dressed | mặc quần áo
+Xin chờ | Hang on, I'm getting dressed. | Chờ chút, tôi đang thay đồ. | hang on = chờ chút
+Giục con | Hurry up and get dressed. | Nhanh lên, mặc đồ vào đi. | 
+Hỏi trang phục | What should I wear today? | Hôm nay tôi nên mặc gì nhỉ? | 
+Kể buổi sáng bận | It takes me ten minutes / to shower and get dressed. | Tôi mất mười phút để tắm và thay đồ. | It takes me + thời gian + to
+@ have breakfast | ăn sáng
+Hỏi thăm | Did you have breakfast? | Bạn ăn sáng chưa? | have breakfast, không có "a"
+Bỏ bữa | I usually skip breakfast. | Tôi thường bỏ bữa sáng. | skip = bỏ qua
+Hỏi món | What do you want for breakfast? | Bạn muốn ăn sáng món gì? | 
+Ăn trên đường | I didn't have time to eat, / so I grabbed breakfast on the way. | Tôi không có thời gian nên mua đồ ăn sáng trên đường. | 
+@ make coffee | pha cà phê
+Mời | I'm making coffee. Want some? | Tôi đang pha cà phê. Uống không? | "Want some?" rút gọn của "Do you want some?"
+Cần cà phê | I can't function without coffee. | Không có cà phê tôi không làm gì nổi. | 
+Hỏi cách uống | How do you take your coffee? | Bạn uống cà phê thế nào? | Hỏi đường, sữa, đá
+Trả lời | I take it black, / but my wife likes hers with milk. | Tôi uống đen, còn vợ tôi thích có sữa. | black = không đường, không sữa
+@ run late | bị trễ giờ
+Báo trễ | I'm running late. | Tôi đang bị trễ. | Dùng khi đang trên đường và sẽ đến muộn
+Nhắn đồng nghiệp | I'm running ten minutes late. | Tôi trễ mười phút. | 
+Giục | We're going to be late! | Mình trễ mất thôi! | 
+Xin lỗi khi họp | Sorry I'm late. / Traffic was terrible this morning. | Xin lỗi tôi đến trễ. Sáng nay kẹt xe kinh khủng. | 
+@ leave the house | ra khỏi nhà
+Hỏi giờ đi | What time do you leave the house? | Mấy giờ bạn ra khỏi nhà? | 
+Sắp đi | I'm about to leave. | Tôi sắp đi rồi. | about to = sắp sửa
+Kiểm tra đồ | Do you have your keys and wallet? | Bạn cầm chìa khoá và ví chưa? | 
+Kể sự cố | I had already left the house / when I realized I forgot my phone. | Ra khỏi nhà rồi tôi mới nhận ra quên điện thoại. | 
+# home | Nấu ăn & việc nhà | Cooking and chores
+@ cook dinner | nấu bữa tối
+Hỏi | Who's cooking dinner tonight? | Tối nay ai nấu cơm? | 
+Xung phong | I'll cook dinner tonight. | Tối nay để tôi nấu. | 
+Lười nấu | I don't feel like cooking. | Tôi không có hứng nấu. | feel like + V-ing = có hứng làm gì
+Đề nghị chia việc | If you cook dinner, / I'll do the dishes. | Nếu em nấu cơm thì anh rửa bát. | 
+@ do the dishes | rửa bát
+Đến lượt ai | It's your turn to do the dishes. | Đến lượt bạn rửa bát. | do the dishes = wash the dishes
+Đề nghị giúp | Let me help you with the dishes. | Để tôi rửa bát giúp. | 
+Từ chối khéo | Leave the dishes. I'll do them later. | Cứ để bát đấy. Lát tôi rửa. | 
+Than phiền | I just did the dishes, / and the sink is already full again. | Tôi vừa rửa bát xong mà bồn lại đầy rồi. | 
+@ do the laundry | giặt quần áo
+Báo | I'm doing the laundry. | Tôi đang giặt đồ. | 
+Hỏi | Do you have any dirty clothes? | Bạn có đồ bẩn cần giặt không? | 
+Nhờ | Can you hang up the laundry? | Bạn phơi đồ giúp tôi nhé? | hang up = treo, phơi
+Cuối tuần | I spent the whole morning / doing laundry and cleaning the house. | Tôi mất cả sáng giặt đồ và dọn nhà. | spend + thời gian + V-ing
+@ take out the trash | đi đổ rác
+Nhờ | Can you take out the trash? | Bạn đi đổ rác giúp nhé? | 
+Thùng đầy | The trash is full. | Thùng rác đầy rồi. | 
+Hứa | I'll take it out in a minute. | Một lát nữa tôi đổ. | in a minute = lát nữa
+Trên đường ra | Since you're going out, / could you take out the trash? | Tiện bạn ra ngoài, đổ rác giúp tôi được không? | 
+@ clean up | dọn dẹp
+Bừa bộn | This place is a mess. | Chỗ này bừa bộn quá. | 
+Bảo con | Clean up your room, please. | Con dọn phòng đi. | 
+Cùng làm | Let's clean up before they get here. | Mình dọn trước khi họ đến đi. | 
+Nấu xong | You don't have to clean up. / I'll take care of it. | Bạn không cần dọn đâu. Để tôi lo. | take care of it = để tôi lo
+@ groceries | đồ đi chợ, thực phẩm
+Hết đồ | We're out of eggs. | Nhà hết trứng rồi. | be out of = hết
+Đi chợ | I need to get some groceries. | Tôi cần đi mua ít đồ ăn. | 
+Hỏi | Do we need anything from the store? | Nhà mình cần mua gì không? | 
+Nhờ tiện đường | Could you pick up some milk / on your way home? | Trên đường về bạn mua ít sữa được không? | pick up = ghé mua, ghé đón
+@ leftovers | đồ ăn thừa
+Hỏi | Are there any leftovers? | Còn đồ ăn thừa không? | 
+Hâm nóng | I'll heat up the leftovers. | Tôi hâm lại đồ ăn hôm qua. | heat up = hâm nóng
+Cất đi | Put the leftovers in the fridge. | Cất đồ thừa vào tủ lạnh đi. | 
+Bữa trưa | I made too much food last night, / so I'm having leftovers for lunch. | Tối qua tôi nấu nhiều quá nên trưa nay ăn đồ còn lại. | 
+@ fix | sửa
+Đồ hỏng | The washing machine is broken. | Máy giặt hỏng rồi. | 
+Hỏi | Can you fix it? | Bạn sửa được không? | 
+Gọi thợ | We should call someone to fix it. | Mình nên gọi người đến sửa. | 
+Kể | I tried to fix the sink myself, / but I made it worse. | Tôi thử tự sửa bồn rửa mà lại làm hỏng thêm. | 
+# food | Nhà hàng & cà phê | Eating out
+@ table | bàn (nhà hàng)
+Vào quán | Hi, a table for two, please. | Chào bạn, cho tôi bàn hai người. | 
+Có đặt trước | I have a reservation under Minh. | Tôi có đặt bàn tên Minh. | under + tên
+Chưa đặt | Do you have any tables available? | Bên bạn còn bàn trống không? | 
+Xin đổi chỗ | Would it be possible / to get a table by the window? | Có thể cho tôi bàn cạnh cửa sổ không? | Rất lịch sự
+@ order | gọi món
+Sẵn sàng gọi | We're ready to order. | Chúng tôi gọi món được rồi. | 
+Cần thêm thời gian | Can we have a few more minutes? | Cho chúng tôi thêm vài phút nhé? | 
+Gọi món | I'll have the grilled salmon. | Cho tôi món cá hồi nướng. | "I'll have" là cách gọi món phổ biến nhất
+Nhầm món | Excuse me, / I don't think this is what I ordered. | Xin lỗi, hình như đây không phải món tôi gọi. | Mềm hơn "This is wrong"
+@ recommend | gợi ý
+Hỏi nhân viên | What do you recommend? | Bạn gợi ý món nào? | 
+Hỏi món đặc trưng | What's good here? | Ở đây món nào ngon? | Thân mật, rất tự nhiên
+Gợi ý cho bạn | You should try the noodles. | Bạn nên thử món mì. | 
+Hỏi kỹ hơn | It's my first time here. / Is there anything you'd recommend? | Lần đầu tôi đến đây. Bạn có gợi ý gì không? | 
+@ to go | mang đi
+Mua cà phê | Can I get a latte to go? | Cho tôi một ly latte mang đi. | Mỹ: to go, Anh: takeaway
+Được hỏi | For here or to go? | Uống tại đây hay mang đi? | 
+Trả lời | For here, please. | Dùng tại đây. | 
+Gói đồ thừa | Could we get a box / for the rest of this? | Cho tôi xin hộp để gói phần còn lại nhé? | 
+@ spicy | cay
+Hỏi độ cay | Is this very spicy? | Món này cay lắm không? | 
+Xin bớt cay | Can you make it less spicy? | Làm bớt cay giúp tôi được không? | 
+Khả năng ăn cay | I can't handle spicy food. | Tôi không ăn cay được. | handle = chịu được
+Khen | It's a little spicy, / but it's really good. | Hơi cay nhưng ngon lắm. | 
+@ allergic | dị ứng
+Báo dị ứng | I'm allergic to shrimp. | Tôi dị ứng tôm. | allergic to
+Hỏi thành phần | Does this have peanuts in it? | Món này có đậu phộng không? | 
+Kiêng | I don't eat beef. | Tôi không ăn thịt bò. | 
+Dặn kỹ | I have a seafood allergy, / so please make sure there's no shrimp. | Tôi dị ứng hải sản, làm ơn đảm bảo không có tôm nhé. | make sure = đảm bảo
+@ check | hoá đơn
+Gọi tính tiền | Can we get the check, please? | Cho chúng tôi tính tiền. | Mỹ: check, Anh: bill
+Đãi khách | It's on me. | Để tôi mời. | "My treat" cũng cùng nghĩa
+Chia tiền | Let's split the check. | Mình chia tiền nhé. | 
+Cãi nhau trả tiền | You paid last time, / so let me get this one. | Lần trước bạn trả rồi, lần này để tôi. | get this one = trả lần này
+@ full | no
+Được mời thêm | No thanks, I'm full. | Thôi cảm ơn, tôi no rồi. | 
+Rất no | I'm stuffed. | Tôi no căng bụng. | Thân mật
+Còn chỗ tráng miệng | I always have room for dessert. | Tráng miệng thì lúc nào tôi cũng ăn được. | have room for = còn bụng cho
+Khen bữa ăn | Everything was delicious, / but I can't eat another bite. | Món nào cũng ngon nhưng tôi không ăn nổi nữa. | 
+# move | Đi lại & hỏi đường | Getting around
+@ get to | đi đến
+Hỏi đường | How do I get to the airport? | Đến sân bay đi thế nào? | 
+Hỏi gần nhất | Where's the nearest gas station? | Trạm xăng gần nhất ở đâu? | 
+Hỏi thời gian | How long does it take to get there? | Đến đó mất bao lâu? | 
+Hỏi lịch sự | Excuse me, / do you know how to get to the train station? | Xin lỗi, bạn có biết đường đến ga tàu không? | 
+@ turn left | rẽ trái
+Chỉ đường | Turn left at the light. | Đến đèn đỏ thì rẽ trái. | the light = đèn giao thông
+Đi thẳng | Go straight for two blocks. | Đi thẳng hai dãy phố. | 
+Mốc dễ thấy | It's right next to the bank. | Nó ngay cạnh ngân hàng. | 
+Chỉ đầy đủ | Go past the hospital, / then turn left at the second light. | Đi qua bệnh viện rồi rẽ trái ở đèn thứ hai. | go past = đi qua
+@ traffic | giao thông, kẹt xe
+Than | Traffic is really bad today. | Hôm nay đường kẹt quá. | traffic không đếm được, không có "a"
+Đang kẹt | I'm stuck in traffic. | Tôi đang kẹt xe. | stuck in = mắc kẹt trong
+Tránh giờ cao điểm | Let's leave early to beat the traffic. | Đi sớm để khỏi kẹt xe nhé. | beat the traffic: cụm bản xứ
+Báo muộn | I'm stuck in traffic, / so start the meeting without me. | Tôi đang kẹt xe, mọi người cứ họp trước đi. | 
+@ ride | chuyến xe, đi nhờ xe
+Đề nghị chở | Do you need a ride? | Bạn có cần tôi chở không? | 
+Xin đi nhờ | Can you give me a ride home? | Bạn chở tôi về nhà được không? | give someone a ride = chở ai
+Gọi xe | I'll just get a Grab. | Tôi gọi Grab thôi. | 
+Cảm ơn | Thanks for the ride. / I really appreciate it. | Cảm ơn đã chở tôi. Tôi biết ơn lắm. | 
+@ pick up | đón
+Hẹn đón | I'll pick you up at seven. | Bảy giờ tôi đón bạn. | 
+Hỏi | Can you pick me up from work? | Bạn đón tôi ở chỗ làm được không? | 
+Đón con | I have to pick up my son. | Tôi phải đi đón con trai. | 
+Đưa rồi đón | I drop the kids off at school / and my wife picks them up. | Tôi đưa con đi học còn vợ tôi đón. | drop off = thả xuống, đưa đến
+@ park | đỗ xe
+Hỏi chỗ đỗ | Where can I park? | Tôi đỗ xe ở đâu được? | 
+Hỏi được phép | Is it okay to park here? | Đỗ ở đây được không? | 
+Tìm mãi | I can't find a parking spot. | Tôi không tìm được chỗ đỗ xe. | parking spot = một chỗ đỗ
+Quên chỗ | I parked somewhere on this floor, / but I can't remember where. | Tôi đỗ đâu đó ở tầng này mà không nhớ chỗ nào. | 
+@ lost | bị lạc
+Bị lạc | I think we're lost. | Hình như mình lạc rồi. | 
+Nhờ giúp | I'm lost. Can you help me? | Tôi bị lạc. Bạn giúp tôi được không? | 
+Đi nhầm | We're going the wrong way. | Mình đang đi nhầm đường. | 
+Điện thoại hết pin | My phone died, / and I got completely lost. | Điện thoại tôi hết pin và tôi bị lạc hẳn. | my phone died = hết pin
+@ on my way | đang trên đường đến
+Nhắn tin | I'm on my way. | Tôi đang đến đây. | Viết tắt: omw
+Sắp tới | I'm almost there. | Tôi gần tới rồi. | 
+Hỏi đang ở đâu | Where are you right now? | Giờ bạn đang ở đâu? | 
+Hẹn giờ | I'm on my way, / I'll be there in fifteen minutes. | Tôi đang đến, mười lăm phút nữa tới. | in = sau khoảng thời gian
+# shop | Mua sắm | Shopping
+@ look for | tìm
+Vào cửa hàng | I'm looking for a jacket. | Tôi đang tìm áo khoác. | 
+Chỉ xem | I'm just looking, thanks. | Tôi xem thôi, cảm ơn. | 
+Hỏi vị trí | Where can I find the shoes? | Giày ở khu nào? | 
+Mua quà | I'm looking for a gift for my wife, / but I'm not sure what to get. | Tôi tìm quà cho vợ mà chưa biết mua gì. | 
+@ try on | mặc thử
+Xin thử | Can I try this on? | Tôi thử cái này được không? | try this on: đại từ đứng giữa
+Phòng thử | Where's the fitting room? | Phòng thử đồ ở đâu? | 
+Hỏi ý kiến | How does it look on me? | Tôi mặc trông thế nào? | 
+Thử xong | I tried on three pairs, / and none of them fit. | Tôi thử ba đôi mà không đôi nào vừa. | 
+@ size | cỡ
+Hỏi cỡ | Do you have this in a medium? | Cái này có cỡ M không? | in a + cỡ
+Chật | It's too tight. | Nó chật quá. | 
+Hỏi cỡ khách | What size do you wear? | Bạn mặc cỡ nào? | 
+Đổi cỡ | This one's a little big. / Do you have a smaller size? | Cái này hơi rộng. Có cỡ nhỏ hơn không? | 
+@ how much | bao nhiêu tiền
+Hỏi giá | How much is this? | Cái này bao nhiêu? | 
+Hỏi tổng | How much is it altogether? | Tổng cộng bao nhiêu? | 
+Đắt | That's more than I wanted to spend. | Cao hơn mức tôi định chi. | Cách chê đắt lịch sự
+Hỏi thêm | How much would it be / if I bought two? | Nếu tôi mua hai cái thì bao nhiêu? | 
+@ on sale | đang giảm giá
+Hỏi | Is this on sale? | Cái này đang giảm giá không? | on sale = giảm giá, for sale = để bán
+Khoe | I got it on sale. | Tôi mua lúc giảm giá. | 
+Món hời | That's a great deal. | Giá hời quá. | deal = món hời
+Đợi giảm giá | I'll wait until it goes on sale, / because it's too expensive now. | Tôi đợi giảm giá mới mua vì giờ đắt quá. | 
+@ pay | trả tiền
+Hỏi thẻ | Can I pay by card? | Tôi trả bằng thẻ được không? | 
+Tiền mặt | Do you take cash? | Bên bạn nhận tiền mặt không? | take = nhận
+Trả ở đâu | Where do I pay? | Thanh toán ở đâu? | 
+Trả góp | Can I pay half now / and the rest next month? | Tôi trả một nửa bây giờ, còn lại tháng sau được không? | the rest = phần còn lại
+@ return | trả lại hàng
+Trả hàng | I'd like to return this. | Tôi muốn trả lại món này. | 
+Hỏi hoá đơn | Do you have the receipt? | Bạn có hoá đơn không? | receipt đọc /rɪˈsiːt/, chữ p câm
+Đổi hàng | Can I exchange it for a different color? | Tôi đổi màu khác được không? | exchange A for B
+Lý do | I'd like to return this shirt / because it doesn't fit. | Tôi muốn trả cái áo này vì không vừa. | 
+@ take it | lấy món này
+Quyết định mua | I'll take it. | Tôi lấy cái này. | Không nói "I buy it"
+Lấy cả hai | I'll take both. | Tôi lấy cả hai. | 
+Chưa quyết | Let me think about it. | Để tôi nghĩ thêm. | 
+Từ chối khéo | It's really nice, / but it's not quite what I'm looking for. | Đẹp lắm, nhưng chưa đúng thứ tôi tìm. | 
+# work | Công việc & văn phòng | At work
+@ meeting | cuộc họp
+Báo bận | I'm in a meeting right now. | Tôi đang họp. | 
+Lên lịch | Can we set up a meeting for Monday? | Mình xếp lịch họp thứ Hai được không? | set up = sắp xếp
+Dời lịch | Can we push the meeting back an hour? | Dời cuộc họp lại một tiếng nhé? | push back = lùi lại
+Xin vắng | I can't make the meeting tomorrow, / but I'll read the notes. | Mai tôi không dự họp được nhưng sẽ đọc biên bản. | can't make = không đến được
+@ deadline | hạn chót
+Hỏi hạn | When's the deadline? | Hạn chót khi nào? | 
+Kịp hạn | We need to meet the deadline. | Mình phải kịp hạn. | meet a deadline = kịp hạn
+Xin thêm giờ | Can I get one more day? | Cho tôi thêm một ngày được không? | 
+Áp lực | The deadline is Friday, / so we have to work fast. | Hạn là thứ Sáu nên mình phải làm nhanh. | 
+@ send | gửi
+Nhờ gửi | Can you send me the file? | Gửi tôi file đó nhé? | 
+Báo đã gửi | I just sent it to you. | Tôi vừa gửi cho bạn. | 
+Kiểm tra | Did you get my email? | Bạn nhận được email của tôi chưa? | 
+Hứa gửi | I'll finish the report tonight / and send it to you first thing tomorrow. | Tối nay tôi làm xong báo cáo, sáng mai gửi bạn ngay. | first thing tomorrow = việc đầu tiên sáng mai
+@ help | giúp
+Nhờ | Can you help me with this? | Giúp tôi việc này được không? | help with + việc
+Hỏi rảnh | Do you have a minute? | Bạn rảnh một phút không? | Mở lời trước khi nhờ
+Đề nghị | Let me know if you need any help. | Cần gì cứ báo tôi. | 
+Cảm ơn | I couldn't have done it / without your help. | Không có bạn giúp thì tôi không làm được. | 
+@ busy | bận
+Đang bận | I'm a little busy right now. | Giờ tôi hơi bận. | 
+Bận ngập đầu | I'm swamped this week. | Tuần này tôi ngập việc. | swamped: rất bản xứ
+Hỏi thăm | Are you busy this afternoon? | Chiều nay bạn bận không? | 
+Hẹn lại | I'm tied up until three, / but I can call you after that. | Tôi kẹt đến ba giờ, sau đó tôi gọi được. | tied up = bận kẹt
+@ day off | ngày nghỉ
+Hôm nay nghỉ | Today's my day off. | Hôm nay tôi nghỉ. | 
+Xin nghỉ | Can I take Friday off? | Tôi xin nghỉ thứ Sáu được không? | take + ngày + off
+Nghỉ ốm | I'm calling in sick today. | Hôm nay tôi xin nghỉ ốm. | 
+Có lý do | I need to take tomorrow off / because my son is sick. | Mai tôi cần nghỉ vì con trai ốm. | 
+@ idea | ý tưởng
+Khen | That's a great idea. | Ý hay đấy. | 
+Đề xuất | I have an idea. | Tôi có ý này. | 
+Hỏi ý kiến | What do you think? | Bạn nghĩ sao? | 
+Không đồng ý lịch sự | I see your point, / but I have a different idea. | Tôi hiểu ý bạn, nhưng tôi có ý khác. | I see your point = tôi hiểu ý bạn
+@ finish | làm xong
+Hỏi | Are you finished with the report? | Bạn xong báo cáo chưa? | 
+Gần xong | I'm almost done. | Tôi gần xong rồi. | done và finished dùng như nhau
+Tan làm | What time do you finish work? | Mấy giờ bạn tan làm? | 
+Nghỉ tay | Let's finish this first, / and then grab some lunch. | Làm xong cái này đã rồi đi ăn trưa. | grab lunch = đi ăn trưa nhanh
+# phone | Điện thoại & tin nhắn | Calls and texts
+@ call | gọi điện
+Xin gọi | Can I call you later? | Lát tôi gọi bạn được không? | call you, không có "to"
+Gọi lại | I'll call you back in five minutes. | Năm phút nữa tôi gọi lại. | 
+Mở đầu | Hi, this is Minh calling. | Chào, tôi là Minh đây. | Qua điện thoại dùng "This is", không nói "I am"
+Lý do gọi | I'm calling about the apartment / you posted online. | Tôi gọi về căn hộ bạn đăng trên mạng. | 
+@ text | nhắn tin
+Bảo nhắn | Just text me. | Cứ nhắn tôi nhé. | text dùng như động từ
+Hứa | I'll text you the address. | Tôi nhắn địa chỉ cho bạn. | 
+Chưa trả lời | Sorry, I just saw your text. | Xin lỗi, giờ tôi mới thấy tin nhắn. | 
+Nhắc | Text me when you get home, / so I know you're safe. | Về đến nhà nhắn tôi để tôi yên tâm nhé. | 
+@ hear | nghe thấy
+Nghe không rõ | Sorry, I can't hear you. | Xin lỗi, tôi không nghe rõ. | 
+Kiểm tra | Can you hear me now? | Giờ bạn nghe tôi chưa? | 
+Nhắc lại | Could you say that again? | Bạn nói lại được không? | 
+Đường truyền kém | You're breaking up. / Let me call you back. | Tiếng bị ngắt quãng. Để tôi gọi lại. | breaking up = tín hiệu chập chờn
+@ slowly | chậm
+Xin nói chậm | Could you speak more slowly? | Bạn nói chậm hơn được không? | 
+Đang học | My English isn't great yet. | Tiếng Anh của tôi chưa giỏi. | yet = cho đến giờ, nghe tích cực
+Hỏi nghĩa | What does that mean? | Cái đó nghĩa là gì? | 
+Xin giải thích | I didn't catch that. / Could you slow down a little? | Tôi chưa nghe kịp. Bạn nói chậm lại chút nhé? | catch = nghe kịp
+@ message | lời nhắn
+Để lại lời nhắn | Can I leave a message? | Tôi để lại lời nhắn được không? | leave a message
+Nhận lời nhắn | Can I take a message? | Bạn có nhắn gì không? | take a message = ghi lại lời nhắn
+Đã nhận | I got your message. | Tôi nhận được tin rồi. | 
+Nhờ chuyển | He's not here right now, / but I'll give him the message. | Anh ấy không có ở đây, tôi sẽ chuyển lời. | 
+@ battery | pin
+Sắp hết | My battery is about to die. | Máy tôi sắp hết pin. | 
+Còn ít | I'm at five percent. | Còn năm phần trăm. | Người Mỹ nói "I'm at"
+Mượn sạc | Can I borrow your charger? | Cho tôi mượn sạc nhé? | 
+Báo trước | If I don't answer, / it's because my phone died. | Nếu tôi không nghe máy là do hết pin. | 
+@ available | rảnh, có thể gặp
+Hỏi rảnh | When are you available? | Khi nào bạn rảnh? | 
+Trả lời | I'm free after four. | Sau bốn giờ tôi rảnh. | 
+Tìm người | Is Mr. Brown available? | Ông Brown có đó không? | 
+Hẹn | I'm not available today, / but tomorrow morning works for me. | Hôm nay tôi không rảnh, sáng mai thì được. | works for me = tiện cho tôi
+@ hang up | cúp máy
+Sắp cúp | I have to go now. | Tôi phải cúp máy đây. | 
+Đừng cúp | Don't hang up. | Đừng cúp máy. | 
+Chào kết thúc | Talk to you later. Bye! | Nói chuyện sau nhé. Tạm biệt! | 
+Kết thúc lịch sự | It was great talking to you. / Let's catch up again soon. | Nói chuyện vui quá. Sớm gặp lại nhé. | catch up = hỏi thăm nhau
+# health | Sức khoẻ & đi khám | Health
+@ feel | cảm thấy
+Hỏi thăm | How are you feeling? | Bạn thấy trong người sao rồi? | 
+Không khoẻ | I don't feel well. | Tôi thấy không khoẻ. | 
+Đỡ hơn | I feel much better now. | Giờ tôi đỡ nhiều rồi. | 
+Từ lúc nào | I've been feeling dizzy / since this morning. | Tôi bị chóng mặt từ sáng đến giờ. | have been + V-ing = kéo dài đến giờ
+@ headache | đau đầu
+Đau đầu | I have a headache. | Tôi bị đau đầu. | have a + bệnh
+Đau nhức | My head is killing me. | Đầu tôi đau như búa bổ. | ... is killing me = đau dữ dội
+Xin thuốc | Do you have anything for a headache? | Bạn có thuốc đau đầu không? | 
+Vì thiếu ngủ | I get headaches / when I don't get enough sleep. | Tôi hay đau đầu khi thiếu ngủ. | 
+@ cold | cảm lạnh
+Bị cảm | I have a cold. | Tôi bị cảm. | I have a cold = bị cảm, I'm cold = thấy lạnh
+Sắp ốm | I think I'm coming down with something. | Hình như tôi sắp ốm. | come down with = chớm bệnh
+Giữ khoảng cách | Don't get too close. I'm sick. | Đừng lại gần. Tôi đang ốm. | 
+Lây bệnh | I caught a cold from my kids, / so I'm staying home today. | Tôi lây cảm từ bọn trẻ nên hôm nay ở nhà. | catch a cold = bị lây cảm
+@ appointment | lịch hẹn khám
+Đặt lịch | I'd like to make an appointment. | Tôi muốn đặt lịch khám. | 
+Hỏi sớm nhất | What's the earliest you have? | Sớm nhất là lúc nào? | 
+Đến nơi | I have an appointment at ten. | Tôi có hẹn lúc mười giờ. | 
+Đổi lịch | I can't come in tomorrow. / Can I reschedule my appointment? | Mai tôi không đến được. Tôi đổi lịch được không? | reschedule = đổi lịch
+@ hurt | đau
+Chỉ chỗ đau | My back hurts. | Tôi đau lưng. | Bộ phận + hurts
+Bác sĩ hỏi | Where does it hurt? | Đau ở đâu? | 
+Đau khi nào | It hurts when I walk. | Đi lại là đau. | 
+Bị thương | I hurt my knee playing soccer, / and it's still swollen. | Tôi đau đầu gối khi đá bóng, giờ vẫn sưng. | hurt quá khứ vẫn là hurt
+@ medicine | thuốc
+Uống thuốc | Did you take your medicine? | Bạn uống thuốc chưa? | take medicine, không nói "drink"
+Hỏi liều | How often should I take this? | Bao lâu tôi uống một lần? | 
+Tác dụng phụ | Are there any side effects? | Có tác dụng phụ không? | 
+Dặn dò | Take this twice a day / after meals. | Uống ngày hai lần sau bữa ăn. | 
+@ fever | sốt
+Bị sốt | My daughter has a fever. | Con gái tôi bị sốt. | 
+Đo nhiệt độ | Let me take your temperature. | Để tôi đo nhiệt độ. | 
+Hạ sốt | The fever is going down. | Đang hạ sốt. | 
+Kể với bác sĩ | He's had a fever for two days / and he isn't eating much. | Cháu sốt hai ngày rồi và ăn ít. | 
+@ rest | nghỉ ngơi
+Khuyên | You should get some rest. | Bạn nên nghỉ ngơi. | get some rest
+Chúc | Get well soon! | Mau khoẻ nhé! | 
+Quan tâm | Take it easy, okay? | Cứ từ từ nghỉ ngơi nhé? | take it easy = thư giãn, đừng gắng sức
+Lời bác sĩ | Drink plenty of water / and get as much rest as you can. | Uống nhiều nước và nghỉ càng nhiều càng tốt. | 
+# social | Làm quen & tán gẫu | Small talk
+@ meet | gặp gỡ
+Làm quen | Nice to meet you. | Rất vui được gặp bạn. | Lần đầu: meet. Lần sau: see
+Gặp lại | Good to see you again. | Vui được gặp lại bạn. | 
+Giới thiệu | Have you two met? | Hai người gặp nhau chưa? | 
+Quen thế nào | We met at a friend's wedding / about five years ago. | Chúng tôi gặp nhau ở đám cưới bạn khoảng năm năm trước. | 
+@ how's it going | dạo này sao rồi
+Chào thân mật | Hey, how's it going? | Chào, dạo này sao rồi? | Trả lời ngắn: Good, you?
+Trả lời | Pretty good. How about you? | Khá ổn. Còn bạn? | pretty = khá
+Lâu không gặp | Long time no see! | Lâu quá không gặp! | 
+Hỏi thăm sâu hơn | I haven't seen you in ages. / What have you been up to? | Lâu lắm không gặp. Dạo này bạn làm gì? | in ages = lâu lắm rồi
+@ from | đến từ
+Hỏi quê | Where are you from? | Bạn từ đâu đến? | 
+Trả lời | I'm from Hanoi, Vietnam. | Tôi đến từ Hà Nội, Việt Nam. | 
+Sống ở đâu | Do you live around here? | Bạn sống quanh đây không? | 
+Kể thêm | I'm originally from the countryside, / but I live in the city now. | Quê tôi ở nông thôn nhưng giờ sống ở thành phố. | originally from = gốc ở
+@ do for a living | làm nghề gì
+Hỏi nghề | So, what do you do? | Bạn làm nghề gì? | Hỏi nghề chỉ cần "What do you do?"
+Trả lời | I work in finance. | Tôi làm trong ngành tài chính. | work in + ngành
+Chức vụ | I manage a small team. | Tôi quản lý một nhóm nhỏ. | 
+Kể công việc | I've had this job for a long time, / and I still enjoy it. | Tôi làm công việc này lâu rồi và vẫn thích. | 
+@ weekend | cuối tuần
+Hỏi | How was your weekend? | Cuối tuần của bạn thế nào? | 
+Kế hoạch | Any plans for the weekend? | Cuối tuần có kế hoạch gì không? | 
+Trả lời | Nothing much. Just relaxing. | Không có gì nhiều. Nghỉ ngơi thôi. | 
+Kể | We took the kids to the beach, / and they had a great time. | Chúng tôi đưa bọn trẻ đi biển, chúng vui lắm. | have a great time = rất vui
+@ weather | thời tiết
+Mở chuyện | Nice weather today, isn't it? | Hôm nay trời đẹp nhỉ? | 
+Nóng | It's so hot outside. | Ngoài trời nóng quá. | 
+Sắp mưa | It looks like it's going to rain. | Trời có vẻ sắp mưa. | 
+Dặn mang ô | It might rain later, / so take an umbrella with you. | Lát có thể mưa, mang ô theo nhé. | 
+@ family | gia đình
+Hỏi con | Do you have any kids? | Bạn có con chưa? | 
+Trả lời | I have two kids. | Tôi có hai con. | 
+Hỏi thăm | How's your family doing? | Gia đình bạn khoẻ không? | 
+Kể | My daughter loves books, / so her room is full of them. | Con gái tôi mê sách nên phòng cháu đầy sách. | full of = đầy
+@ hang out | đi chơi cùng nhau
+Rủ | Do you want to hang out tonight? | Tối nay đi chơi không? | 
+Nhận lời | Sure, I'd love to. | Được, tôi rất thích. | 
+Từ chối | I'd love to, but I can't tonight. | Tôi muốn lắm nhưng tối nay không được. | Từ chối lịch sự: khen trước, từ chối sau
+Hẹn dịp khác | I'm not free this week, / but let's hang out next weekend. | Tuần này tôi không rảnh, cuối tuần sau đi nhé. | 
+# travel | Sân bay & khách sạn | Travel
+@ check in | làm thủ tục
+Ở quầy | I'd like to check in, please. | Cho tôi làm thủ tục. | Dùng cho cả sân bay và khách sạn
+Hỏi giờ | What time is check-in? | Mấy giờ nhận phòng? | 
+Hành lý | I have one bag to check in. | Tôi có một vali ký gửi. | 
+Đến sớm | We got here early. / Is there any chance we could check in now? | Chúng tôi đến sớm. Có thể nhận phòng luôn không? | any chance = liệu có thể
+@ flight | chuyến bay
+Trễ chuyến | My flight got delayed. | Chuyến bay của tôi bị hoãn. | 
+Hỏi giờ bay | What time is your flight? | Mấy giờ bạn bay? | 
+Chúc | Have a safe flight! | Chúc chuyến bay an toàn! | 
+Lỡ chuyến | I missed my connecting flight, / so I need to book a new one. | Tôi lỡ chuyến nối nên cần đặt chuyến mới. | 
+@ seat | ghế ngồi
+Chọn ghế | Can I have an aisle seat? | Cho tôi ghế cạnh lối đi. | aisle đọc /aɪl/, chữ s câm
+Nhầm ghế | I think you're in my seat. | Hình như bạn ngồi nhầm ghế tôi. | 
+Hỏi trống | Is this seat taken? | Ghế này có ai ngồi chưa? | taken = có người
+Đổi ghế | Would you mind switching seats, / so I can sit with my family? | Bạn đổi ghế để tôi ngồi cùng gia đình được không? | Would you mind + V-ing
+@ passport | hộ chiếu
+Bị hỏi | May I see your passport? | Cho xem hộ chiếu của bạn. | 
+Đưa ra | Here you go. | Đây ạ. | Khi đưa đồ cho ai
+Mục đích | I'm here on vacation. | Tôi đến du lịch. | Công tác: on business
+Mất hộ chiếu | I lost my passport, / and I don't know what to do. | Tôi mất hộ chiếu và không biết phải làm gì. | 
+@ luggage | hành lý
+Lấy hành lý | Where do I pick up my luggage? | Lấy hành lý ở đâu? | luggage không đếm được
+Thất lạc | My luggage didn't arrive. | Hành lý của tôi không đến. | 
+Gửi đồ | Can I leave my bags here? | Tôi gửi túi ở đây được không? | 
+Mô tả | It's a black suitcase / with a red tag on the handle. | Đó là vali đen có thẻ đỏ ở tay cầm. | 
+@ room | phòng khách sạn
+Còn phòng | Do you have any rooms available? | Còn phòng trống không? | 
+Hỏi bữa sáng | Is breakfast included? | Có kèm bữa sáng không? | 
+Ồn | My room is too noisy. | Phòng tôi ồn quá. | 
+Đổi phòng | The air conditioner isn't working. / Could I change rooms? | Điều hoà không chạy. Tôi đổi phòng được không? | 
+@ check out | trả phòng
+Trả phòng | I'm checking out. | Tôi trả phòng. | 
+Hỏi giờ | What time do we have to check out? | Mấy giờ phải trả phòng? | 
+Xin trả muộn | Can I get a late checkout? | Tôi trả phòng muộn được không? | 
+Gửi đồ sau trả phòng | We're checking out now, / but can we leave our bags until three? | Chúng tôi trả phòng giờ, gửi đồ đến ba giờ được không? | 
+@ take a picture | chụp ảnh
+Nhờ chụp | Could you take a picture of us? | Bạn chụp giúp chúng tôi nhé? | take a picture, không nói "make"
+Xin chụp thêm | One more, please. | Thêm một tấm nữa nhé. | 
+Hỏi phép | Can I take pictures here? | Chụp ảnh ở đây được không? | 
+Giúp lại | Do you want me to take one / of you guys, too? | Bạn có muốn tôi chụp cho các bạn không? | you guys = các bạn
+# client | Gặp khách hàng đầu tư | Meeting investors
+@ invest | đầu tư
+Hỏi kinh nghiệm | Have you invested before? | Anh chị từng đầu tư chưa? | 
+Hỏi mục tiêu | What are you investing for? | Anh chị đầu tư nhằm mục đích gì? | 
+Hỏi thời hạn | How long do you plan to invest? | Anh chị dự định đầu tư bao lâu? | 
+Tư vấn | If you're investing for the long term, / short term swings matter less. | Nếu đầu tư dài hạn thì biến động ngắn hạn ít quan trọng hơn. | swings = dao động
+@ risk | rủi ro
+Nêu rủi ro | Every investment has some risk. | Đầu tư nào cũng có rủi ro. | 
+Hỏi khẩu vị | How much risk are you comfortable with? | Anh chị chấp nhận mức rủi ro nào? | comfortable with = thấy thoải mái với
+Thẳng thắn | I can't promise you a profit. | Tôi không thể hứa chắc có lãi. | 
+Giải thích | This stock could go up a lot, / but it could also fall quickly. | Cổ phiếu này có thể tăng mạnh nhưng cũng có thể giảm nhanh. | 
+@ stock | cổ phiếu
+Hỏi đang giữ | What stocks do you own? | Anh chị đang giữ cổ phiếu nào? | 
+Quan điểm | I like this stock at this price. | Tôi thích cổ phiếu này ở mức giá này. | 
+Lý do | The company is growing fast. | Công ty đang tăng trưởng nhanh. | 
+Khuyên | I wouldn't put all your money / into one stock. | Tôi sẽ không dồn hết tiền vào một cổ phiếu. | "I wouldn't" là lời khuyên mềm
+@ market | thị trường
+Mô tả | The market is pretty volatile. | Thị trường khá biến động. | 
+Hỏi | What do you think of the market? | Anh chị nghĩ sao về thị trường? | 
+Bình tĩnh | Don't panic when the market drops. | Đừng hoảng khi thị trường giảm. | 
+Quan điểm | Nobody can time the market perfectly, / so let's buy in stages. | Không ai bắt đúng đáy đỉnh, nên mình mua từng phần. | time the market = canh thời điểm
+@ portfolio | danh mục đầu tư
+Xem lại | Let's review your portfolio. | Mình xem lại danh mục nhé. | 
+Đa dạng hoá | You should diversify your portfolio. | Anh chị nên đa dạng hoá danh mục. | 
+Tỷ trọng | You have too much in one sector. | Anh chị dồn nhiều vào một ngành quá. | 
+Đề xuất | I'd suggest rebalancing your portfolio / every three months. | Tôi đề xuất cơ cấu lại danh mục ba tháng một lần. | 
+@ cut your losses | cắt lỗ
+Khuyên | It may be time to cut your losses. | Có lẽ đến lúc cắt lỗ. | 
+Đặt ngưỡng | Let's set a stop loss. | Mình đặt mức cắt lỗ nhé. | 
+Đồng cảm | I know it's a hard decision. | Tôi biết quyết định này khó. | 
+Giải thích | Cutting your losses early / protects the rest of your money. | Cắt lỗ sớm giúp bảo vệ phần tiền còn lại. | 
+@ open an account | mở tài khoản
+Mời | Would you like to open an account? | Anh chị muốn mở tài khoản không? | 
+Nhanh gọn | It only takes a few minutes. | Chỉ mất vài phút. | 
+Giấy tờ | All you need is your ID. | Chỉ cần căn cước. | All you need is = chỉ cần
+Hướng dẫn | You can open an account on your phone, / and I'll walk you through it. | Anh chị mở trên điện thoại được, tôi hướng dẫn từng bước. | walk you through = hướng dẫn từng bước
+@ follow up | liên hệ lại
+Hứa | I'll follow up with you next week. | Tuần sau tôi liên hệ lại. | 
+Gửi thông tin | I'll send you a summary. | Tôi sẽ gửi bản tóm tắt. | 
+Nhắn lại | I'm just following up on our meeting. | Tôi liên hệ tiếp sau buổi gặp vừa rồi. | Câu mở email rất hay dùng
+Kết thúc | Thank you for your time today. / Feel free to call me anytime. | Cảm ơn anh chị đã dành thời gian. Cứ gọi tôi bất cứ lúc nào. | feel free to = cứ thoải mái

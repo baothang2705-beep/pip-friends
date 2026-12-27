@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nói tiếng Anh cùng Toby</title>
+<meta name="claude:search" content="Ứng dụng luyện nghe nói tiếng Anh giao tiếp cho người lớn mới học. Chọn chủ đề đời sống, học từng từ trong nhiều ngữ cảnh, đọc vào micro để được chấm và sửa phát âm từng từ, nghe và bắt chước câu từ ngắn đến dài, trò chuyện hoặc đóng vai với robot Toby. Nền vàng, robot trắng đen, dùng trên điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="view"></main>
+<nav id="tabs" aria-label="Mục chính">
+  <button data-tab="learn"><svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>Chủ đề</button>
+  <button data-tab="listen"><svg viewBox="0 0 24 24"><path d="M5 14v-2a7 7 0 0 1 14 0v2M5 14h2.5v6H6a2 2 0 0 1-2-2v-3zM19 14h-2.5v6H18a2 2 0 0 0 2-2v-3z"/></svg>Bắt chước</button>
+  <button data-tab="toby"><svg viewBox="0 0 24 24"><path d="M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4l-4 3v-3a3 3 0 0 1-3-3zM12 6V3M9.5 11v2M14.5 11v2"/></svg>Toby</button>
+  <button data-tab="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.500M12 8v4.500l3 2"/></svg>Ôn lại</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
