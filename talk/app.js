@@ -43,23 +43,49 @@ function mark(en, clean) { // ôn ngắt quãng: đúng ngay thì giãn ngày ô
   p.n++; p.d = dayStr(BOX[p.b]); S.it[k] = p; S.days[dayStr()] = (S.days[dayStr()] || 0) + 1; save();
 }
 
+// iPhone/iPad. Lỗi WebKit 321436 (iOS 26.6 đến 27.x): micro nhận giọng chỉ chạy lượt đầu, các lượt sau im lặng.
+// Cách né: không dùng thẻ <audio>, đọc một câu ngắn bằng speechSynthesis trước mỗi lượt, không bao giờ stop()/abort().
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const micLog = []; const mlog = t => { micLog.push(((performance.now() / 100 | 0) / 10) + 's ' + t); if (micLog.length > 24) micLog.shift(); };
 // ================= Âm thanh =================
 const packOf = {}, buf = {};
 for (const p in D.au) for (const k in D.au[p]) (packOf[k] ??= []).push(p);
 const A = new Audio(); A.preload = 'auto'; let playTok = 0, unlocked = false;
 const SIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
-addEventListener('pointerup', () => { if (unlocked) return; unlocked = true; if (A.paused) { A.src = SIL; A.play().catch(() => { unlocked = false; }); } try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }, true);
+addEventListener('pointerup', () => { if (IOS) { ctxOn(); return; } if (unlocked) return; unlocked = true; if (A.paused) { A.src = SIL; A.play().catch(() => { unlocked = false; }); } try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }, true);
 function load(p) { return buf[p] ??= fetch('au/' + p + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { delete buf[p]; throw e; }); }
 function clipOf(text) { const k = fnv(text), p = packOf[k]?.find(x => !/^w\d+$/.test(x)) || packOf[k]?.[0]; if (p) return { p, c: D.au[p][k] }; const w = E.clean(text), kw = fnv(w), pw = packOf[kw]?.[0]; return pw && !/\s/.test(text.trim()) ? { p: pw, c: D.au[pw][kw] } : null; }
 async function clipBlob(text) { const h = clipOf(text); if (!h) return null; const b = await load(h.p); return { blob: new Blob([b.slice(h.c[0], h.c[0] + h.c[1])], { type: 'audio/mpeg' }), t: h.c[2] }; }
-function stopAll() { playTok++; A.pause(); try { speechSynthesis.cancel(); } catch (e) {} try { cl.tts?.stop(); } catch (e) {} }
+let ac, srcNode; const ctxOn = () => { ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => {}); return ac; };
+const session = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} };
+// Kéo giãn thời gian mà giữ nguyên cao độ (WSOLA), vì Web Audio đổi tốc độ sẽ làm trầm giọng
+function stretch(b, rate) {
+  const x = b.getChannelData(0), sr = b.sampleRate, N = sr * .04 & ~1, H = N / 2, K = sr * .01 | 0, out = new Float32Array(x.length / rate + N | 0), w = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N));
+  let want = 0; for (let o = 0, k = 0; o + N < out.length; o += H, k++) {
+    const c = k * H * rate | 0; let bestAt = c, bv = -Infinity;
+    if (k) for (let d = -K; d <= K; d += 4) { const a = c + d; if (a < 0 || a + N >= x.length) continue; let v = 0; for (let i = 0; i < H; i += 6) v += x[a + i] * (x[want + i] || 0); if (v > bv) { bv = v; bestAt = a; } }
+    for (let i = 0; i < N; i++) out[o + i] += (x[bestAt + i] || 0) * w[i]; want = bestAt + H;
+  }
+  const r = ac.createBuffer(1, out.length, sr); r.getChannelData(0).set(out); return r;
+}
+async function playCtx(c, rate, o, tok) {
+  ctxOn(); const raw = await c.blob.arrayBuffer(); let b = await new Promise((ok, no) => ac.decodeAudioData(raw, ok, no)); if (tok !== playTok) return; if (rate !== 1) b = stretch(b, rate);
+  const t = c.t, from = o.from || 0, to = o.to ?? (t ? t.length - 1 : 0), cut = t && to < t.length - 1, st = t && from ? Math.max(0, t[from] - 45) / 1000 / rate : 0, en = cut ? (t[to] - 25) / 1000 / rate : b.duration;
+  session('playback'); if (ac.state !== 'running') await Promise.race([ac.resume().catch(() => {}), wait(600)]); if (tok !== playTok) return;
+  const n = srcNode = ac.createBufferSource(); n.buffer = b; n.connect(ac.destination); const t0 = ac.currentTime + .03; n.start(t0, st, Math.max(.05, en - st));
+  await new Promise(res => { let done = false; const fin = () => { if (done) return; done = true; clearInterval(iv); clearTimeout(lim); o.onWord?.(-1); res(); }; n.onended = fin; const lim = setTimeout(fin, (en - st) * 1000 + 1500);
+    const iv = setInterval(() => { if (tok !== playTok) return fin(); if (!t || !o.onWord) return; const ms = (ac.currentTime - t0 + st) * rate * 1000; let i = -1; for (let k = from; k < to; k++) if (ms >= t[k] - 20) i = k; o.onWord(i); }, 40); });
+}
+function stopAll() { playTok++; try { srcNode?.stop(); } catch (e) {} srcNode = null; A.pause(); try { speechSynthesis.cancel(); } catch (e) {} try { cl.tts?.stop(); } catch (e) {} }
 let urlOld;
 // Đọc text. o: {rate, from, to (chỉ số từ), onWord(i)}
 async function speak(text, o = {}) {
   stopAll(); const tok = playTok, rate = o.rate || 1; let c = null;
+  if (IOS) { await quiet(); if (tok !== playTok) return; }
   try { c = await clipBlob(text); } catch (e) {}
   if (tok !== playTok) return;
   if (!c) return synth(text, rate, tok);
+  if (IOS) try { return await playCtx(c, rate, o, tok); } catch (e) { mlog('loi phat ' + e); return; }
   if (urlOld) URL.revokeObjectURL(urlOld); urlOld = URL.createObjectURL(c.blob);
   A.src = urlOld; A.playbackRate = rate; A.preservesPitch = A.webkitPreservesPitch = true;
   const t = c.t, from = o.from || 0, to = o.to ?? (t ? t.length - 1 : 0), end = t && to < t.length - 1 ? t[to] - 25 : Infinity, start = t && from ? Math.max(0, t[from] - 45) : 0;
@@ -83,12 +109,31 @@ function sysVoice(text, rate) {
     const lim = setTimeout(res, 3000 + text.length * 130); u.onend = u.onerror = () => { clearTimeout(lim); res(); }; speechSynthesis.speak(u);
   } catch (e) { res(); } });
 }
-let ac; function ding(ok) { try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); (ok ? [660, 990] : [260]).forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .24); }); } catch (e) {} }
+function ding(ok) { try { ctxOn(); (ok ? [660, 990] : [260]).forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .24); }); } catch (e) {} }
 
 // ================= Nghe giọng người học =================
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let micDead = false, job = null;
-const micMode = () => micDead ? 'type' : cl.dictation ? 'dict' : SR ? 'sr' : 'type';
+let live = null, deaf = false, blanks = 0; // live: phiên nhận giọng iOS chưa tự kết thúc
+const quiet = async () => { for (let i = 0; live && i < 80; i++) await wait(100); };
+// Câu ngắn đọc trước mỗi lượt nói để iOS mở lại đường tiếng cho micro
+const cue = () => new Promise(res => { try { session('auto'); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Okay, your turn.'); u.lang = 'en-US'; const lim = setTimeout(() => { mlog('cau moi khong ket thuc'); res(); }, 3500); u.onend = () => { clearTimeout(lim); setTimeout(res, 250); }; u.onerror = () => { clearTimeout(lim); mlog('loi cau moi'); res(); }; speechSynthesis.speak(u); } catch (e) { res(); } });
+async function iosListen(j, text, onText) {
+  const tell = t => { const e = $('#res'); if (e && job === j) e.innerHTML = `<p class="heard">${t}</p>`; };
+  clearTimeout(j.t); clearTimeout(j.max); tell('Chuẩn bị…'); await quiet(); if (job !== j) return; await cue(); if (job !== j) return;
+  const r = new SR(); live = r; r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false; mlog('bat dau');
+  const free = () => { if (live === r) live = null; }; let got = false;
+  const dead = why => { mlog('treo: ' + why); deaf = true; try { r.abort(); } catch (e) {} free(); if (job === j) endJob([], 'deaf'); };
+  j.max = setTimeout(() => !got && dead('khong co ket qua'), 12000);
+  r.onstart = () => { mlog('start'); tell('Nói đi, máy đang nghe…'); }; r.onaudiostart = () => mlog('audiostart'); r.onspeechstart = () => mlog('speechstart');
+  r.onresult = ev => { if (!got) mlog('co chu'); got = true; blanks = 0; if (job === j) { clearTimeout(j.max); j.read(ev); } };
+  r.onerror = e => { mlog('error ' + e.error); if (job !== j) return; j.err = e.error; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)) { micDead = true; free(); endJob([], e.error); } };
+  r.onend = () => { mlog('end'); free(); if (job !== j) return; if (!got && ++blanks > 1) { deaf = true; return endJob([], 'deaf'); } endJob(got ? j.alts : [], j.err); };
+  // nếu iOS không tự đóng phiên thì đành đóng sau 20 giây
+  setTimeout(() => { if (live === r) { mlog('phai tu dong'); try { r.abort(); } catch (e) {} free(); } }, 20000);
+  try { r.start(); } catch (e) { mlog('start loi ' + e); free(); endJob([], 'start'); }
+}
+const micMode = () => micDead || deaf ? 'type' : cl.dictation ? 'dict' : SR ? 'sr' : 'type';
 function endJob(alts, err) { const j = job; if (!j) return; job = null; clearTimeout(j.t); clearTimeout(j.max); j.stop?.(); j.res({ alts: alts.filter(Boolean), err }); }
 function wireDict(d) {
   d.onPartial(({ text }) => { if (job?.k === 'dict') { job.p = text; job.beat(); } });
@@ -105,14 +150,16 @@ function listen({ goal, onText, pause = 1300 } = {}) {
     j.beat = () => { onText?.(text()); clearTimeout(j.t); const full = goal && E.grade(goal, text()).score > .99; j.t = setTimeout(() => finishListen(), full ? 350 : pause); };
     j.max = setTimeout(() => finishListen(), 22000); j.t = setTimeout(() => finishListen(), 7500);
     if (kind === 'dict') { cl.dictation.start().catch(e => { if (e?.code === 'not_granted') cl.dictation = null; endJob([], e?.code || 'denied'); }); return; }
+    if (IOS) { j.ios = 1; j.read = ev => take(ev); iosListen(j, text, onText); return; }
     const r = new SR(); j.r = r; r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
-    r.onresult = ev => {
+    r.onresult = ev => take(ev);
+    function take(ev) {
       if (job !== j) return; let f = '', p = ''; const alts = [];
       for (let i = 0; i < ev.results.length; i++) { const x = ev.results[i]; if (x.isFinal) f += ' ' + x[0].transcript; else p += ' ' + x[0].transcript; for (let a = 0; a < x.length; a++) alts[a] = ((alts[a] ?? '') + ' ' + x[a].transcript).trim(); }
       f = f.trim(); p = p.trim(); const now = (f + ' ' + p).trim();
       if (j.last && now.length < j.last.length * .5 && !j.last.toLowerCase().startsWith(now.toLowerCase())) j.keep = ((j.keep || '') + ' ' + j.last).trim(); // iOS 18 xoá phần đã nghe sau quãng nghỉ
       j.last = now; j.f = ((j.keep || '') + ' ' + f).trim(); j.p = p; j.alts = j.keep ? [text()] : [now, ...alts.slice(1)]; if (now) j.beat();
-    };
+    }
     r.onerror = e => { if (job !== j) return; j.err = e.error; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)) { micDead = true; endJob([], e.error); } };
     r.onend = () => job === j && endJob(j.alts.length ? j.alts : [text()], j.err);
     j.stop = () => { try { r.abort(); } catch (e) {} };
@@ -120,19 +167,22 @@ function listen({ goal, onText, pause = 1300 } = {}) {
   });
 }
 function finishListen() {
-  const j = job; if (!j) return; clearTimeout(j.t);
+  const j = job; if (!j) return;
+  if (j.ios) { if (j.last) endJob(j.alts); return; } // không cắt phiên trên iOS, chỉ chấm phần đã nghe
+  clearTimeout(j.t);
   if (j.k === 'dict') { cl.dictation?.stop().catch(() => {}); j.t = setTimeout(() => job === j && endJob([(j.f + ' ' + j.p).trim()]), 1500); return; }
   try { j.r.stop(); } catch (e) {} j.t = setTimeout(() => job === j && endJob(j.alts.length ? j.alts : [j.f || j.p]), 700); // Safari đôi khi không báo kết thúc
 }
-const micErr = e => /not-allowed|not_granted|service|capture/.test(e || '') ? 'Micro đang bị chặn. Chuyển sang bàn phím: chạm biểu tượng micro trên bàn phím tiếng Anh rồi đọc.' : e === 'network' ? 'Mất mạng nên máy chưa nghe được.' : 'Chưa nghe thấy gì. Bấm micro rồi đọc to, rõ.';
+const micErr = e => e === 'deaf' ? 'Micro của Safari bị treo (lỗi của iOS). Đọc bằng micro trên bàn phím ở dưới, hoặc đóng hẳn trình duyệt rồi mở lại.<details><summary>Chi tiết để báo lỗi</summary>' + esc((navigator.userAgent.match(/OS [\d_]+|Version\/[\d.]+/g) || []).join(' ') + (navigator.standalone ? ' màn hình chính' : '') + ' | ' + micLog.join(' | ')) + '</details>' : /not-allowed|not_granted|service|capture/.test(e || '') ? 'Micro đang bị chặn. Chuyển sang bàn phím: chạm biểu tượng micro trên bàn phím tiếng Anh rồi đọc.' : e === 'network' ? 'Mất mạng nên máy chưa nghe được.' : 'Chưa nghe thấy gì. Bấm micro rồi đọc to, rõ.';
 // Khối nhập bằng bàn phím khi không có micro. Trả về html và gắn sự kiện sau.
-const typeBox = ph => `<form class="typ" id="typ"><input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" enterkeyhint="done" placeholder="${ph}"><button class="btn red">Gửi</button><small>Để nói: chạm biểu tượng micro trên bàn phím (chọn bàn phím English).</small></form>`;
+const typeBox = ph => `<form class="typ" id="typ"><input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" enterkeyhint="done" placeholder="${ph}"><button class="btn red">Gửi</button><small>Để nói: chạm biểu tượng micro trên bàn phím (chọn bàn phím English).${deaf ? ' <button type="button" id="unmute" style="text-decoration:underline;min-height:44px">Thử lại micro</button>' : ''}</small></form>`;
+view.addEventListener('click', e => { if (e.target.id === 'unmute') { deaf = false; blanks = 0; onMic?.(); } });
 
 // ================= Điều hướng =================
-let cur = { tab: 'learn' };
+let cur = { tab: 'learn' }, onMic = null;
 const TABS = { learn, listen: listenTab, toby: tobyTab, review: reviewTab };
 function go(tab) { leave(); cur = { tab }; document.body.classList.remove('full'); for (const b of document.querySelectorAll('#tabs button')) { b.classList.toggle('on', b.dataset.tab === tab); b.toggleAttribute('aria-current', b.dataset.tab === tab); } TABS[tab](); scrollTo(0, 0); }
-function leave() { stopAll(); if (job) endJob([]); if (recState) stopRec(true); }
+function leave() { onMic = null; stopAll(); if (job) endJob([]); if (recState) stopRec(true); }
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); };
 const on = (sel, fn, root = view) => { for (const e of root.querySelectorAll(sel)) e.onclick = ev => fn(e, ev); };
 
@@ -215,7 +265,7 @@ function drill(o) {
     if (job) return finishListen(); const m = $('#mic'); m.classList.add('rec'); $('#res').innerHTML = '<p class="heard">Đang nghe…</p>'; const at = ix;
     const r = await listen({ goal: goal(), onText: t => { const e = $('#res'); if (e) e.innerHTML = `<p class="heard">Đang nghe: “${esc(t)}”</p>`; } });
     if (at !== ix || !m.isConnected) return; m.classList.remove('rec');
-    if (!r.alts.length) { if (r.err === 'busy') return; const dead = micMode() === 'type'; if (dead) draw(); $('#res').innerHTML = `<p class="bad">${micErr(r.err)}</p>`; return; }
+    if (!r.alts.length) { if (r.err === 'busy') return; const dead = micMode() === 'type'; if (dead) draw(); $('#res').innerHTML = `<div class="bad">${micErr(r.err)}</div>`; return; }
     judge(r.alts);
   }
   async function judge(alts) {
@@ -231,7 +281,7 @@ function drill(o) {
   }
   async function one(b) {
     if (job) return finishListen(); const w = b.dataset.mc; b.classList.add('rec'); const r = await listen({ goal: w, pause: 900 }); if (!b.isConnected) return; b.classList.remove('rec'); const p = b.closest('.fix').querySelector('p');
-    if (!r.alts.length) { p.textContent = micErr(r.err); return; }
+    if (!r.alts.length) { if (deaf) { draw(); $('#res').insertAdjacentHTML('beforeend', `<div class="bad">${micErr(r.err)}</div>`); } else p.textContent = micErr(r.err); return; }
     const g = E.best(w, r.alts); if (g.score > .9) { fixed[w] = 1; ding(true); if (S.bad[w]) { S.bad[w]--; if (S.bad[w] < 1) delete S.bad[w]; } save(); draw(); } else { ding(false); p.textContent = E.tip(g.words[0]); }
   }
   function next() { leave(); ix++; if (ix < items.length) return start(); finish(); }
@@ -239,13 +289,14 @@ function drill(o) {
     view.innerHTML = `<div class="end">${BOT}<h1>${passed === items.length ? 'Tuyệt, đọc chuẩn hết!' : `Đạt ${passed}/${items.length} câu`}</h1><p>${hard ? 'Câu để sau vẫn nằm trong bài, quay lại lúc nào cũng được.' : 'Các câu này sẽ quay lại ở mục Ôn lại đúng lúc sắp quên.'}</p>${o.again ? `<button class="btn" id="ag">${esc(o.againLabel || 'Học tiếp')}</button>` : ''}<button class="btn ${o.again ? 'sec' : ''}" id="hm">Xong</button></div>`;
     if ($('#ag')) $('#ag').onclick = o.again; $('#hm').onclick = o.back; scrollTo(0, 0);
   }
+  onMic = () => $('#drill') && (res = null, draw());
   if (!items.length) return o.back(); start();
 }
 
 // ================= Thu giọng để so nhịp với bản xứ =================
-const canRec = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder); let recState = null, mine = null;
+const canRec = !IOS && !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder); let recState = null, mine = null;
 function stopRec(drop) { const r = recState; recState = null; if (!r) return; r.drop = drop; clearTimeout(r.t); try { r.m.stop(); } catch (e) {} }
-async function wavOf(blob) { ac ??= new (window.AudioContext || window.webkitAudioContext)(); const b = await new Promise(async (ok, no) => ac.decodeAudioData(await blob.arrayBuffer(), ok, no)); const d = b.getChannelData(0), n = b.sampleRate * .02 | 0, e = []; for (let i = 0; i + n < d.length; i += n) { let s = 0; for (let k = 0; k < n; k++) s += d[i + k] ** 2; e.push(Math.sqrt(s / n)); } const mx = Math.max(...e, 1e-6), th = mx * .09; let a = e.findIndex(x => x > th), z = e.length; while (z > a && e[z - 1] <= th) z--; return e.slice(Math.max(0, a), z).map(x => x / mx); }
+async function wavOf(blob) { ctxOn(); const b = await new Promise(async (ok, no) => ac.decodeAudioData(await blob.arrayBuffer(), ok, no)); const d = b.getChannelData(0), n = b.sampleRate * .02 | 0, e = []; for (let i = 0; i + n < d.length; i += n) { let s = 0; for (let k = 0; k < n; k++) s += d[i + k] ** 2; e.push(Math.sqrt(s / n)); } const mx = Math.max(...e, 1e-6), th = mx * .09; let a = e.findIndex(x => x > th), z = e.length; while (z > a && e[z - 1] <= th) z--; return e.slice(Math.max(0, a), z).map(x => x / mx); }
 function drawWav(c, w, span) { if (!c) return; const r = devicePixelRatio || 1, W = c.width = c.clientWidth * r, H = c.height = c.clientHeight * r, g = c.getContext('2d'), s = W / span; g.fillStyle = c.id === 'c1' ? '#ffcf1f' : '#e5402a'; w.forEach((v, i) => { const h = Math.max(2 * r, v * H); g.fillRect(i * s, (H - h) / 2, Math.max(1, s * .7), h); }); }
 async function wireCmp(text) {
   let nat; try { nat = await wavOf((await clipBlob(text)).blob); } catch (e) { return; } if (!$('#cv')) return;
@@ -286,6 +337,7 @@ function play(t, back) {
     const [, en, vi] = L[i], show = !hide || fails > 0;
     $('#dock').innerHTML = `<div class="in say" style="display:block"><p class="vi">Đến lượt bạn: ${esc(vi)}</p><p class="en" lang="en">${show ? res ? res.words.map(r => `<span class="w ${r.score > .99 ? 'hit' : r.score > .3 ? 'near' : 'miss'}">${esc(r.w)}</span>`).join(' ') : esc(en) : '…'}</p><div class="res" id="res">${err ? `<span class="bad">${err}</span>` : res ? `<span class="bad">${Math.round(res.score * 100)}%.</span> ${(r => `<b lang="en">${esc(r.w.replace(/[.,!?]/g, ''))}</b>: ${esc(E.tip(r))}`)(res.words.filter(r => r.score < .99).sort((a, b) => a.score - b.score)[0])}` : ''}</div></div>
     <div class="in">${micMode() === 'type' ? typeBox('Đọc hoặc gõ câu của bạn') : `<button class="sd" id="h">${ic('play')}Nghe mẫu</button><button class="mic" id="mic" aria-label="Bấm để nói">${ic('mic')}</button><button class="sd" id="sk">${ic('next')}Bỏ qua</button>`}</div>`;
+    onMic = () => ask();
     const done = alts => { const g = E.best(en, alts); if (g.score >= Math.min(S.opt.pass, .85)) { ding(true); ok++; mark(en, !fails); pass(); } else { ding(false); fails++; for (const r of g.words) if (r.score < .5) { const w = E.clean(r.w); if (w.length > 1) S.bad[w] = (S.bad[w] || 0) + 1; } save(); ask(g); } };
     const pass = () => { bubble('U', en); i++; step(); };
     if ($('#h')) $('#h').onclick = () => speak(en); if ($('#sk')) $('#sk').onclick = pass;
@@ -334,6 +386,7 @@ function chat(scene, back) {
   chatShell(scene || 'Trò chuyện tự do', back); const sys = rules(scene), hist = []; let hints = [], busy = false, ctl;
   const alive = () => !!$('#ml') && $('#chat').dataset.c === id, id = String(Math.random()); $('#chat').dataset.c = id;
   function dock(msg = '', draft = '') {
+    onMic = () => dock();
     $('#dock').innerHTML = `<div class="in" style="display:block"><div class="hint">${hints.map((h, i) => `<button data-h="${i}"><span lang="en">${esc(h.en)}</span><small>${esc(h.vi)}</small></button>`).join('')}</div><p class="heard" id="res" style="margin-bottom:8px">${msg}</p></div>
     <div class="in">${micMode() === 'type' ? typeBox('Nói hoặc gõ, tiếng Việt cũng được') : `<button class="sd" id="kb">${ic('kb')}Gõ chữ</button><button class="mic" id="mic" aria-label="Bấm để nói">${ic('mic')}</button><button class="sd" id="au" aria-pressed="${!!S.opt.auto}">${ic('social')}Rảnh tay: ${S.opt.auto ? 'bật' : 'tắt'}</button>`}</div>`;
     on('[data-h]', b => speak(hints[+b.dataset.h].en), $('#dock'));
