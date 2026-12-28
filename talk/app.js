@@ -195,19 +195,29 @@ function learn() {
   const nx = nextWord(), today = S.days[dayStr()] || 0; let streak = 0; for (let i = today ? 0 : 1; S.days[dayStr(-i)]; i++) streak++;
   view.innerHTML = `<div class="hero"><div class="in"><div class="txt"><h1>Nói tiếng Anh cùng Toby</h1><p>Đọc đến khi chuẩn mới qua câu.</p>${nx ? `<button class="btn" id="cont">Học: ${esc(nx.w.en)}</button>` : ''}</div>${BOT}</div></div>
   <div class="in"><div class="stat"><div><b>${today}</b><span>câu đạt hôm nay</span></div><div><b>${streak}</b><span>ngày liên tiếp</span></div><div><b>${Object.keys(S.it).length}</b><span>câu đã học</span></div></div>
+  ${window.FILMS ? `<div class="sec"><h2>Phim tình huống</h2><p>Mỗi tập có đủ từ vựng của một chủ đề.</p><div class="films">${D.topics.filter(t => film(t.id)).map(t => `<button data-v="${t.id}"><span class="ph"><img src="vid/${t.id}.jpg" alt="" width="540" height="625" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i></span><b>${esc(t.vi)}</b><small lang="en">${esc(film(t.id)[0])}</small></button>`).join('')}</div></div>` : ''}
   <div class="sec"><h2>Chủ đề</h2><p>Mỗi từ đi kèm nhiều cách nói của người bản xứ.</p><ul class="list">${D.topics.map(t => { const a = topicItems(t), c = cnt(a); return `<li><button class="row ${c === a.length ? 'done' : ''}" data-t="${t.id}"><span class="ic">${ic(t.id)}</span><span><b>${esc(t.vi)}</b><small lang="en">${esc(t.en)}</small><span class="bar" style="display:block"><i style="width:${c / a.length * 100}%"></i></span></span><span class="n">${t.words.length} từ</span></button></li>`; }).join('')}</ul></div>
   <div class="sec"><h2>Cách chấm</h2><div class="set"><label for="oReps">Số lần phải đọc đúng mỗi câu<select id="oReps"><option value="1">1 lần</option><option value="2">2 lần</option><option value="3">3 lần</option></select></label><label for="oPass">Độ khó<select id="oPass"><option value="0.7">Dễ, 70%</option><option value="0.85">Chuẩn, 85%</option><option value="0.95">Khắt khe, 95%</option></select></label></div></div></div>`;
   $('#oReps').value = S.opt.reps; $('#oPass').value = S.opt.pass;
   $('#oReps').onchange = e => { S.opt.reps = +e.target.value; save(); }; $('#oPass').onchange = e => { S.opt.pass = +e.target.value; save(); };
   if (nx) $('#cont').onclick = () => { load(nx.t.id).catch(() => {}); drill({ items: wordDrill(nx.t, nx.w), back: () => go('learn'), again: () => { const n = nextWord(); n && drill({ items: wordDrill(n.t, n.w), back: () => go('learn') }); } }); };
-  on('[data-t]', b => topic(b.dataset.t));
+  on('[data-t]', b => topic(b.dataset.t)); on('[data-v]', b => watch(b.dataset.v, () => topic(b.dataset.v)));
+}
+// Phim tình huống: vid/<chủ đề>.mp4, dựng bằng src/video
+const film = id => (window.FILMS || {})[id], mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+function watch(id, back) {
+  leave(); const f = film(id), t = D.topics.find(x => x.id === id); document.body.classList.add('full');
+  view.innerHTML = `<div class="film"><button class="ib" id="bk" aria-label="Đóng phim">${ic('x')}</button><video id="vd" controls playsinline autoplay preload="auto" poster="vid/${id}.jpg" src="vid/${id}.mp4"></video></div>`;
+  const v = $('#vd'), close = () => { v.pause(); v.removeAttribute('src'); v.load(); back(); };
+  if (IOS && navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {}
+  $('#bk').onclick = close; v.onended = close; v.onerror = () => { if (v.getAttribute('src')) { back(); toast('Chưa tải được phim. Kiểm tra mạng rồi thử lại.'); } }; v.play().catch(() => {}); scrollTo(0, 0);
 }
 function topic(id) {
   leave(); const t = D.topics.find(x => x.id === id); cur = { tab: 'learn', topic: id }; load(id).catch(() => {}); document.body.classList.remove('full');
-  view.innerHTML = `<div class="head"><div class="in"><div class="top"><button class="ib" id="bk" aria-label="Quay lại">${ic('back')}</button></div><h1>${esc(t.vi)}</h1><p>Chọn một từ. Học từ đó, rồi các câu từ ngắn đến dài.</p></div></div>
-  <div class="in"><ul class="list">${t.words.map((w, i) => { const a = [w.en, ...w.s.map(s => s[1])], c = cnt(a); return `<li><button class="row ${c === a.length ? 'done' : ''}" data-w="${i}"><span class="ic">${c === a.length ? ic('ok') : i + 1}</span><span><b lang="en">${esc(w.en)}</b><small>${esc(E.ipa(w.en))}</small><small>${esc(w.vi)}</small></span><span class="n">${c}/${a.length} câu</span></button></li>`; }).join('')}
+  view.innerHTML = `<div class="head"><div class="in"><div class="top"><button class="ib" id="bk" aria-label="Quay lại">${ic('back')}</button></div><h1>${esc(t.vi)}</h1><p>Xem phim trước cho dễ nhớ, rồi chọn một từ để luyện nói.</p></div></div>
+  <div class="in">${film(id) ? `<button class="fcard" id="fm"><span class="ph"><img src="vid/${id}.jpg" alt="" width="540" height="625"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i></span><span><b lang="en">${esc(film(id)[0])}</b><small>${esc(film(id)[1])}</small><small>${mmss(film(id)[2])}, đủ ${t.words.length} từ của chủ đề</small></span></button>` : ''}<ul class="list">${t.words.map((w, i) => { const a = [w.en, ...w.s.map(s => s[1])], c = cnt(a); return `<li><button class="row ${c === a.length ? 'done' : ''}" data-w="${i}"><span class="ic">${c === a.length ? ic('ok') : i + 1}</span><span><b lang="en">${esc(w.en)}</b><small>${esc(E.ipa(w.en))}</small><small>${esc(w.vi)}</small></span><span class="n">${c}/${a.length} câu</span></button></li>`; }).join('')}
   <li><button class="row" id="rp"><span class="ic">${ic('social')}</span><span><b>Đóng vai: ${esc(t.play.vi)}</b><small>Nói chuyện với Toby bằng các câu vừa học</small></span><span></span></button></li></ul></div>`;
-  $('#bk').onclick = () => go('learn'); $('#rp').onclick = () => play(t, () => topic(id)); scrollTo(0, 0);
+  $('#bk').onclick = () => go('learn'); $('#rp').onclick = () => play(t, () => topic(id)); if (film(id)) $('#fm').onclick = () => watch(id, () => topic(id)); scrollTo(0, 0);
   on('[data-w]', b => { const i = +b.dataset.w, run = k => drill({ items: wordDrill(t, t.words[k]), back: () => topic(id), again: t.words[k + 1] ? () => run(k + 1) : null, againLabel: t.words[k + 1] ? 'Từ tiếp theo: ' + t.words[k + 1].en : '' }); run(i); });
 }
 
