@@ -631,7 +631,7 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .awdryer{position:absolute;translate:-50% -50%}.awdryer svg{width:100%;display:block}.awair{position:absolute;translate:0 -50%;pointer-events:none;border-top:3px solid #fff;border-radius:50%;opacity:.9;animation:air .6s forwards}@keyframes air{to{translate:-60% -50%;opacity:0}}
 .rbar{position:fixed;z-index:60;translate:-50% 0;width:min(56vw,260px);height:18px;border-radius:12px;background:#3b3b58;border:3px solid #fff;box-shadow:0 4px 10px #0004;overflow:hidden;pointer-events:none}.rbar i{display:block;height:100%;width:0;background:linear-gradient(#8ef06b,#3fbf3f);border-radius:9px;transition:width .1s}.rbar.ok{animation:cuePulse .4s}
 .apie{position:absolute;translate:-50% -50%;z-index:12;pointer-events:none;animation:asin .25s}.apie svg{display:block;width:100%}.apie.done{scale:1.12;transition:scale .2s}.apie.gone{opacity:0;transition:opacity .3s}
-.awplug{position:absolute;translate:-50% -50%}.awbox{position:absolute;translate:-50% -50%;pointer-events:none}.awbox svg{display:block;width:100%;height:auto}.awplug{pointer-events:auto}.awsink2 .dw{opacity:0;transform:scale(.15);transform-origin:350px 240px;transition:opacity 1.6s,transform 1.8s cubic-bezier(.3,.1,.3,1)}.awsink2.full .dw{opacity:1;transform:scale(1)}.awsink2.drain .dw{transition:opacity 1.3s,transform 1.4s,rotate 1.4s;rotate:40deg}.awsink2 .ds{opacity:0;transition:opacity .3s}.awsink2.run .ds{opacity:1}.awsink2 .ds circle[class]{transform-box:fill-box;transform-origin:center;animation:dsr 1s linear infinite}.awsink2 .ds .r2{animation-delay:.5s}@keyframes dsr{0%{scale:.6;opacity:1}100%{scale:2;opacity:0}}.awsink2 .dl{transform-origin:452px 40px;transition:rotate .3s}.awsink2.lv .dl{rotate:-35deg}.awsink2 .rip{animation:rip 2s ease-in-out infinite}@keyframes rip{50%{translate:8px 3px}}.awtray{position:absolute;translate:-50% -50%;pointer-events:none}.awtray svg{display:block;width:100%}.awplug svg{display:block;width:100%}.awsinkw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform-origin:34.7% 57.4%;scale:.3;transition:opacity 1.4s,scale 1.4s}.awsinkw svg{width:100%;height:100%;display:block}.awsinkw.on{opacity:1;scale:1}.awsinkw.drain{opacity:0;scale:.1;rotate:25deg;transition:opacity 1.4s,scale 1.4s,rotate 1.4s}.awsinkw .rip{animation:fl .6s infinite alternate}
+.awplug{position:absolute;translate:-50% -50%}.awbox{position:absolute;translate:-50% -50%;pointer-events:none}.awbox svg{display:block;width:100%;height:auto}.awplug{pointer-events:auto}.awsink2 .dw{opacity:0;transform:scale(.15);transform-origin:350px 240px;transition:opacity 1.6s,transform 1.8s cubic-bezier(.3,.1,.3,1)}.awsink2.full .dw{opacity:1;transform:scale(1)}.awsink2.drain .dw{transition:opacity 1.3s,transform 1.4s,rotate 1.4s;rotate:40deg}.awsink2 .ds{opacity:0;transition:opacity .3s}.awsink2.run .ds{opacity:1}.awsink2 .ds circle[class]{transform-box:fill-box;transform-origin:center;animation:dsr 1s linear infinite}.awsink2 .ds .r2{animation-delay:.5s}@keyframes dsr{0%{scale:.6;opacity:1}100%{scale:2;opacity:0}}.awsink2 .dl{transform-origin:455px 42px;transition:rotate .3s}.awsink2.lv .dl{rotate:-35deg}.awsink2 .rip{animation:rip 2s ease-in-out infinite}@keyframes rip{50%{translate:8px 3px}}.awtray{position:absolute;translate:-50% -50%;pointer-events:none}.awtray svg{display:block;width:100%}.awplug svg{display:block;width:100%}.awsinkw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform-origin:34.7% 57.4%;scale:.3;transition:opacity 1.4s,scale 1.4s}.awsinkw svg{width:100%;height:100%;display:block}.awsinkw.on{opacity:1;scale:1}.awsinkw.drain{opacity:0;scale:.1;rotate:25deg;transition:opacity 1.4s,scale 1.4s,rotate 1.4s}.awsinkw .rip{animation:fl .6s infinite alternate}
 .ahot.cue.kcut{box-shadow:none;background:none}.acutg{position:absolute;translate:-50% -50%;border-left:3px dashed #fff;filter:drop-shadow(0 0 4px #ffeb3b);pointer-events:none;animation:acg 1s infinite}@keyframes acg{50%{opacity:.25}}.ai.kchop2{animation:kch .2s}@keyframes kch{35%{scale:1.12;filter:drop-shadow(6px 8px 3px #0004)}70%{scale:.97}}.ai.apop{animation:apop .35s}@keyframes apop{0%{scale:.7}70%{scale:1.08}}.acutl{position:absolute;translate:-50% -50%;rotate:-22deg;border-radius:4px;background:#b8923e;box-shadow:0 1px 0 #fff8;pointer-events:none;animation:asin .15s}
 .awdark{position:absolute;background:#0b1240;opacity:0;transition:opacity .8s;z-index:6;pointer-events:none}.aw .awzzz{z-index:12}
 .awzzz{position:absolute;z-index:8;color:#fff;font:800 34px "Baloo 2";text-shadow:0 2px 8px #000a;white-space:nowrap;animation:awzzz 2.4s ease-in-out infinite}@keyframes awzzz{50%{translate:10px -14px;opacity:.6}}
@@ -1738,49 +1738,53 @@ function washArt(){
 function dishArt(){
  RETRY=()=>dishArt();
  /* cảnh nhìn từ trên xuống (như game mẫu): bồn rửa trên, khay bát bẩn trái dưới, giá úp phải dưới */
- const D=[['plate',26,69,17],['bowl',37,64,13],['cup',40,72.5,8.5],['spoon',20,63.5,5.5]];
- const RK={plate:[62,67.5,14,-8],bowl:[75,64.5,11.5,6],cup:[62.5,74,8,-4],spoon:[77,73,5,20]};
- const WX=50,WY=29;
+ const D=[['plate',24.5,78,18],['bowl',39,74.5,12],['cup',40.5,81,8.5],['spoon',31,71.8,5]];
+ const RK={plate:[62.5,78,17,-6],bowl:[76.5,74.5,11.5,6],cup:[77,81.5,8,-4],spoon:[69,72,5,-70]};
+ const WX=50,WY=39;
  const PLUG='<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="44" ry="40" fill="#0002"/><circle cx="50" cy="50" r="42" fill="#9aa4ae" stroke="#5c6670" stroke-width="4"/><circle cx="50" cy="50" r="32" fill="#c9d1d8"/><circle cx="50" cy="50" r="12" fill="#7d8790" stroke="#5c6670" stroke-width="3"/><circle cx="46" cy="46" r="4" fill="#fff9"/></svg>';
  const SINK=`<svg viewBox="0 0 700 420"><defs><linearGradient id="dkR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f7"/><stop offset="1" stop-color="#b7c1c9"/></linearGradient><radialGradient id="dkB" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#d9e0e5"/><stop offset=".75" stop-color="#b2bcc4"/><stop offset="1" stop-color="#8e99a2"/></radialGradient><linearGradient id="dkP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa5ae"/><stop offset=".45" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8c97a0"/></linearGradient><radialGradient id="dkW" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#6cc3f2"/></radialGradient></defs>
   <rect x="14" y="20" width="680" height="398" rx="44" fill="#0000001f"/><rect x="8" y="8" width="684" height="400" rx="44" fill="url(#dkR)" stroke="#8b96a0" stroke-width="5"/>
   <rect x="58" y="72" width="584" height="310" rx="52" fill="url(#dkB)" stroke="#7f8a94" stroke-width="5"/><path d="M110 76H590Q636 76 638 120" fill="none" stroke="#6f7a8455" stroke-width="16" stroke-linecap="round"/>
   <circle cx="350" cy="240" r="36" fill="#8a949d" stroke="#5f6a73" stroke-width="5"/><circle cx="350" cy="240" r="24" fill="#4c555d"/><path d="M332 240h36M350 222v36M337 227l26 26M363 227l-26 26" stroke="#8a949d" stroke-width="4"/>
   <g class="dw"><rect x="62" y="76" width="576" height="302" rx="49" fill="url(#dkW)" fill-opacity=".78"/><path class="rip" d="M150 200q50-14 100 0M420 300q50-14 100 0M180 320q40-10 80 0M450 150q40-10 80 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/></g>
-  <g class="ds"><circle cx="350" cy="158" r="20" fill="#e8f7ff"/><circle class="r1" cx="350" cy="158" r="30" fill="none" stroke="#fff" stroke-width="5"/><circle class="r2" cx="350" cy="158" r="30" fill="none" stroke="#fff" stroke-width="5"/></g>
-  <circle cx="350" cy="40" r="32" fill="#c9d1d8" stroke="#7f8a94" stroke-width="5"/><rect x="334" y="36" width="32" height="118" rx="16" fill="url(#dkP)" stroke="#7f8a94" stroke-width="4"/><circle cx="350" cy="150" r="19" fill="#aeb8c0" stroke="#7f8a94" stroke-width="4"/><circle cx="350" cy="150" r="9" fill="#5d6870"/>
-  <g class="dl"><circle cx="452" cy="40" r="20" fill="#c9d1d8" stroke="#7f8a94" stroke-width="4"/><rect x="446" y="-12" width="13" height="52" rx="6" fill="url(#dkP)" stroke="#7f8a94" stroke-width="3"/></g></svg>`;
+  <g class="ds"><circle cx="350" cy="165" r="20" fill="#e8f7ff"/><circle class="r1" cx="350" cy="165" r="30" fill="none" stroke="#fff" stroke-width="5"/><circle class="r2" cx="350" cy="165" r="30" fill="none" stroke="#fff" stroke-width="5"/></g>
+  <defs><linearGradient id="dkC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8b95"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#d5dce1"/><stop offset="1" stop-color="#6f7b85"/></linearGradient><radialGradient id="dkD" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd6dc"/><stop offset="1" stop-color="#8a96a0"/></radialGradient></defs>
+  <ellipse cx="358" cy="52" rx="44" ry="40" fill="#0000002a"/><path d="M358 60V150" stroke="#0000002a" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="350" cy="42" r="40" fill="url(#dkD)" stroke="#7b8791" stroke-width="4"/><circle cx="350" cy="42" r="24" fill="#e9eef1" stroke="#9aa5ae" stroke-width="3"/>
+  <path d="M350 46V146" stroke="#6f7b85" stroke-width="36" stroke-linecap="round"/><path d="M350 46V146" stroke="url(#dkC)" stroke-width="30" stroke-linecap="round"/><path d="M343 54V140" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="350" cy="152" rx="20" ry="15" fill="#8d99a3" stroke="#6f7b85" stroke-width="3"/><ellipse cx="350" cy="153" rx="10" ry="7" fill="#4e5961"/>
+  <g class="dl"><ellipse cx="462" cy="50" rx="30" ry="28" fill="#0000002a"/><circle cx="455" cy="42" r="26" fill="url(#dkD)" stroke="#7b8791" stroke-width="4"/><path d="M455 42L505 4" stroke="#6f7b85" stroke-width="22" stroke-linecap="round"/><path d="M455 42L505 4" stroke="url(#dkC)" stroke-width="16" stroke-linecap="round"/><circle cx="455" cy="42" r="10" fill="#c4ccd2" stroke="#7b8791" stroke-width="2"/><circle cx="455" cy="42" r="4" fill="#4fa3e0"/></g></svg>`;
  const TRAY='<svg viewBox="0 0 200 150"><rect x="6" y="12" width="192" height="136" rx="22" fill="#0002"/><rect x="2" y="4" width="192" height="136" rx="22" fill="#5bb8e2" stroke="#2d7fa6" stroke-width="5"/><rect x="16" y="18" width="164" height="108" rx="14" fill="#9fdaf3" stroke="#2d7fa6" stroke-width="3"/><path d="M28 30h140" stroke="#fff8" stroke-width="5" stroke-linecap="round"/></svg>';
  const RACK='<svg viewBox="0 0 200 150"><rect x="6" y="12" width="192" height="136" rx="16" fill="#0002"/><rect x="4" y="6" width="190" height="134" rx="16" fill="#e8edf1" fill-opacity=".55" stroke="#7e8a94" stroke-width="7"/>'+[...Array(9)].map((_,i)=>`<path d="M${24+i*19} 14V132" stroke="#9aa5ae" stroke-width="4"/>`).join('')+'<path d="M8 50H190M8 96H190" stroke="#9aa5ae" stroke-width="4"/><rect x="4" y="6" width="190" height="134" rx="16" fill="none" stroke="#6b7680" stroke-width="7"/></svg>';
  const ST=['plug','water','off','plate','bowl','cup','spoon','unplug'];
  const icons=[PLUG,IMG('1f6b0'),IMG('1f6b0'),SBI('d-plate'),SBI('d-bowl'),SBI('d-cup'),SBI('d-spoon'),PLUG];
  const S=artStage(0,'dish','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
  const box=(cls,h,x,y,w,z)=>{const e=S.div(cls+' awbox',x,y,w,0);e.style.height='auto';e.innerHTML=h;e.style.zIndex=z;return e};
- const sink=box('awsink2',SINK,50,28,76,1);const lever=S.hot(54,11,15,12);lever.style.zIndex=9;
- const tray=box('awtray2',TRAY,31,68,36,1),rack=box('awrack',RACK,69,68,36,1);const towel=S.put('d-towel',76,86,22);towel.style.pointerEvents='none';
- const dirty={},clean={};for(const [k,x,y,w] of D){dirty[k]=S.put('d-'+k+'-dirty',x,y,w);clean[k]=S.put('d-'+k,x,y,w);clean[k].style.opacity=0;clean[k].style.pointerEvents='none';dirty[k].style.zIndex=clean[k].style.zIndex=k==='spoon'?4:3}
- const soap=S.put('d-soap',18,48,9),sponge=S.put('d-sponge',82,49,14);soap.style.zIndex=sponge.style.zIndex=5;
- const rackHot=S.hot(51,60,36,16);
+ const sink=box('awsink2',SINK,50,38,76,1);const lever=S.hot(55,21,15,12);lever.style.zIndex=9;
+ const tray=box('awtray2',TRAY,31,77,37,1),rack=box('awrack',RACK,69,77,37,1);
+ const dirty={},clean={};for(const [k,x,y,w] of D){dirty[k]=S.put('d-'+k+'-dirty',x,y,w);clean[k]=S.put('d-'+k,x,y,w);clean[k].style.opacity=0;clean[k].style.pointerEvents='none';dirty[k].style.zIndex=clean[k].style.zIndex=k==='spoon'?4:3;if(k==='spoon')dirty[k].style.rotate=clean[k].style.rotate='-70deg'}
+ const soap=S.put('d-soap',22,59,9),sponge=S.put('d-sponge',70,59.5,14);soap.style.zIndex=sponge.style.zIndex=5;
+ const rackHot=S.hot(50.5,69,37,16);
  const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';e.style.zIndex=8;return e};let bubbles=[];
- const plug=box('awplug',PLUG,36,49,9,6);
+ const plug=box('awplug',PLUG,40,60,9,6);
  const both=(k,x,y,w,ms)=>Promise.all([S.move(dirty[k],x,y,w,ms),S.move(clean[k],x,y,w,ms)]);
  (async()=>{await artPre(['d-sponge','d-plate','d-bowl','d-cup','d-spoon']);if(!ok())return;
   await S1('Look! Lots of dirty dishes!');if(!ok())return;await S1("Let's wash the dishes!");if(!ok())return;
   let left=D.map(d=>d[0]),soapy=false;
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
-   if(t==='plug'){await S1('Put in the plug!');if(!ok())return;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,WX,29.9,6,600);plug.style.zIndex=2;boop()}
+   if(t==='plug'){await S1('Put in the plug!');if(!ok())return;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,WX,39.8,6,600);plug.style.zIndex=2;boop()}
    else if(t==='water'){await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();sink.classList.add('lv','run');await wait(300);sink.classList.add('full');await wait(1800)}
    else if(t==='off'){await S1('Turn off the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();sink.classList.remove('lv','run');await wait(400)}
-   else if(t==='unplug'){await S.zoom(50,50,1,600);await S1('Pull out the plug!');if(!ok())return;plug.style.zIndex=9;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,36,49,9,600);sink.classList.add('drain');sink.classList.remove('full');for(let i=0;i<6;i++){tone([300-i*30],.06,'sine',.07);await wait(160)}await wait(500)}
+   else if(t==='unplug'){await S.zoom(50,50,1,600);await S1('Pull out the plug!');if(!ok())return;plug.style.zIndex=9;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,40,60,9,600);sink.classList.add('drain');sink.classList.remove('full');for(let i=0;i<6;i++){tone([300-i*30],.06,'sine',.07);await wait(160)}await wait(500)}
    else{const k2=left[Math.floor(Math.random()*left.length)],L=`Wash the ${k2}!`;await S1(L);if(!ok())return;
     if(!await artChoose(S,nm,dirty[k2],left.map(w=>dirty[w]),L,'dish'))return;popS();left=left.filter(w=>w!==k2);
     dirty[k2].style.zIndex=clean[k2].style.zIndex=6;const ww={plate:26,bowl:20,cup:13,spoon:8}[k2];await both(k2,WX,WY,ww,650);S.fx(WX,WY+2,'','splash');
-    if(!soapy){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=9;await S.move(soap,79,41,9,600);soap.classList.add('tilt');await wait(650);for(let i=0;i<4;i++)bubbles.push(B(79+Math.random()*7,47+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,18,48,9,500);soap.style.zIndex=5;soapy=true}
-    await S.zoom(50,31,1.45,700);if(!ok())return;
-    await S1('Scrub, scrub, scrub!');if(!ok())return;sponge.style.opacity=0;bubbles.forEach(b=>b.remove());bubbles=[];const h=S.hot(WX-15,WY-8,30,16);h.style.zIndex=9;let n=0;
-    await rubZone(h,'',{nm,img:GI('d-sponge'),size:Math.min(170,innerWidth*.32),onMove:()=>{n++;if(bubbles.length<26&&n%2)bubbles.push(B(WX-10+Math.random()*20,WY-5+Math.random()*10,2+Math.random()*2.5));const f=Math.min(1,n/18);clean[k2].style.opacity=f;dirty[k2].style.opacity=1-f},check:()=>n>=18});h.remove();sponge.style.opacity=1;if(!ok())return;
+    if(!soapy){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=9;await S.move(soap,67,51,9,600);soap.classList.add('tilt');await wait(650);for(let i=0;i<4;i++)bubbles.push(B(66+Math.random()*7,57+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,22,59,9,500);soap.style.zIndex=5;soapy=true}
+    await S.zoom(50,47,1.3,700);if(!ok())return;
+    await S1('Scrub, scrub, scrub!');if(!ok())return;await S.tap(sponge,true);if(!ok())return;popS();bubbles.forEach(b=>b.remove());bubbles=[];const h=S.hot(WX-15,WY-8,30,16);h.style.zIndex=9;let n=0;
+    const rp=rubZone(h,'',{nm,img:GI('d-sponge'),size:Math.min(170,innerWidth*.32),from:sponge,onMove:()=>{n++;if(bubbles.length<26&&n%2)bubbles.push(B(WX-10+Math.random()*20,WY-5+Math.random()*10,2+Math.random()*2.5));const f=Math.min(1,n/18);clean[k2].style.opacity=f;dirty[k2].style.opacity=1-f},check:()=>n>=18});sponge.style.opacity=0;await rp;h.remove();sponge.style.opacity=1;if(!ok())return;
     await S1('Rinse it in the water!');if(!ok())return;await S.tap(dirty[k2],true);if(!ok())return;popS();
-    await both(k2,WX,WY+1.5,ww*.92,300);S.fx(WX,WY+2,'','splash');for(const b of bubbles){b.classList.add('pop');await wait(25)}await both(k2,WX,WY,ww,300);bubbles.forEach(b=>b.remove());bubbles=[];sparkle(innerWidth*.5,innerHeight*.4,5);
+    await both(k2,WX,WY+1.5,ww*.92,300);S.fx(WX,WY+2,'','splash');for(const b of bubbles){b.classList.add('pop');await wait(25)}await both(k2,WX,WY,ww,300);bubbles.forEach(b=>b.remove());bubbles=[];sparkle(innerWidth*.5,innerHeight*.45,5);
     await S.zoom(50,50,1,600);await S1('Put it on the rack!');if(!ok())return;await S.tap(rackHot,true);if(!ok())return;popS();
     const [rx,ry,rw,rr]=RK[k2];dirty[k2].style.zIndex=clean[k2].style.zIndex=4;await both(k2,rx,ry,rw,700);clean[k2].style.rotate=rr+'deg';S.vanish(dirty[k2]);sparkle(innerWidth*.69,innerHeight*.66,5)}
    ting();}
@@ -2057,14 +2061,14 @@ function cookArt(){
  const stoveScene=async()=>{
   P.close();P=null;
   Q=scene('tvstove');
-  Q.stove=Q.add('k-stove',50,40,76,'tst');Q.on=Q.add('k-stove-on',50,40,76,'tst ston');
-  Q.knobI=Q.add('k-knob',72,60.3,11,'tknob');
-  Q.knob=Q.hot(64,54,16,13);Q.knob.style.zIndex=14;
+  Q.stove=Q.add('k-stove',50,38,60,'tst');Q.on=Q.add('k-stove-on',50,38,60,'tst ston');
+  Q.knobI=Q.add('k-knob',67.4,54,8.7,'tknob');
+  Q.knob=Q.hot(61.1,49.1,12.6,10.3);Q.knob.style.zIndex=14;
   Q.pan=Q.box(`<img src="${GI('k-pan')}" class="pimg" alt="" draggable="false"><img src="${GI('k-pan-cake')}" class="pimg pck" alt="" draggable="false"><svg class="pov" viewBox="0 0 324 330">
    <circle class="P-but" cx="120" cy="125" r="50" fill="#ffe58a" opacity="0"/>
-   <g class="P-cake" style="transform-origin:120px 125px;transform:scale(0)"><circle cx="120" cy="125" r="78" fill="#f6dc9c" stroke="#e7c271" stroke-width="4"/><g fill="#e6c27a">${[[96,104],[146,108],[112,150],[150,146],[90,140],[128,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g></g></svg>`,27,86,40);Q.pan.style.rotate='43deg';
-  Q.bowl=Q.box(BOWL('qb',BATG+'<circle cx="100" cy="100" r="86" fill="url(#gBat)"/>'),76,85,26);
-  Q.butter=Q.add('butter',86,71,12);
+   <g class="P-cake" style="transform-origin:120px 125px;transform:scale(0)"><circle cx="120" cy="125" r="78" fill="#f6dc9c" stroke="#e7c271" stroke-width="4"/><g fill="#e6c27a">${[[96,104],[146,108],[112,150],[150,146],[90,140],[128,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g></g></svg>`,29,75,38);Q.pan.style.rotate='43deg';
+  Q.bowl=Q.box(BOWL('qb',BATG+'<circle cx="100" cy="100" r="86" fill="url(#gBat)"/>'),72,79,30);
+  Q.butter=Q.add('butter',73,63,15);
   await S1("Now let's cook!")};
  (async()=>{
   await S1("Pip is hungry! Let's make pancakes!");if(!ok())return;await say(ins('cook'),insT('cook'));if(!ok())return;
@@ -2143,16 +2147,16 @@ function cookArt(){
    await S1(L);if(!ok())return;
    const cake=Q.pan.querySelector('.P-cake'),but=Q.pan.querySelector('.P-but'),pck=Q.pan.querySelector('.pck');
    if(t==='fire'){await S.tap(Q.knob,true);if(!ok())return;popS();Q.knobI.classList.add('turn');await wait(300);Q.on.classList.add('on');ting();continue}
-   if(t==='pan'){await S.tap(Q.pan,true);if(!ok())return;popS();await S.move(Q.pan,50.8,42.6,68,650);ting();continue}
-   if(t==='butter'){const e=Q.butter;await S.tap(e,true);if(!ok())return;popS();await S.move(e,50,35.8,9,500);e.classList.add('melt');but.style.transition='opacity 1s';but.style.opacity=.9;await wait(900);e.remove();ting();continue}
-   if(t==='pourpan'){const b=Q.bowl;await S.tap(b,true);if(!ok())return;popS();await S.move(b,72,20,24,550);b.classList.add('tilt');const st=Q.fx('astream abatter',61,24,2.6,10);
+   if(t==='pan'){await S.tap(Q.pan,true);if(!ok())return;popS();await S.move(Q.pan,50.6,40.1,53.7,650);ting();continue}
+   if(t==='butter'){const e=Q.butter;await S.tap(e,true);if(!ok())return;popS();await S.move(e,50,34.7,7.5,500);e.classList.add('melt');but.style.transition='opacity 1s';but.style.opacity=.9;await wait(900);e.remove();ting();continue}
+   if(t==='pourpan'){const b=Q.bowl;await S.tap(b,true);if(!ok())return;popS();await S.move(b,70,20,22,550);b.classList.add('tilt');const st=Q.fx('astream abatter',59.5,24,2.4,9);
     cake.style.transition='transform 1.3s ease-out';cake.style.transform='scale(1)';but.style.opacity=0;await wait(1300);st.remove();b.classList.remove('tilt');b.classList.add('gone');await wait(300);b.remove();
-    Q.pan.classList.add('sizzle');ting();await S1('Wait for it!');if(!ok())return;if(!await pieTimer(S,81,19,14,2,ok))return;continue}
+    Q.pan.classList.add('sizzle');await S.zoom(50,40,1.45,700);if(!ok())return;ting();await S1('Wait for it!');if(!ok())return;if(!await pieTimer(S,69,24,10,2,ok))return;continue}
    if(t==='flip'){await S.tap(Q.pan,true);if(!ok())return;popS();Q.pan.classList.remove('sizzle');cake.style.transition='transform .35s ease-in';cake.style.transform='scale(1,0.05)';await wait(350);
-    cake.style.opacity=0;pck.style.transform='scale(1,0.05)';pck.style.opacity=1;void pck.offsetWidth;pck.style.transition='transform .35s ease-out';pck.style.transform='none';await wait(400);Q.pan.classList.add('sizzle');if(!await pieTimer(S,81,19,14,1.5,ok))return;Q.pan.classList.remove('sizzle');ting();continue}
-   if(t==='plate'){const pl=Q.add('k-plate',75,85,28);
+    cake.style.opacity=0;pck.style.transform='scale(1,0.05)';pck.style.opacity=1;void pck.offsetWidth;pck.style.transition='transform .35s ease-out';pck.style.transform='none';await wait(400);Q.pan.classList.add('sizzle');if(!await pieTimer(S,69,24,10,1.5,ok))return;Q.pan.classList.remove('sizzle');ting();await S.zoom(50,50,1,600);continue}
+   if(t==='plate'){const pl=Q.add('k-plate',72,79,30);
     await wait(300);await S.tap(Q.pan,true);if(!ok())return;popS();pck.style.transition='opacity .3s';pck.style.opacity=0;Q.on.classList.remove('on');Q.knobI.classList.remove('turn');
-    const pc=Q.add('k-pancakes',75,85,28);pc.style.opacity=0;pc.style.transition='opacity .4s';void pc.offsetWidth;pc.style.opacity=1;await wait(450);pl.remove();pc.style.zIndex=13;await S.move(pc,50,52,74,700);pc.classList.add('star');continue}
+    const pc=Q.add('k-pancakes',72,79,30);pc.style.opacity=0;pc.style.transition='opacity .4s';void pc.offsetWidth;pc.style.opacity=1;await wait(450);pl.remove();pc.style.zIndex=13;await S.move(pc,50,52,74,700);pc.classList.add('star');continue}
   }
   k=ST.length;bar();confetti(60);fanfare();fireworks(4);await S1('Yummy! Pancakes!');if(!ok())return;await wait(400);S.done();reward('ck-pancakes');cookBest();
  })();
