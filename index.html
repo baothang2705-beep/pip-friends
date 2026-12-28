@@ -1919,6 +1919,14 @@ async function suChop(S,ok,food,cx,cy,w,cuts,{kw=3,gap=1.6}={}){
   h.addEventListener('pointerdown',dn);addEventListener('pointermove',mvf);addEventListener('pointerup',up);
   const iv=setInterval(()=>{if(!ok()){clearInterval(iv);cleanup();res()}else if(c>=n)clearInterval(iv)},400)});
  if(!ok())return null;await wait(200);ek.style.transition='opacity .3s';ek.style.opacity=0;setTimeout(()=>ek.remove(),350);return pcs}
+const SUTAP=`<svg viewBox="0 0 200 260"><defs><linearGradient id="suC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8b95"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".65" stop-color="#d5dce1"/><stop offset="1" stop-color="#6f7b85"/></linearGradient><radialGradient id="suD" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#cfd6dc"/><stop offset="1" stop-color="#8a96a0"/></radialGradient></defs>
+  <ellipse cx="66" cy="244" rx="54" ry="16" fill="#00000026"/><ellipse cx="60" cy="236" rx="50" ry="17" fill="url(#suD)" stroke="#7b8791" stroke-width="4"/>
+  <path d="M60 232V84C60 14 170 14 170 84V194" fill="none" stroke="#6f7b85" stroke-width="36" stroke-linecap="round"/>
+  <path d="M60 232V84C60 14 170 14 170 84V194" fill="none" stroke="#cfd6dc" stroke-width="29" stroke-linecap="round"/>
+  <path d="M52 226V86C52 26 120 22 150 40" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/><path d="M176 92V188" stroke="#8d99a3" stroke-width="6" stroke-linecap="round"/>
+  <rect x="155" y="190" width="30" height="18" rx="5" fill="url(#suC)" stroke="#6f7b85" stroke-width="3"/><ellipse cx="170" cy="208" rx="11" ry="4" fill="#4e5961"/>
+  <g class="dl"><path d="M74 196L116 176" stroke="#6f7b85" stroke-width="16" stroke-linecap="round"/><path d="M74 196L116 176" stroke="url(#suC)" stroke-width="11" stroke-linecap="round"/><circle cx="120" cy="174" r="10" fill="url(#suD)" stroke="#6f7b85" stroke-width="3"/><circle cx="74" cy="196" r="12" fill="url(#suD)" stroke="#6f7b85" stroke-width="3"/></g></svg>`;
+const SUSINK=`<svg viewBox="0 0 400 400"><defs><linearGradient id="suR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f7"/><stop offset="1" stop-color="#b7c1c9"/></linearGradient><radialGradient id="suB" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#dde3e8"/><stop offset=".75" stop-color="#b2bcc4"/><stop offset="1" stop-color="#8e99a2"/></radialGradient></defs><rect x="12" y="20" width="384" height="378" rx="40" fill="#0000001f"/><rect x="6" y="6" width="386" height="386" rx="40" fill="url(#suR)" stroke="#8b96a0" stroke-width="5"/><rect x="40" y="44" width="318" height="318" rx="44" fill="url(#suB)" stroke="#7f8a94" stroke-width="5"/><circle cx="200" cy="210" r="30" fill="#8a949d" stroke="#5f6a73" stroke-width="5"/><circle cx="200" cy="210" r="19" fill="#4c555d"/></svg>`;
 function sushiArt(){
  RETRY=()=>sushiArt();
  const ICO=(s)=>`<span class="suico">${s}</span>`;
@@ -1948,15 +1956,19 @@ function sushiArt(){
     ting()}
    await S.scene('bg-counter',756/1344,1.25);if(!ok())return}
   /* ---- cảnh 1: vo gạo, nồi cơm, thái rau ---- */
-  const cooker=S.put('su2-cook0',66,33,40),lid=S.put('su2-lid',24,30,24),bowl=S.put('su2-bowl0',29,58,32),board=S.put('k-board',68,70,38);board.style.zIndex=1;cooker.style.zIndex=2;lid.style.zIndex=3;bowl.style.zIndex=4;
+  const sinkB=S.div('ai subx',29,62,40,0);sinkB.style.height='auto';sinkB.innerHTML=SUSINK;sinkB.style.zIndex=1;sinkB.style.pointerEvents='none';
+  const tapB=S.div('ai subx awtap',22,51.7,20,0);tapB.style.height='auto';tapB.innerHTML=SUTAP;tapB.style.zIndex=6;tapB.style.pointerEvents='none';const lever=S.hot(11,49,15,12);lever.style.zIndex=9;
+  const cooker=S.put('su2-cook0',66,33,40),lid=S.put('su2-lid',24,30,24),bowl=S.put('su2-bowl0',29,63.5,27),board=S.put('k-board',68,70,38);board.style.zIndex=1;cooker.style.zIndex=2;lid.style.zIndex=3;bowl.style.zIndex=4;
   const btn=S.hot(60,40.5,12,7);btn.style.zIndex=9;btn.style.pointerEvents='none';
   const over=(e,n)=>{const o=S.put(n,parseFloat(e.style.left),parseFloat(e.style.top),parseFloat(e.style.width));o.style.zIndex=(+e.style.zIndex||2)+1;o.style.opacity=0;o.style.pointerEvents='none';return o};
   let cuc,car,carp,peeler,timerP=null;
   const sticks=async(n)=>{const s=S.put(n,68,70,22);s.style.zIndex=7;s.style.opacity=0;void s.offsetWidth;fade(s,1,250);ting();await wait(800);fade(s,0,400);await wait(420);s.remove()};
   for(;k<ST.length;k++){bar();const t=ST[k];
-   if(t==='wash'){await S1('Wash the rice!');if(!ok())return;await S.tap(bowl,true);if(!ok())return;popS();
-    const st=S.div('awstream',29,30,2.6,0);st.style.zIndex=6;void st.offsetWidth;st.style.height='26%';await wait(500);S.swap(bowl,'su2-bowl1');await wait(700);st.style.transition='opacity .3s';st.style.opacity=0;setTimeout(()=>st.remove(),350);
-    const b2=over(bowl,'su2-bowl2');const h=S.hot(15,48,28,20);h.style.zIndex=9;
+   if(t==='wash'){await S1('Wash the rice!');if(!ok())return;
+    await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();tapB.classList.add('lv');
+    const st=S.div('awstream',29,56,2.2,0);st.style.zIndex=5;void st.offsetWidth;st.style.height='6%';await wait(600);S.swap(bowl,'su2-bowl1');await wait(700);
+    await S1('Turn off the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();tapB.classList.remove('lv');st.style.transition='opacity .3s';st.style.opacity=0;setTimeout(()=>st.remove(),350);
+    const b2=over(bowl,'su2-bowl2');const h=S.hot(16,54,26,19);h.style.zIndex=9;
     await rubZone(h,'270b',{nm,size:Math.min(150,innerWidth*.3),bar:2.5,onMove:(x,y,f)=>{b2.style.opacity=f==null?1:f},check:()=>+b2.style.opacity>=1});h.remove();if(!ok())return;bowl._b2=b2}
    else if(t==='pour'){await S1('Pour out the water!');if(!ok())return;await S.tap(bowl,true);if(!ok())return;popS();const b2=bowl._b2;
     [bowl,b2].forEach(e=>{e.style.transition='rotate .4s,opacity .7s';e.style.rotate='-25deg'});S.swap(bowl,'su2-bowl0');b2.style.opacity=0;for(let i=0;i<4;i++){tone([420-i*50],.06,'sine',.06);await wait(150)}bowl.style.rotate='0deg';await wait(300);b2.remove()}
@@ -1964,7 +1976,7 @@ function sushiArt(){
    else if(t==='lid'){await S1('Close the lid!');if(!ok())return;await S.tap(lid,true);if(!ok())return;popS();await S.move(lid,66,31.6,37.5,600);boop()}
    else if(t==='button'){await S1('Press the button!');if(!ok())return;btn.style.pointerEvents='auto';await S.tap(btn,true);if(!ok())return;popS();btn.style.pointerEvents='none';const led=S.div('suled',66,43.6,2,0);led.style.zIndex=9;tone([660,880],.08,'triangle',.08);steam(66,22);
     timerP=pieTimer(S,82,22,10,4,ok);
-    cuc=S.put('su2-cucv',16,70,7);car=S.put('su2-carv',27,70,7);peeler=S.put('su2-peeler',40,73,11);[cuc,car,peeler].forEach(e=>{e.style.zIndex=4;e.style.left='-15%'});await Promise.all([S.move(cuc,16,70,7,600),S.move(car,27,70,7,600),S.move(peeler,40,73,11,600)])}
+    cuc=S.put('su2-cucv',18,84,5.5);car=S.put('su2-carv',28,84,5.5);peeler=S.put('su2-peeler',40,86,10);[cuc,car,peeler].forEach(e=>{e.style.zIndex=4;e.style.left='-15%'});await Promise.all([S.move(cuc,18,84,5.5,600),S.move(car,28,84,5.5,600),S.move(peeler,40,86,10,600)])}
    else if(t==='peel'){await S1('Peel the carrot!');if(!ok())return;await S.tap(car,true);if(!ok())return;popS();await S.move(car,68,69,8,550);car.style.zIndex=6;
     carp=S.put('su2-carp',68,70.8,6.6);carp.style.zIndex=7;carp.style.opacity=0;carp.style.pointerEvents='none';
     await S.tap(peeler,true);if(!ok())return;popS();peeler.style.opacity=0;
