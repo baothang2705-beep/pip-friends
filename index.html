@@ -740,11 +740,12 @@ body[data-scr=cookmenu] .cmstage{flex:none!important;min-height:0!important;heig
 .rw{height:max(100%,100lvh)!important;bottom:auto!important}
 .rstep{position:absolute;left:0;bottom:15.2%;z-index:4;will-change:transform;border-radius:10px 10px 4px 4px;background:linear-gradient(#ffd25e 0 14px,#e0a630 14px 18px,#0000 18px),repeating-linear-gradient(0deg,#0000 0 22px,#8a4a1f 22px 25px),repeating-linear-gradient(90deg,#c8692f 0 44px,#8a4a1f 44px 47px);background-color:#c8692f;box-shadow:inset 0 -6px 0 #0002,0 4px 0 #0002;border:3px solid #7a3f18}
 .rstar{position:absolute;left:0;bottom:15.2%;width:44px;height:44px;z-index:5;will-change:transform;animation:rqf 1.2s ease-in-out infinite alternate;pointer-events:none}.rstar img{width:100%;height:100%}.rstar.rgot{transition:opacity .35s,scale .35s;opacity:0;scale:1.8}
-.shlist{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:5%;background:#fffdf5;border:3px solid #e0c48f;border-radius:14px;box-shadow:0 4px 0 #0002;translate:-50% -50%;rotate:-4deg}
-.shlist span{position:relative;aspect-ratio:1;display:block}.shlist span img{width:100%;height:100%}
+.shlist{position:absolute;aspect-ratio:217/242;background:url(g/m-list.webp) center/100% 100% no-repeat;translate:-50% -50%;rotate:-4deg}.shlist .in{position:absolute;left:10%;right:30%;top:24%;bottom:8%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6%}
+.shlist span{position:relative;display:block;min-width:0;min-height:0}.shlist span img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .shlist span.ok img{opacity:.35}.shlist span.ok::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#2e9e4f;font-weight:900;font-size:min(9vw,52px)}
 .shscan{position:absolute;translate:-50% -50%;background:radial-gradient(#ff4d4d99,#ff000000 70%);border-radius:50%;pointer-events:none}
 .shok{position:absolute;translate:-50% -50%;color:#fff;background:#2e9e4f;border-radius:50%;text-align:center;font-weight:900;aspect-ratio:1;display:grid;place-items:center;font-size:min(6vw,34px)}
+.shdoor{position:absolute;overflow:hidden;z-index:2;pointer-events:auto}.shdoor img{position:absolute;top:0;height:100%;transition:transform .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
 </style>
 </head>
 <body>
@@ -1069,7 +1070,7 @@ function gamesHome(silent){fromPath=false;
  ${big('cook','Làm bánh kếp','Nấu ăn','bg-kitchen','50% 38%','pancakes','width:min(46%,260px);right:2%;bottom:9%','gh-hero')}
  <div class="gh-row">${big('bath','Tắm cho heo','','bg-bath','50% 55%','pig','width:66%;right:0;bottom:15%','')}${big('clean','Dọn phòng','','bg-living','50% 22%','broom','width:46%;right:4%;bottom:12%;rotate:18deg','')}</div>
  <div class="gh-row">${big('wash','Giặt quần áo','','bg-laundry','50% 40%','w-basket-full','width:62%;right:2%;bottom:14%','')}${big('dish','Rửa bát','','bg-dish','50% 50%','d-plate-dirty','width:60%;right:4%;bottom:16%','')}</div>
- <div class="gh-row">${big('bed','Đi ngủ','','bg-bedroom','50% 34%','b-pug-sleep','width:70%;right:4%;bottom:12%','')}${big('shop','Đi siêu thị','','bg-market','50% 22%','m-cart','width:58%;right:6%;bottom:10%','')}</div>
+ <div class="gh-row">${big('bed','Đi ngủ','','bg-bedroom','50% 34%','b-pug-sleep','width:70%;right:4%;bottom:12%','')}${big('shop','Đi siêu thị','','bg-market','50% 30%','m-cartfull','width:56%;right:6%;bottom:10%','')}</div>
  <h2 class="gh-h">Trò chơi</h2>
  <button class="gh-cd gh-wide gh-bal" data-a="${act(go(()=>balloonGame()))}" aria-label="Bắn bóng bay">${st('balloon')}<span class="gh-play"></span><span class="gh-bb b1"></span><span class="gh-bb b2"></span><span class="gh-bb b3"></span><span class="gh-bb b4"></span><span class="gh-lbl">Bắn bóng bay</span></button>
  <button class="gh-cd gh-wide gh-run" style="margin-top:12px" data-a="${act(go(()=>runGame()))}" aria-label="Pip chạy nhảy">${st('run')}<span class="gh-play"></span><span class="gh-rp">${PIP}</span><span class="gh-rl"></span><span class="gh-lbl">Pip chạy nhảy</span></button>
@@ -2052,54 +2053,57 @@ function sushiArt(){
 }
 /* ---------- ĐI SIÊU THỊ ---------- */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const SHOPI=[['1f34e','apple'],['1f34c','banana'],['1f95b','milk'],['1f35e','bread'],['1f95a','egg'],['1f349','watermelon'],['1f9c3','juice'],['1f9c0','cheese'],['1f955','carrot'],['1f345','tomato'],['1f347','grapes'],['1f353','strawberry']];
+const SHOPN=['apple','banana','milk','bread','eggs','watermelon','juice','cheese','carrot','tomato','yogurt','grapes'];
+const SHOPI=SHOPN.map(n=>['m-'+(n==='eggs'?'egg':n),n]);
 function shopArt(){
  RETRY=()=>shopArt();
  const pick=shuffle(SHOPI.slice()).slice(0,4);
  const ST=['door','cart','in','f0','f1','f2','f3','go','belt','s0','s1','s2','s3','card','receipt','bag'];
- const icons=[SBI('m-doorl'),SBI('m-cart'),SBI('m-cart'),...pick.map(p=>IMG(p[0])),SBI('m-cart'),SBI('m-cart'),...pick.map(p=>IMG(p[0])),SBI('m-card'),SBI('m-receipt'),SBI('m-bag')];
+ const icons=[SBI('m-doorl'),SBI('m-cart'),SBI('m-cart'),...pick.map(p=>SBI(p[0])),SBI('m-cartfull'),SBI('m-cartfull'),...pick.map(p=>SBI(p[0])),SBI('m-card'),SBI('m-receipt'),SBI('m-bag')];
  const S=artStage(0,'shop','bg-market',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);let k=0;const bar=()=>stepBarI(icons,k);bar();
- const E=(code,x,y,w)=>{const e=S.put('m-cart',x,y,w);e.src=`e/${code}.svg`;return e};
- (async()=>{await artPre(['m-cart','m-doorl','m-doorr','m-card','m-receipt','m-bag','m-reader','bg-aisle','bg-checkout',...pick.map(p=>`e/${p[0]}.svg`)]);if(!ok())return;
+ const E=(n,x,y,w)=>S.put(n,x,y,w);
+ (async()=>{await artPre(['m-cart','m-carts','m-cartfull','m-doorl','m-doorr','m-card','m-receipt','m-bag','m-bagfull','m-list','bg-aisle','bg-checkout',...SHOPI.map(p=>p[0])]);if(!ok())return;
   await S1("Let's go shopping!");if(!ok())return;
   /* ---- cảnh 1: cửa siêu thị ---- */
-  const dl=S.put('m-doorl',40.9,59.7,18.3),dr=S.put('m-doorr',59.1,59.7,18.3);[dl,dr].forEach(e=>e.style.zIndex=2);
-  const carts=[78,73,68].map((x,i)=>{const c=S.put('m-cart',x,87,26);c.style.zIndex=3+i;return c});const cart=carts[2];
-  bar();await S1('Open the door!');if(!ok())return;await S.tap([dl,dr],true);if(!ok())return;popS();
-  tone([520,660],.07,'sine',.06);await Promise.all([S.move(dl,24.5,59.7,18.3,900),S.move(dr,75.5,59.7,18.3,900)]);ting();k++;
-  bar();await S1('Take a cart!');if(!ok())return;await S.tap(cart,true);if(!ok())return;popS();await S.move(cart,50,86,32,650);boop();k++;
+  const dw=document.createElement('div');dw.className='shdoor';Object.assign(dw.style,{left:'34.13%',top:'47.54%',width:'32.01%',height:'20.68%'});
+  dw.innerHTML=`<img src="${GI('m-doorl')}" style="left:0;width:49.6%"><img src="${GI('m-doorr')}" style="left:49.4%;width:50.6%">`;S.as.appendChild(dw);const [dl,dr]=dw.querySelectorAll('img');
+  const row=S.hot(67,61,27,11);row.style.zIndex=3;
+  bar();await S1('Open the door!');if(!ok())return;await S.tap(dw,true);if(!ok())return;popS();
+  tone([520,660],.07,'sine',.06);dl.style.transform='translateX(-100%)';dr.style.transform='translateX(100%)';await wait(950);ting();k++;
+  bar();await S1('Take a cart!');if(!ok())return;await S.tap(row,true);if(!ok())return;popS();const cart=S.put('m-cart',75,66,20);cart.style.zIndex=4;await S.move(cart,50,84,34,700);boop();k++;
   bar();await S1("Let's go in!");if(!ok())return;await S.tap(cart,true);if(!ok())return;popS();
-  await S.move(cart,50,70,16,800);fade(cart,0,300);await wait(300);
+  await S.move(cart,50,66,16,800);fade(cart,0,300);await wait(300);
   await S.scene('bg-aisle',756/1344,1.25);if(!ok())return;k++;
   /* ---- cảnh 2: kệ hàng, chọn đồ theo danh sách ---- */
-  const pool=shuffle(SHOPI.slice());const ROWS=[26.5,42.9,59.3],COLS=[21,40,60,79];
-  const items=pool.map((p,i)=>{const e=E(p[0],COLS[i%4],ROWS[Math.floor(i/4)],13);e.dataset.n=p[1];e.style.zIndex=3;return e});
+  const rest=shuffle(SHOPI.filter(p=>!pick.includes(p))),pool=shuffle(pick.concat(rest.slice(0,16-pick.length)));const ROWS=pool.length>12?[31.8,41.5,50.8,60.1]:[41.5,50.8,60.1],COLS=[21,40,60,79];
+  const items=pool.map((p,i)=>{const e=E(p[0],COLS[i%4],ROWS[Math.floor(i/4)],12.5);e.style.translate='-50% -92%';e.style.width='auto';e.style.height='7.6%';e.style.maxWidth='15%';e.style.objectFit='contain';e.dataset.n=p[1];e.style.zIndex=3;return e});
   const cart2=S.put('m-cart',66,86,36);cart2.style.zIndex=6;
-  const list=S.div('shlist',24,84,30,0);list.style.height='auto';list.style.zIndex=6;list.innerHTML=pick.map(p=>`<span>${IMG(p[0])}</span>`).join('');
+  const list=S.div('shlist',24,84,30,0);list.style.height='auto';list.style.zIndex=6;list.innerHTML='<div class="in">'+pick.map(p=>`<span><img src="${GI(p[0])}" alt=""></span>`).join('')+'</div>';
   list.style.left='-30%';await S.move(list,24,84,30,500);await S1('Here is your shopping list!');if(!ok())return;
   const inCart=[];
   for(let i=0;i<4;i++){bar();const [code,name]=pick[i],L=`Find the ${name}!`;await S1(L);if(!ok())return;
    const tg=items.find(e=>e.dataset.n===name);if(!await artChoose(S,nm,tg,items,L,'shop'))return;
-   items.splice(items.indexOf(tg),1);tg.style.zIndex=5;await S.move(tg,58+i*5.5,78.5-(i%2)*2,10,650);inCart.push(tg);
-   list.children[i].classList.add('ok');boop();k++}
+   items.splice(items.indexOf(tg),1);tg.style.zIndex=5;tg.style.height='';tg.style.maxWidth='';await S.move(tg,55+i*5,84-(i%2)*1.5,10,650);inCart.push(tg);
+   list.firstChild.children[i].classList.add('ok');boop();k++}
   bar();await S1("Let's pay!");if(!ok())return;await S.tap(cart2,true);if(!ok())return;popS();
   await S.scene('bg-checkout',756/1344,1.25);if(!ok())return;k++;
   /* ---- cảnh 3: quầy thanh toán ---- */
-  const cart3=S.put('m-cart',30,85,34);cart3.style.zIndex=6;
-  const goods=pick.map((p,i)=>{const e=E(p[0],24+i*5,77.5-(i%2)*2,9.5);e.dataset.n=p[1];e.style.zIndex=5;return e});
-  const bag=S.put('m-bag',72,36.5,17),reader=S.put('m-reader',55,36,9),card=S.put('m-card',72,86,20);bag.style.zIndex=4;reader.style.zIndex=3;card.style.zIndex=6;
+  const cart3=S.put('m-cart',24,84,34);cart3.style.zIndex=6;
+  const goods=pick.map((p,i)=>{const e=E(p[0],12+i*6,76.5-(i%2)*1.5,9.5);e.dataset.n=p[1];e.style.zIndex=5;return e});
+  const bag=S.put('m-bag',76,82,22),card=S.put('m-card',50,90,18);bag.style.zIndex=4;card.style.zIndex=6;
   bar();await S1('Put the food on the belt!');if(!ok())return;await S.tap(cart3,true);if(!ok())return;popS();
-  for(let i=0;i<4;i++){S.move(goods[i],12+i*13.5,53.5,11,550);await wait(160)}await wait(450);k++;
+  for(let i=0;i<4;i++){S.move(goods[i],13+i*12.5,57,11,550);await wait(160)}await wait(450);k++;
   const left=goods.slice();
   for(let i=0;i<4;i++){bar();const name=pick[i][1],L=`Scan the ${name}!`;await S1(L);if(!ok())return;
    const tg=left.find(e=>e.dataset.n===name);if(!await artChoose(S,nm,tg,left,L,'shop'))return;left.splice(left.indexOf(tg),1);
-   await S.move(tg,72.8,53,11,500);const fl=S.div('shscan',72.8,54.3,16,0);fl.style.height='9%';fl.style.zIndex=4;tone([1250],.09,'square',.05);await wait(350);fl.remove();
-   await S.move(tg,72,30,7,500);tg.style.transition='opacity .2s';tg.style.opacity=0;await wait(200);tg.remove();boop();k++}
-  bar();await S1('Pay with the card!');if(!ok())return;await S.tap(card,true);if(!ok())return;popS();await S.move(card,55,42,10,600);
-  for(let i=0;i<2;i++){tone([990],.07,'sine',.07);await wait(220)}const okm=S.div('shok',55,31.5,6,0);okm.style.height='auto';okm.textContent='✓';okm.style.zIndex=8;ting();await wait(400);k++;
-  const rc=S.put('m-receipt',55,30,5);rc.style.zIndex=2;rc.style.opacity=0;fade(rc,1,200);await S.move(rc,55,22.5,6.5,700);rc.style.zIndex=7;
-  bar();await S1('Take the receipt!');if(!ok())return;await S.tap(rc,true);if(!ok())return;popS();okm.remove();fade(card,0,250);await S.move(rc,30,86,9,600);k++;
-  bar();await S1('Take the bag!');if(!ok())return;await S.tap(bag,true);if(!ok())return;popS();bag.style.zIndex=7;await S.move(bag,30,76,20,700);boop();k++;
+   await S.move(tg,70.8,50,11,500);const fl=S.div('shscan',70.8,51.7,16,0);fl.style.height='9%';fl.style.zIndex=4;tone([1250],.09,'square',.05);await wait(350);fl.remove();
+   await S.move(tg,76,77,7,500);tg.style.transition='opacity .2s';tg.style.opacity=0;await wait(200);tg.remove();boop();k++}
+  S.swap(bag,'m-bagfull');bag.style.width='25.6%';bag.style.top='81%';boop();
+  bar();await S1('Pay with the card!');if(!ok())return;await S.tap(card,true);if(!ok())return;popS();await S.move(card,87,49.5,9,600);
+  for(let i=0;i<2;i++){tone([990],.07,'sine',.07);await wait(220)}const okm=S.div('shok',87,42,6,0);okm.style.height='auto';okm.textContent='✓';okm.style.zIndex=8;ting();await wait(400);k++;
+  const rc=S.put('m-receipt',80,42,5);rc.style.zIndex=2;rc.style.opacity=0;fade(rc,1,200);await S.move(rc,78,32,13,700);rc.style.zIndex=7;
+  bar();await S1('Take the receipt!');if(!ok())return;await S.tap(rc,true);if(!ok())return;popS();okm.remove();fade(card,0,250);await S.move(rc,24,78,8,600);k++;
+  bar();await S1('Take the bag!');if(!ok())return;await S.tap(bag,true);if(!ok())return;popS();bag.style.zIndex=7;await S.move(bag,22,74,18,700);boop();k++;
   k=ST.length;bar();sparkle(innerWidth*.5,innerHeight*.7,16);confetti(60);fanfare();fireworks(4);
   await S1('Thank you! Bye-bye!');if(!ok())return;await wait(400);S.done();reward('ch-shop');
  })();
