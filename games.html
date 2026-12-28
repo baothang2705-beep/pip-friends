@@ -632,7 +632,7 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .rbar{position:fixed;z-index:60;translate:-50% 0;width:min(56vw,260px);height:18px;border-radius:12px;background:#3b3b58;border:3px solid #fff;box-shadow:0 4px 10px #0004;overflow:hidden;pointer-events:none}.rbar i{display:block;height:100%;width:0;background:linear-gradient(#8ef06b,#3fbf3f);border-radius:9px;transition:width .1s}.rbar.ok{animation:cuePulse .4s}
 .apie{position:absolute;translate:-50% -50%;z-index:12;pointer-events:none;animation:asin .25s}.apie svg{display:block;width:100%}.apie.done{scale:1.12;transition:scale .2s}.apie.gone{opacity:0;transition:opacity .3s}
 .awplug{position:absolute;translate:-50% -50%}.awbox{position:absolute;translate:-50% -50%;pointer-events:none}.awbox svg{display:block;width:100%;height:auto}.awplug{pointer-events:auto}.awsink2 .dw{opacity:0;transform:scale(.15);transform-origin:350px 240px;transition:opacity 1.6s,transform 1.8s cubic-bezier(.3,.1,.3,1)}.awsink2.full .dw{opacity:1;transform:scale(1)}.awsink2.drain .dw{transition:opacity 1.3s,transform 1.4s,rotate 1.4s;rotate:40deg}.awsink2 .ds{opacity:0;transition:opacity .3s}.awsink2.run .ds{opacity:1}.awsink2 .ds circle[class]{transform-box:fill-box;transform-origin:center;animation:dsr 1s linear infinite}.awsink2 .ds .r2{animation-delay:.5s}@keyframes dsr{0%{scale:.6;opacity:1}100%{scale:2;opacity:0}}.awsink2 .dl{transform-origin:452px 40px;transition:rotate .3s}.awsink2.lv .dl{rotate:-35deg}.awsink2 .rip{animation:rip 2s ease-in-out infinite}@keyframes rip{50%{translate:8px 3px}}.awtray{position:absolute;translate:-50% -50%;pointer-events:none}.awtray svg{display:block;width:100%}.awplug svg{display:block;width:100%}.awsinkw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform-origin:34.7% 57.4%;scale:.3;transition:opacity 1.4s,scale 1.4s}.awsinkw svg{width:100%;height:100%;display:block}.awsinkw.on{opacity:1;scale:1}.awsinkw.drain{opacity:0;scale:.1;rotate:25deg;transition:opacity 1.4s,scale 1.4s,rotate 1.4s}.awsinkw .rip{animation:fl .6s infinite alternate}
-.ahot.cue.kcut{box-shadow:none;background:none}.acutg{position:absolute;translate:-50% -50%;border-left:3px dashed #fff;filter:drop-shadow(0 0 4px #ffeb3b);pointer-events:none;animation:acg 1s infinite}@keyframes acg{50%{opacity:.25}}.ai.kchop2{animation:kch .2s}@keyframes kch{40%{scale:.9 .96;filter:brightness(.85)}}.ai.apop{animation:apop .35s}@keyframes apop{0%{scale:.7}70%{scale:1.08}}.acutl{position:absolute;translate:-50% -50%;rotate:-22deg;border-radius:4px;background:#b8923e;box-shadow:0 1px 0 #fff8;pointer-events:none;animation:asin .15s}
+.ahot.cue.kcut{box-shadow:none;background:none}.acutg{position:absolute;translate:-50% -50%;border-left:3px dashed #fff;filter:drop-shadow(0 0 4px #ffeb3b);pointer-events:none;animation:acg 1s infinite}@keyframes acg{50%{opacity:.25}}.ai.kchop2{animation:kch .2s}@keyframes kch{35%{scale:1.12;filter:drop-shadow(6px 8px 3px #0004)}70%{scale:.97}}.ai.apop{animation:apop .35s}@keyframes apop{0%{scale:.7}70%{scale:1.08}}.acutl{position:absolute;translate:-50% -50%;rotate:-22deg;border-radius:4px;background:#b8923e;box-shadow:0 1px 0 #fff8;pointer-events:none;animation:asin .15s}
 .awdark{position:absolute;background:#0b1240;opacity:0;transition:opacity .8s;z-index:6;pointer-events:none}.aw .awzzz{z-index:12}
 .awzzz{position:absolute;z-index:8;color:#fff;font:800 34px "Baloo 2";text-shadow:0 2px 8px #000a;white-space:nowrap;animation:awzzz 2.4s ease-in-out infinite}@keyframes awzzz{50%{translate:10px -14px;opacity:.6}}
 .awin{animation:awin .5s ease-out}@keyframes awin{from{opacity:0;translate:-50% -56%}}
@@ -2097,29 +2097,33 @@ function cookArt(){
      const BX=33,BY=77,LEN=19*236/173,cutX=[.3,.1,-.1,-.3].map(f=>BX-f*LEN),seq=[4,3,2,1];
      const pcs=[0,1,2,3,4].map(i=>{const p=P.add('k-ban-fruit',BX,BY,19);p.style.rotate='90deg';p.style.clipPath=`inset(${Math.max(0,i*20-.6)}% 0 ${Math.max(0,100-(i+1)*20-.6)}% 0)`;p.style.transition='left .16s';p.style.zIndex=12;p.style.pointerEvents='none';return p});
      ban.style.visibility='hidden';const sh=[0,0,0,0,0];
-     const kh=()=>kn.offsetHeight/o.offsetHeight*100,KY=()=>BY+.2*kh();
-     kn.style.pointerEvents='none';kn.style.zIndex=14;kn.style.transition='left .4s,top .4s,rotate .4s,width .4s';kn.style.width='6.5%';kn.style.rotate='0deg';await wait(30);
-     kn.style.left=(cutX[0]-5)+'%';kn.style.top=KY()+'%';await wait(430);if(!ok())return;kn.style.transition='left .12s,top .12s';
+     /* dao nhìn từ trên xuống: chỉ thấy sống dao mảnh + cán */
+     const EDGE='<svg viewBox="0 0 24 350"><defs><linearGradient id="kEg" x1="0" x2="1"><stop offset="0" stop-color="#8d969e"/><stop offset=".5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#7c858d"/></linearGradient><linearGradient id="kEh" x1="0" x2="1"><stop offset="0" stop-color="#1d2126"/><stop offset=".45" stop-color="#4a525c"/><stop offset="1" stop-color="#1d2126"/></linearGradient></defs><path d="M12 2L15 14V196H9V14Z" fill="url(#kEg)" stroke="#6d767e" stroke-width="1.2"/><rect x="7" y="194" width="10" height="16" rx="2" fill="#b9c2c9" stroke="#6d767e" stroke-width="1.2"/><rect x="6.5" y="208" width="11" height="138" rx="5.5" fill="url(#kEh)"/><path d="M12 14V190" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></svg>';
+     const ek=P.box(EDGE,70,67,3,'kedge');ek.style.zIndex=14;ek.style.pointerEvents='none';ek.style.opacity=0;
+     kn.style.transition='opacity .2s';kn.style.opacity=0;ek.style.transition='opacity .25s';ek.style.opacity=1;
+     const kh=()=>ek.offsetHeight/o.offsetHeight*100,KY=()=>BY+.24*kh();
+     ek.style.transition='left .4s,top .4s,opacity .2s';await wait(30);
+     ek.style.left=(cutX[0]-5)+'%';ek.style.top=KY()+'%';await wait(430);if(!ok())return;ek.style.transition='left .12s,top .12s';
      const guide=P.fx('acutg',cutX[0],BY,.8,9);guide.style.zIndex=13;
      const h=P.hot(BX-17,BY-11,36,22);h.classList.add('cue','kcut');h.style.zIndex=15;
      let c=0,busy=false,down=false,mv=0;
      await new Promise(res=>{
-      const chop=async()=>{if(busy||c>=4)return;busy=true;const x=cutX[c];kn.style.left=x+'%';await wait(120);
-       kn.classList.remove('kchop2');void kn.offsetWidth;kn.classList.add('kchop2');tone([180,120],.05,'square',.09);tone([1100],.03,'triangle',.05);
+      const chop=async()=>{if(busy||c>=4)return;busy=true;const x=cutX[c];ek.style.left=x+'%';await wait(120);
+       ek.classList.remove('kchop2');void ek.offsetWidth;ek.classList.add('kchop2');tone([180,120],.05,'square',.09);tone([1100],.03,'triangle',.05);
        const k=seq[c];for(let i=0;i<k;i++){sh[i]+=2;pcs[i].style.left=(BX+sh[i])+'%'}
        c++;if(c<4)guide.style.left=cutX[c]+'%';else guide.remove();await wait(200);busy=false;if(c>=4){cleanup();res()}};
       const px=e=>{const r=o.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
       const dn=e=>{down=true;mv=0;e.preventDefault()};
-      const mvf=e=>{if(!down||busy)return;mv++;const x=Math.min(48,Math.max(cutX[0]-5,px(e)));if(c<4&&x<cutX[c])kn.style.left=x+'%';else if(c<4)chop()};
+      const mvf=e=>{if(!down||busy)return;mv++;const x=Math.min(48,Math.max(cutX[0]-5,px(e)));if(c<4&&x<cutX[c])ek.style.left=x+'%';else if(c<4)chop()};
       const up=()=>{if(down&&mv<3)chop();down=false};
       const cleanup=()=>{h.removeEventListener('pointerdown',dn);removeEventListener('pointermove',mvf);removeEventListener('pointerup',up);h.remove()};
       h.addEventListener('pointerdown',dn);addEventListener('pointermove',mvf);addEventListener('pointerup',up);
       const iv=setInterval(()=>{if(!ok()){clearInterval(iv);cleanup();res()}else if(c>=4)clearInterval(iv)},400)});
      if(!ok())return;
      /* gạt dao đẩy các lát ra như mẫu */
-     await wait(250);kn.style.transition='left .45s,top .45s,rotate .45s';kn.style.rotate='-40deg';kn.style.left=(BX-6)+'%';await wait(250);kn.style.left=(BX+4)+'%';
+     await wait(250);ek.style.transition='left .45s,top .45s,rotate .45s';ek.style.rotate='-40deg';ek.style.left=(BX-4)+'%';await wait(250);ek.style.left=(BX+5)+'%';
      pcs.forEach((p,i)=>{p.style.transition='opacity .35s';p.style.opacity=0});S.swap(ban,'k-ban-slices');ban.style.rotate='0deg';ban.style.transition='none';ban.style.width='24%';ban.style.visibility='visible';ban.classList.add('apop');
-     await wait(450);pcs.forEach(p=>p.remove());kn.style.left='70%';kn.style.top='67%';kn.style.rotate='-90deg';kn.style.width='5.5%';ting();await wait(400);kn.style.zIndex='';continue}
+     await wait(450);pcs.forEach(p=>p.remove());ek.style.opacity=0;setTimeout(()=>ek.remove(),300);kn.style.transition='opacity .3s';kn.style.opacity=1;ting();await wait(400);kn.style.zIndex='';continue}
     if(t==='crack'){const e=P.egg;await S.tap(e,true);if(!ok())return;popS();
      await S.move(e,42,26,12,450);e.classList.add('wob');await wait(300);e.classList.remove('wob');boop();
      S.swap(e,'k-shell1');e.style.width='10%';const e2=P.add('k-shell2',50,27,10);P.show('egg');ting();await wait(600);
