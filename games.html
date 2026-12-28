@@ -632,6 +632,7 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .rbar{position:fixed;z-index:60;translate:-50% 0;width:min(56vw,260px);height:18px;border-radius:12px;background:#3b3b58;border:3px solid #fff;box-shadow:0 4px 10px #0004;overflow:hidden;pointer-events:none}.rbar i{display:block;height:100%;width:0;background:linear-gradient(#8ef06b,#3fbf3f);border-radius:9px;transition:width .1s}.rbar.ok{animation:cuePulse .4s}
 .apie{position:absolute;translate:-50% -50%;z-index:12;pointer-events:none;animation:asin .25s}.apie svg{display:block;width:100%}.apie.done{scale:1.12;transition:scale .2s}.apie.gone{opacity:0;transition:opacity .3s}
 .awplug{position:absolute;translate:-50% -50%}.awplug svg{display:block;width:100%}.awsinkw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform-origin:61.5% 64.4%;scale:.3;transition:opacity 1.4s,scale 1.4s}.awsinkw svg{width:100%;height:100%;display:block}.awsinkw.on{opacity:1;scale:1}.awsinkw.drain{opacity:0;scale:.1;rotate:25deg;transition:opacity 1.4s,scale 1.4s,rotate 1.4s}.awsinkw .rip{animation:fl .6s infinite alternate}
+.acutl{position:absolute;translate:-50% -50%;rotate:-22deg;border-radius:4px;background:#b8923e;box-shadow:0 1px 0 #fff8;pointer-events:none;animation:asin .15s}
 .awdark{position:absolute;background:#0b1240;opacity:0;transition:opacity .8s;z-index:6;pointer-events:none}.aw .awzzz{z-index:12}
 .awzzz{position:absolute;z-index:8;color:#fff;font:800 34px "Baloo 2";text-shadow:0 2px 8px #000a;white-space:nowrap;animation:awzzz 2.4s ease-in-out infinite}@keyframes awzzz{50%{translate:10px -14px;opacity:.6}}
 .awin{animation:awin .5s ease-out}@keyframes awin{from{opacity:0;translate:-50% -56%}}
@@ -1787,26 +1788,26 @@ function bedArt(){
    if(t==='pj'){const L='Put on the pyjamas!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,pj,[pj,teddy],L,'bed'))return;popS();pj.style.zIndex=6;await S.move(pj,52,80,14,600);S.vanish(pj);S.swap(pug,'b-pug-pj');pug.classList.add('pop');await wait(300)}
    else if(t==='teeth'){await S1("Let's brush your teeth!");if(!ok())return;await S.tap(pug,true);if(!ok())return;popS();pug.classList.add('walk');await S.move(pug,130,78,30,800);
     await S.scene('bg-bsink',941/1670);if(!ok())return;
-    const p2=S.put('b-pug-pj',40,40.6,36);p2.style.zIndex=2;const sk=S.put('b-sinkfront',60.15,51.4,62.7);sk.style.zIndex=3;sk.style.pointerEvents='none';
-    const brush=S.put('b-brush',74,43.6,13),paste=S.put('b-paste',86,44,11),cup=S.put('b-cup',31,43.4,8);[brush,paste,cup].forEach(e=>e.style.zIndex=4);
+    const p2=S.put('b-pug-pj',59.5,57.6,40);p2.style.zIndex=5;
+    const brush=S.put('b-brush',36,43.6,12),paste=S.put('b-paste',84,44,10),cup=S.put('b-cup',77,42.6,7);[brush,paste,cup].forEach(e=>e.style.zIndex=4);
     const tap_=S.hot(55,31,14,9);tap_.style.zIndex=9;let flow=null;
     const water=on=>{if(on&&!flow){flow=S.div('astream awtap',57.6,36.4,1.9,0);flow.style.zIndex=5;void flow.offsetWidth;flow.style.height='6.4%'}else if(!on&&flow){flow.remove();flow=null}};
     const fill=S.div('awfill',0,0,0,0);fill.style.display='none';
-    let L='Take the toothbrush!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,brush,[brush,paste,cup],L,'bed'))return;popS();brush.style.zIndex=7;await S.move(brush,70,35,17,600);
-    await S1('Put on the toothpaste!');if(!ok())return;await S.tap(paste,true);if(!ok())return;popS();paste.style.zIndex=8;await S.move(paste,70,29.5,12,600);paste.classList.add('tilt');
-    const blob=S.div('awpaste',65.4,34.2,0.5,1.4);blob.style.zIndex=8;blob.style.transition='width .7s';void blob.offsetWidth;blob.style.width='5%';await wait(750);paste.classList.remove('tilt');await S.move(paste,86,44,11,500);paste.style.zIndex=4;ting();
-    await S.zoom(44,40,1.7,800);if(!ok())return;await S1('Brush your teeth!');if(!ok())return;brush.style.opacity=0;blob.style.opacity=0;
-    const h=S.hot(30,33,22,11);h.style.zIndex=9;let n=0,foam=[];
-    await rubZone(h,'',{nm,img:GI('b-brush'),size:Math.min(220,innerWidth*.42),anchor:[.2,.5],onMove:()=>{n++;if(foam.length<18)foam.push(...[0,1].map(()=>{const b=B(34+Math.random()*12,37+Math.random()*3.4,2+Math.random()*2.6);b.style.zIndex=6;return b}));p2.classList.toggle('wig',n%2===0)},check:()=>n>=22});h.remove();if(!ok())return;
-    blob.remove();brush.style.opacity=1;S.move(brush,74,43.6,13,500);brush.style.zIndex=4;ting();
+    let L='Take the toothbrush!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,brush,[brush,paste,cup],L,'bed'))return;popS();brush.style.zIndex=7;await S.move(brush,34,37,16,600);
+    await S1('Put on the toothpaste!');if(!ok())return;await S.tap(paste,true);if(!ok())return;popS();paste.style.zIndex=8;await S.move(paste,44,31,11,600);paste.classList.add('tilt');
+    const blob=S.div('awpaste',39.6,35.7,0.5,1.4);blob.style.zIndex=8;blob.style.transition='width .7s';void blob.offsetWidth;blob.style.width='5%';await wait(750);paste.classList.remove('tilt');await S.move(paste,84,44,10,500);paste.style.zIndex=4;ting();
+    await S.zoom(56,50,1.6,800);if(!ok())return;await S1('Brush your teeth!');if(!ok())return;brush.style.opacity=0;blob.style.opacity=0;
+    const h=S.hot(47,49,25,11);h.style.zIndex=9;let n=0,foam=[];
+    await rubZone(h,'',{nm,img:GI('b-brush'),size:Math.min(220,innerWidth*.42),anchor:[.8,.5],onMove:()=>{n++;if(foam.length<18)foam.push(...[0,1].map(()=>{const b=B(53.5+Math.random()*12,53.2+Math.random()*3.6,2+Math.random()*2.6);b.style.zIndex=6;return b}));p2.classList.toggle('wig',n%2===0)},check:()=>n>=22});h.remove();if(!ok())return;
+    blob.remove();brush.style.opacity=1;S.move(brush,36,43.6,12,500);brush.style.zIndex=4;ting();
     await S1('Turn on the water!');if(!ok())return;await S.tap(tap_,true);if(!ok())return;popS();water(true);await wait(400);
-    await S1('Fill the cup with water!');if(!ok())return;await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=6;await S.move(cup,58.4,41.2,8,600);
-    Object.assign(fill.style,{display:'',left:'58%',top:'38.9%',width:'4.2%',height:'0.9%',zIndex:7});fill.style.opacity=0;fill.style.transition='opacity 1s';void fill.offsetWidth;fill.style.opacity=1;await wait(1100);ting();
+    await S1('Fill the cup with water!');if(!ok())return;await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=6;await S.move(cup,58.2,41.2,7,600);
+    Object.assign(fill.style,{display:'',left:'57.8%',top:'39.5%',width:'3.6%',height:'0.8%',zIndex:7});fill.style.opacity=0;fill.style.transition='opacity 1s';void fill.offsetWidth;fill.style.opacity=1;await wait(1100);ting();
     await S1('Turn off the water!');if(!ok())return;await S.tap(tap_,true);if(!ok())return;popS();water(false);ting();
-    await S1('Rinse your mouth!');if(!ok())return;fill.remove();await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=8;await S.move(cup,47,38,8,600);cup.classList.add('tilt');
-    for(const b of foam){b.classList.add('pop');await wait(30)}await wait(400);foam.forEach(b=>b.remove());cup.classList.remove('tilt');await S.move(cup,31,43.4,8,500);cup.style.zIndex=4;
+    await S1('Rinse your mouth!');if(!ok())return;fill.remove();await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=8;await S.move(cup,68,53,8,600);cup.classList.add('tilt');
+    for(const b of foam){b.classList.add('pop');await wait(30)}await wait(400);foam.forEach(b=>b.remove());cup.classList.remove('tilt');await S.move(cup,77,42.6,7,500);cup.style.zIndex=4;
     await S1('Spit it out!');if(!ok())return;await S.tap(p2,true);if(!ok())return;popS();p2.classList.add('wig');S.fx(50,44.6,'','splash');boop();await wait(500);p2.classList.remove('wig');
-    await S.zoom(50,50,1,600);sparkle(innerWidth*.42,innerHeight*.4,10);await S1('Clean teeth!');if(!ok())return;await S.scene('bg-bedroom',941/1672);if(!ok())return;room('b-pug-pj');pug.style.left='120%';pug.classList.add('walk');await S.move(pug,52,78,30,900);pug.classList.remove('walk')}
+    await S.zoom(50,50,1,600);sparkle(innerWidth*.55,innerHeight*.5,10);await S1('Clean teeth!');if(!ok())return;await S.scene('bg-bedroom',941/1672);if(!ok())return;room('b-pug-pj');pug.style.left='120%';pug.classList.add('walk');await S.move(pug,52,78,30,900);pug.classList.remove('walk')}
    else if(t==='read'){await S1("Let's read a book!");if(!ok())return;await S.tap(book,true);if(!ok())return;popS();const bo=S.put('b-book-open',50,55,74);bo.style.zIndex=9;bo.classList.add('pop');
     await S1('Once upon a time, there was a little puppy.');if(!ok())return;await S1('The end!');if(!ok())return;bo.classList.add('gone');await wait(400);bo.remove()}
    else if(t==='bed'){await S1('Get into bed!');if(!ok())return;await S.tap(pug,true);if(!ok())return;popS();pug.style.zIndex=3;await S.move(pug,24,36,20,800);teddy.style.zIndex=3;S.move(teddy,50,60,14,700);await S.zoom(38,47,1.35,800)}
@@ -2033,7 +2034,7 @@ function cookArt(){
   P.show=n=>{const g=G(n);g.style.transition='opacity .9s';g.style.opacity=1};
   P.mix=f=>{sv.querySelector('.tbc').style.transform=`rotate(${f*540}deg)`;['egg','flour','banana'].forEach(n=>{if(+G(n).style.opacity>0)G(n).style.opacity=1-f});G('milk').style.opacity=1-f*.5;G('bat').style.opacity=f;G('sw').style.opacity=Math.sin(f*Math.PI)*.9};
   P.board=P.add('k-board',33,76,42);P.banana=P.add('k-banana',33,77,23);
-  P.knife=P.add('k-knife',62,77,6.5,'knife');P.bin=P.add('k-bin',BIN[0],BIN[1],18);
+  P.knife=P.add('k-knife',70,67,5.5,'knife');P.knife.style.rotate='-90deg';P.bin=P.add('k-bin',BIN[0],BIN[1],18);
   P.egg=P.add('egg',81,24,11);P.milk=P.add('milk',81,37,12);P.flour=P.add('flour',81,51,14);
   Object.values(it).forEach(e=>e.style.visibility='hidden');
   await S1("Let's make the batter!")};
@@ -2073,9 +2074,10 @@ function cookArt(){
      const pl=P.add('k-peel',33,76,32);pl.style.zIndex=13;S.swap(e,'k-ban-fruit');e.style.width='19%';
      await S.move(pl,61,59,24,600);pl.style.zIndex='';P.peel=pl;ting();continue}
     if(t==='trash'){const e=P.peel;await S.tap(e,true);if(!ok())return;popS();await toBin(e,12);ting();continue}
-    if(t==='cut'){const kn=P.knife;await S.tap(kn,true);if(!ok())return;popS();await S.move(kn,40,66,6.5,450);
-     for(let i=0;i<3;i++){await S.tap([P.banana,kn],true);if(!ok())return;kn.classList.remove('kchop');void kn.offsetWidth;kn.classList.add('kchop');popS();await wait(260)}
-     S.swap(P.banana,'k-ban-slices');P.banana.style.width='24%';ting();await S.move(kn,62,77,6.5,450);continue}
+    if(t==='cut'){const kn=P.knife;await S.tap(kn,true);if(!ok())return;popS();kn.style.opacity=0;
+     const h=P.hot(12,62,44,30);h.style.zIndex=14;let n=0,c=0;const cuts=[];
+     await rubZone(h,'',{nm,img:GI('k-knife'),rot:-90,size:Math.min(230,innerWidth*.5),anchor:[.78,.5],onMove:()=>{n++;if(n%4===0&&c<4){const f=(c+1)/5;const l=P.fx('acutl',36.5-f*8.5,69.7+f*14.6,8,.5);l.style.zIndex=13;cuts.push(l);c++;tone([900+c*80],.04,'triangle',.08)}},check:()=>c>=4});h.remove();if(!ok())return;
+     await wait(200);cuts.forEach(l=>l.remove());S.swap(P.banana,'k-ban-slices');P.banana.style.width='24%';ting();kn.style.opacity=1;continue}
     if(t==='crack'){const e=P.egg;await S.tap(e,true);if(!ok())return;popS();
      await S.move(e,42,26,12,450);e.classList.add('wob');await wait(300);e.classList.remove('wob');boop();
      S.swap(e,'k-shell1');e.style.width='10%';const e2=P.add('k-shell2',50,27,10);P.show('egg');ting();await wait(600);
@@ -2120,7 +2122,7 @@ function bathArt(){
  const valve=S.hot(43,38.5,20,5),head=S.hot(44,13,20,10),towelHot=S.hot(79,35,19,13);
  const water=S.div('atwater',60.7,53.5,58,0);
  const pig=S.put('pig-mud',-20,72,32,'pig');const clean=S.put('pig',-20,72,32,'pig');clean.style.opacity=0;
- const front=S.put('tub-front',61.1,60.3,70.14,'front');
+ const front=S.put('tub-front',61.1,60.3,70.14,'front');front.style.visibility='hidden';
  const sham=S.put('shampoo',9,64,10);const duck=S.put('duck',40,52.5,10,'duck');duck.style.opacity=0;
  const setPig=(x,y,w,ms)=>Promise.all([S.move(pig,x,y,w,ms),S.move(clean,x,y,w,ms)]);
  const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};let bubbles=[];const shower=on=>{let s=$('#shw');if(on&&!s){s=S.div('ashower',53.5,30,12,26);s.id='shw'}if(!on&&s)s.remove()};
@@ -2132,7 +2134,7 @@ function bathArt(){
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k][0];await S1(L[t]);if(!ok())return;
    if(t==='go'){await S.tap([pig,clean],true);if(!ok())return;popS();pig.classList.add('walk');clean.classList.add('walk');await setPig(36,76,32,900);pig.classList.remove('walk');clean.classList.remove('walk')}
    else if(t==='water'){await S.tap(valve,true);if(!ok())return;popS();shower(true);water.style.transition='height 1.8s,top 1.8s';water.style.height='5.2%';await wait(1900);shower(false)}
-   else if(t==='intub'){await S.tap([pig,clean],true);if(!ok())return;popS();pig.style.zIndex=clean.style.zIndex=3;await setPig(60,40,30,700);await setPig(60.5,49.5,30,300);
+   else if(t==='intub'){await S.tap([pig,clean],true);if(!ok())return;popS();front.style.visibility='';pig.style.zIndex=clean.style.zIndex=3;await setPig(60,40,30,700);await setPig(60.5,49.5,30,300);
     duck.style.transition='opacity .5s';duck.style.opacity=1;S.fx(60,52,'','splash');await wait(400);await S.zoom(60,46,1.9);sham.style.zIndex=8;S.move(sham,75,53,9,500)}
    else if(t==='shampoo'){await S.tap(sham,true);if(!ok())return;popS();await S.move(sham,62,36,10,500);sham.classList.add('tilt');for(let i=0;i<6;i++){bubbles.push(B(52+Math.random()*16,42+Math.random()*6,3+Math.random()*2))}await wait(700);sham.classList.remove('tilt');await S.move(sham,75,53,9,500)}
    else if(t==='scrub'){const h=S.hot(44,32,34,20);let n=0;await rubZone(h,'1f9fd',{nm,size:Math.min(200,innerWidth*.32),onMove:()=>{n++;if(bubbles.length<40)bubbles.push(B(46+Math.random()*28,36+Math.random()*14,2.5+Math.random()*3));const f=Math.min(1,n/26);clean.style.opacity=f;pig.style.opacity=1-f},check:()=>n>=26});h.remove();if(!ok())return;flies.forEach(f=>{f.classList.add('away');setTimeout(()=>f.remove(),700)});await S1('Bubbles!');if(!ok())return}
@@ -2194,17 +2196,19 @@ function pieTimer(S,x,y,w,secs,alive_){const e=S.div('apie',x,y,w,0);e.style.hei
   if(p<1){const x2=50+Math.sin(a)*30,y2=50-Math.cos(a)*30;pw.setAttribute('d',`M50 50L50 20A30 30 0 ${a>Math.PI?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z`);ph.setAttribute('transform',`rotate(${p*360} 50 50)`)}
   const tk=Math.floor(p*secs*4);if(tk!==lt&&p<1){lt=tk;tone([tk%2?1250:1500],.025,'square',.05)}
   if(p>=1){pw.setAttribute('d','M50 50m-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0');tone([1320,1760],.1,'sine',.15);e.classList.add('done');setTimeout(()=>{e.classList.add('gone');setTimeout(()=>e.remove(),300)},400);res(true);return}requestAnimationFrame(f)};f()})}
-function rubZone(area,tool,{onMove,check,nm,img,size,anchor,bar}){
+function rubZone(area,tool,{onMove,check,nm,img,size,anchor,bar,rot}){
  return new Promise(res=>{let bt=0,lastM=0,bw=null;if(bar){const r=area.getBoundingClientRect();bw=document.createElement('div');bw.className='rbar';bw.innerHTML='<i></i>';Object.assign(bw.style,{left:(r.left+r.width/2)+'px',top:Math.max(70,r.top-30)+'px'});document.body.appendChild(bw)}
-  const tl=document.createElement('div');tl.className='tool';tl.innerHTML=img?`<img src="${img}" alt="" style="width:100%;height:100%;object-fit:contain">`:IMG(tool);const SZ=size||(innerWidth>=700?110:80),AX=(anchor||[.5,.5])[0]*SZ,AY=(anchor||[.5,.5])[1]*SZ;if(size){tl.style.width=tl.style.height=SZ+'px'}document.body.appendChild(tl);
+  const tl=document.createElement('div');tl.className='tool';tl.innerHTML=img?`<img src="${img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain${rot?';rotate:'+rot+'deg':''}">`:IMG(tool);const SZ=size||(innerWidth>=700?110:80),AX=(anchor||[.5,.5])[0]*SZ,AY=(anchor||[.5,.5])[1]*SZ;if(size){tl.style.width=tl.style.height=SZ+'px'}tl.style.pointerEvents='auto';tl.style.touchAction='none';document.body.appendChild(tl);
   let id=null,lx=0,ly=0,acc=0,done=false;
-  const place=(x,y)=>{tl.style.transform=`translate(${x-AX}px,${y-AY}px)`};
-  const r0=area.getBoundingClientRect();if(r0.width<5)place(innerWidth*.7,innerHeight*.6);else place(Math.min(r0.right-40,innerWidth-50),Math.min(r0.bottom-40,innerHeight-60));tl.classList.add('idle');
-  const fin=()=>{if(done)return;done=true;tl.remove();if(bw){for(let i=0;i<80&&!check();i++)onMove(lx,ly);bw.classList.add('ok');setTimeout(()=>bw.remove(),450)}area.removeEventListener('pointerdown',dn);area.removeEventListener('pointermove',mv);res()};
-  const dn=e=>{e.preventDefault();id=e.pointerId;try{area.setPointerCapture(id)}catch(_){}lx=e.clientX;ly=e.clientY;tl.classList.remove('idle');tl.classList.add('on');place(lx,ly)};
-  const mv=e=>{if(e.pointerId!==id||done)return;if(!alive(nm)){fin();return}const x=e.clientX,y=e.clientY;place(x,y);const d=Math.hypot(x-lx,y-ly);lx=x;ly=y;acc+=d;if(bar){const now=performance.now();if(d>1&&lastM&&now-lastM<220)bt+=(now-lastM)/1000;lastM=now;bw.firstChild.style.width=Math.min(100,bt/bar*100)+'%';if(acc>26&&!check()){acc=0;onMove(x,y)}else if(acc>26)acc=0;if(bt>=bar)fin();return}if(acc>26){acc=0;onMove(x,y);if(check()){fin()}}};
+  const place=(x,y)=>{tl.style.translate=`${x-AX}px ${y-AY}px`};
+  const r0=area.getBoundingClientRect();if(r0.width<5)place(innerWidth*.7,innerHeight*.6);else place(Math.min(r0.right-20,innerWidth-SZ*.6),Math.min(r0.bottom+10,innerHeight-SZ*.6));tl.classList.add('idle');
+  const inA=(x,y)=>{const r=area.getBoundingClientRect();return x>r.left-24&&x<r.right+24&&y>r.top-24&&y<r.bottom+24};
+  const off=()=>{area.removeEventListener('pointerdown',dn);tl.removeEventListener('pointerdown',dn);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+  const fin=()=>{if(done)return;done=true;tl.remove();if(bw){for(let i=0;i<80&&!check();i++)onMove(lx,ly);bw.classList.add('ok');setTimeout(()=>bw.remove(),450)}off();res()};
+  const dn=e=>{e.preventDefault();e.stopPropagation();id=e.pointerId;lx=e.clientX;ly=e.clientY;tl.classList.remove('idle');tl.classList.add('on');place(lx,ly)};
+  const mv=e=>{if(e.pointerId!==id||done)return;if(!alive(nm)){fin();return}e.preventDefault();const x=e.clientX,y=e.clientY;place(x,y);const d=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(!inA(x,y)){lastM=0;return}acc+=d;if(bar){const now=performance.now();if(d>1&&lastM&&now-lastM<220)bt+=(now-lastM)/1000;lastM=now;bw.firstChild.style.width=Math.min(100,bt/bar*100)+'%';if(acc>26&&!check()){acc=0;onMove(x,y)}else if(acc>26)acc=0;if(bt>=bar)fin();return}if(acc>26){acc=0;onMove(x,y);if(check()){fin()}}};
   const up=e=>{if(e.pointerId===id){id=null;lastM=0;tl.classList.remove('on')}};
-  area.addEventListener('pointerdown',dn);area.addEventListener('pointermove',mv);area.addEventListener('pointerup',up);area.addEventListener('pointercancel',up);
+  area.addEventListener('pointerdown',dn);tl.addEventListener('pointerdown',dn);addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
   const iv=setInterval(()=>{if(!alive(nm)){clearInterval(iv);fin()}else if(done)clearInterval(iv)},500);
  })}
 function sparkle(x,y,n=6){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='spark';s.innerHTML=IMG('2728');s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(Math.random()*-100-20)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}}
