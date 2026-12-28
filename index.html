@@ -740,7 +740,7 @@ body[data-scr=cookmenu] .cmstage{flex:none!important;min-height:0!important;heig
 .rw{height:max(100%,100lvh)!important;bottom:auto!important}
 .rstep{position:absolute;left:0;bottom:15.2%;z-index:4;will-change:transform;border-radius:10px 10px 4px 4px;background:linear-gradient(#ffd25e 0 14px,#e0a630 14px 18px,#0000 18px),repeating-linear-gradient(0deg,#0000 0 22px,#8a4a1f 22px 25px),repeating-linear-gradient(90deg,#c8692f 0 44px,#8a4a1f 44px 47px);background-color:#c8692f;box-shadow:inset 0 -6px 0 #0002,0 4px 0 #0002;border:3px solid #7a3f18}
 .rstar{position:absolute;left:0;bottom:15.2%;width:44px;height:44px;z-index:5;will-change:transform;animation:rqf 1.2s ease-in-out infinite alternate;pointer-events:none}.rstar img{width:100%;height:100%}.rstar.rgot{transition:opacity .35s,scale .35s;opacity:0;scale:1.8}
-.shlist{position:absolute;aspect-ratio:217/242;background:url(g/m-list.webp) center/100% 100% no-repeat;translate:-50% -50%;rotate:-4deg}.shlist .in{position:absolute;left:10%;right:30%;top:24%;bottom:8%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6%}
+.shlist{position:absolute;aspect-ratio:217/242;background:url(g/m-list.webp) center/100% 100% no-repeat;translate:-50% -50%;rotate:-4deg}.shlist .in{position:absolute;left:10%;right:30%;top:24%;bottom:8%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:4%}
 .shlist span{position:relative;display:block;min-width:0;min-height:0}.shlist span>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.shx{background-size:400% 300%;background-repeat:no-repeat;aspect-ratio:1}.ai.shx{height:auto}
 .shlist span.ok>*{opacity:.35}.shlist span.ok::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#2e9e4f;font-weight:900;font-size:min(9vw,52px)}
 .shscan{position:absolute;translate:-50% -50%;background:radial-gradient(#ff4d4d99,#ff000000 70%);border-radius:50%;pointer-events:none}
@@ -2060,9 +2060,9 @@ const shopBG=k=>{const [f,i]=k.split(':');return `background-image:url(${GI(f)})
 const shopH=k=>k.startsWith('mx-')?`<b class="shx" style="display:block;width:100%;max-height:100%;margin:auto;${shopBG(k)}"></b>`:`<img src="${GI(k)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
 function shopArt(){
  RETRY=()=>shopArt();
- const pick=shuffle(SHOPI.slice()).slice(0,4);
- const ST=['door','cart','in','f0','f1','f2','f3','go','belt','s0','s1','s2','s3','card','receipt','bag'];
- const icons=[SBI('m-doorl'),SBI('m-cart'),SBI('m-cart'),...pick.map(p=>shopH(p[0])),SBI('m-cartfull'),SBI('m-cartfull'),...pick.map(p=>shopH(p[0])),SBI('m-card'),SBI('m-receipt'),SBI('m-bag')];
+ const NP=6,pick=shuffle(SHOPI.slice()).slice(0,NP);
+ const ST=['door','cart','in',...pick.map((p,i)=>'f'+i),'go','belt',...pick.map((p,i)=>'s'+i),'card','receipt','bag'];
+ const icons=[SBI('m-doorl'),SBI('m-cart'),SBI('m-cart'),...pick.map(()=>SBI('m-list')),SBI('m-cartfull'),SBI('m-cartfull'),...pick.map(()=>SBI('m-bagfull')),SBI('m-card'),SBI('m-receipt'),SBI('m-bag')];
  const S=artStage(0,'shop','bg-market',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);let k=0;const bar=()=>stepBarI(icons,k);bar();
  const E=(n,x,y,w)=>{if(!n.startsWith('mx-'))return S.put(n,x,y,w);const e=S.div('ai shx',x,y,w,0);e.style.height='';e.style.cssText+=';'+shopBG(n);return e};
  (async()=>{await artPre(['m-cart','m-carts','m-cartfull','m-doorl','m-doorr','m-card','m-receipt','m-bag','m-bagfull','m-list','bg-aisle','bg-checkout',...SHOPN.map(n=>'m-'+(n==='eggs'?'egg':n)),...Object.keys(SHOPX).map(f=>'mx-'+f)]);if(!ok())return;
@@ -2081,25 +2081,25 @@ function shopArt(){
   const rest=shuffle(SHOPI.filter(p=>!pick.includes(p))),pool=shuffle(pick.concat(rest.slice(0,16-pick.length)));const ROWS=pool.length>12?[31.8,41.5,50.8,60.1]:[41.5,50.8,60.1],COLS=[21,40,60,79];
   const items=pool.map((p,i)=>{const e=E(p[0],COLS[i%4],ROWS[Math.floor(i/4)],12.5);e.style.translate='-50% -92%';e.style.width='auto';e.style.height=p[0].startsWith('mx-')?'8.6%':'7.6%';e.style.maxWidth='15%';e.style.objectFit='contain';e.dataset.n=p[1];e.style.zIndex=3;return e});
   const cart2=S.put('m-cart',66,86,36);cart2.style.zIndex=6;
-  const list=S.div('shlist',24,84,30,0);list.style.height='auto';list.style.zIndex=6;list.innerHTML='<div class="in">'+pick.map(p=>`<span>${shopH(p[0])}</span>`).join('')+'</div>';
-  list.style.left='-30%';await S.move(list,24,84,30,500);await S1('Here is your shopping list!');if(!ok())return;
+  const list=S.div('shlist',22,84,30,0);list.style.height='auto';list.style.zIndex=6;list.innerHTML='<div class="in">'+pick.map(p=>`<span>${shopH(p[0])}</span>`).join('')+'</div>';
+  list.style.left='-30%';await S.move(list,22,84,30,500);await S1('Here is your shopping list!');if(!ok())return;
   const inCart=[];
-  for(let i=0;i<4;i++){bar();const [code,name]=pick[i],L=`Find the ${name}!`;await S1(L);if(!ok())return;
+  for(let i=0;i<NP;i++){bar();const [code,name]=pick[i],L=`Find the ${name}!`;await S1(L);if(!ok())return;
    const tg=items.find(e=>e.dataset.n===name);if(!await artChoose(S,nm,tg,items,L,'shop'))return;
-   items.splice(items.indexOf(tg),1);tg.style.zIndex=7;tg.style.height='';tg.style.maxWidth='';await S.move(tg,[59,66,73,79][i],80.5+(i%2)*1.2,8,650);inCart.push(tg);
+   items.splice(items.indexOf(tg),1);tg.style.zIndex=i<4?4:5;tg.style.height='';tg.style.maxWidth='';await S.move(tg,[57,64,71,78,61,74][i],i<4?83.5:86,7.5,650);inCart.push(tg);
    list.firstChild.children[i].classList.add('ok');boop();k++}
   bar();await S1("Let's pay!");if(!ok())return;await S.tap(cart2,true);if(!ok())return;popS();
   await S.scene('bg-checkout',756/1344,1.25);if(!ok())return;k++;
   /* ---- cảnh 3: quầy thanh toán ---- */
   const cart3=S.put('m-cart',24,84,34);cart3.style.zIndex=6;
-  const goods=pick.map((p,i)=>{const e=E(p[0],[16,22,29,35][i],76.3+(i%2)*1,7.5);e.dataset.n=p[1];e.style.zIndex=7;return e});
+  const goods=pick.map((p,i)=>{const e=E(p[0],[15,22,29,36,18.5,32.5][i],i<4?82.5:84.5,7);e.style.translate='-50% -92%';e.dataset.n=p[1];e.style.zIndex=i<4?4:5;return e});
   const bag=S.put('m-bag',76,82,22),card=S.put('m-card',50,90,18);bag.style.zIndex=4;card.style.zIndex=6;
   bar();await S1('Put the things on the belt!');if(!ok())return;await S.tap(cart3,true);if(!ok())return;popS();
-  for(let i=0;i<4;i++){S.move(goods[i],13+i*12.5,57,11,550);await wait(160)}await wait(450);k++;
+  for(let i=0;i<NP;i++){goods[i].style.zIndex=7;S.move(goods[i],12+i*9.5,60,8.5,550);await wait(160)}await wait(450);k++;
   const left=goods.slice();
-  for(let i=0;i<4;i++){bar();const name=pick[i][1],L=`Scan the ${name}!`;await S1(L);if(!ok())return;
+  for(let i=0;i<NP;i++){bar();const name=pick[i][1],L=`Scan the ${name}!`;await S1(L);if(!ok())return;
    const tg=left.find(e=>e.dataset.n===name);if(!await artChoose(S,nm,tg,left,L,'shop'))return;left.splice(left.indexOf(tg),1);
-   await S.move(tg,70.8,50,11,500);const fl=S.div('shscan',70.8,51.7,16,0);fl.style.height='9%';fl.style.zIndex=4;tone([1250],.09,'square',.05);await wait(350);fl.remove();
+   await S.move(tg,70.8,53.5,10,500);const fl=S.div('shscan',70.8,51.7,16,0);fl.style.height='9%';fl.style.zIndex=4;tone([1250],.09,'square',.05);await wait(350);fl.remove();
    await S.move(tg,76,77,7,500);tg.style.transition='opacity .2s';tg.style.opacity=0;await wait(200);tg.remove();boop();k++}
   S.swap(bag,'m-bagfull');bag.style.width='25.6%';bag.style.top='81%';boop();
   bar();await S1('Pay with the card!');if(!ok())return;await S.tap(card,true);if(!ok())return;popS();await S.move(card,87,49.5,9,600);
@@ -2510,7 +2510,7 @@ const COOKS=[
 const CLINE={mix:'Mix, mix, mix!',fire:'Turn on the stove!',pan:'Put the pan on the stove!',butter:'Add the butter!',pour:'Pour it into the pan!',stir:'Stir, stir, stir!',flip:'Flip it!',plate:'Put it on the plate!',cup:'Pour it into the cup!'};
 const CICON={mix:'1f944',fire:'1f525',butter:'1f9c8',pour:'1f963',stir:'1f944',flip:'1f95e',plate:'1f37d',cup:'1f964'};
 const cookLine=s=>s[0]==='add'?'Add the '+s[1]+'!':CLINE[s[0]];
-function stepBar(steps,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');d.innerHTML=steps.map((s,i)=>`<span class="stp${i<k?' ok':i===k?' now':''}">${s[0]==='add'?IMG(ING[s[1]]):s[0]==='pan'?PANSVG:IMG(CICON[s[0]])}</span>`).join('')}
+function stepBar(steps,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');d.innerHTML=steps.map((s,i)=>`<span class="stp${i<k?' ok':i===k?' now':''}"></span>`).join('')}
 /* miếng đồ ăn đã thái (vẽ nhìn từ trên xuống) */
 const PIECE={
  banana:{n:7,s:20,h:`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff2b8" stroke="#e8cc62" stroke-width="2"/><circle cx="10" cy="10" r="2.4" fill="#e9d48a"/><g fill="#b59a45"><circle cx="10" cy="6.8" r=".8"/><circle cx="13" cy="11.5" r=".8"/><circle cx="7" cy="11.5" r=".8"/></g></svg>`},
@@ -3008,7 +3008,7 @@ function cookRun(R0){
 /* --- Dọn nhà: cất đồ chơi, bỏ rác, quét nhà --- */
 const TOYS=[['ball','26bd'],['teddy bear','1f9f8'],['car','1f697'],['robot','1f916'],['kite','1fa81'],['drum','1f941']];
 const TRASH=[['paper','1f4f0'],['can','1f96b'],['juice box','1f9c3']];
-function stepBarI(list,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');const N=list.length,a=N>8?Math.max(0,Math.min(k-3,N-7)):0,b=N>8?a+7:N;d.innerHTML=list.slice(a,b).map((h,j)=>{const i=a+j;return `<span class="stp${i<k?' ok':i===k?' now':''}">${h}</span>`}).join('')+(N>8?`<span class="stc">${Math.min(N,k+1)}/${N}</span>`:'')}
+function stepBarI(list,k){const d=$('.dots');if(!d)return;d.classList.add('stepbar');const N=list.length,a=N>8?Math.max(0,Math.min(k-3,N-7)):0,b=N>8?a+7:N;d.innerHTML=list.slice(a,b).map((h,j)=>{const i=a+j;return `<span class="stp${i<k?' ok':i===k?' now':''}"></span>`}).join('')+(N>8?`<span class="stc">${Math.min(N,k+1)}/${N}</span>`:'')}
 /* ===== Dọn nhà 3D: phòng khách bừa bộn ===== */
 function cLine(s){return {openbox:'Open the toy box!',toy:'Put the '+s[1]+' in the box!',closebox:'Close the toy box!',openbin:'Open the bin!',trash:'Throw the '+s[1]+' in the bin!',broom:'Take the broom!',sweep:'Sweep the floor!',cloth:'Take the cloth!',wipe:'Wipe the table!',window:'Open the window!'}[s[0]]}
 function cIcon(s){return IMG({openbox:'1f4e6',closebox:'1f4e6',openbin:'1f5d1',broom:'1f9f9',sweep:'1f9f9',cloth:'1f9fd',wipe:'1f9fd',window:'1fa9f'}[s[0]]||s[2])}
