@@ -741,8 +741,8 @@ body[data-scr=cookmenu] .cmstage{flex:none!important;min-height:0!important;heig
 .rstep{position:absolute;left:0;bottom:15.2%;z-index:4;will-change:transform;border-radius:10px 10px 4px 4px;background:linear-gradient(#ffd25e 0 14px,#e0a630 14px 18px,#0000 18px),repeating-linear-gradient(0deg,#0000 0 22px,#8a4a1f 22px 25px),repeating-linear-gradient(90deg,#c8692f 0 44px,#8a4a1f 44px 47px);background-color:#c8692f;box-shadow:inset 0 -6px 0 #0002,0 4px 0 #0002;border:3px solid #7a3f18}
 .rstar{position:absolute;left:0;bottom:15.2%;width:44px;height:44px;z-index:5;will-change:transform;animation:rqf 1.2s ease-in-out infinite alternate;pointer-events:none}.rstar img{width:100%;height:100%}.rstar.rgot{transition:opacity .35s,scale .35s;opacity:0;scale:1.8}
 .shlist{position:absolute;aspect-ratio:217/242;background:url(g/m-list.webp) center/100% 100% no-repeat;translate:-50% -50%;rotate:-4deg}.shlist .in{position:absolute;left:10%;right:30%;top:24%;bottom:8%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6%}
-.shlist span{position:relative;display:block;min-width:0;min-height:0}.shlist span img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.shlist span.ok img{opacity:.35}.shlist span.ok::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#2e9e4f;font-weight:900;font-size:min(9vw,52px)}
+.shlist span{position:relative;display:block;min-width:0;min-height:0}.shlist span>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.shx{background-size:400% 300%;background-repeat:no-repeat;aspect-ratio:1}.ai.shx{height:auto}
+.shlist span.ok>*{opacity:.35}.shlist span.ok::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#2e9e4f;font-weight:900;font-size:min(9vw,52px)}
 .shscan{position:absolute;translate:-50% -50%;background:radial-gradient(#ff4d4d99,#ff000000 70%);border-radius:50%;pointer-events:none}
 .shok{position:absolute;translate:-50% -50%;color:#fff;background:#2e9e4f;border-radius:50%;text-align:center;font-weight:900;aspect-ratio:1;display:grid;place-items:center;font-size:min(6vw,34px)}
 .shdoor{position:absolute;overflow:hidden;z-index:2;pointer-events:auto}.shdoor img{position:absolute;top:0;height:100%;transition:transform .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
@@ -2054,15 +2054,18 @@ function sushiArt(){
 /* ---------- ĐI SIÊU THỊ ---------- */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const SHOPN=['apple','banana','milk','bread','eggs','watermelon','juice','cheese','carrot','tomato','yogurt','grapes'];
-const SHOPI=SHOPN.map(n=>['m-'+(n==='eggs'?'egg':n),n]);
+const SHOPX={28:'orange,pear,strawberries,cherries,pineapple,lemon,potato,onion,corn,broccoli,cucumber,peach',29:'chicken,fish,rice,noodles,cookies,chocolate,ice cream,cereal,butter,water,honey,donut',30:'soap,toothbrush,toothpaste,toilet paper,shampoo,sponge,tissues,towel,light bulb,battery,crayons,teddy bear',31:'car,doll,blocks,ball,kite,duck,drum,train,pinwheel,paper plane,balloons,magnifying glass',32:'backpack,ruler,pencil,sharpener,eraser,scissors,notebook,pencil case,glue,paper clip,paints,compass',33:'T-shirt,shorts,dress,cap,sneakers,socks,jacket,umbrella,sunglasses,watch,hat,sandals'};
+const SHOPI=SHOPN.map(n=>['m-'+(n==='eggs'?'egg':n),n]).concat(...Object.entries(SHOPX).map(([f,L])=>L.split(',').map((n,i)=>['mx-'+f+':'+i,n])));
+const shopBG=k=>{const [f,i]=k.split(':');return `background-image:url(${GI(f)});background-position:${(i%4)*100/3}% ${Math.floor(i/4)*50}%`};
+const shopH=k=>k.startsWith('mx-')?`<b class="shx" style="display:block;width:100%;max-height:100%;margin:auto;${shopBG(k)}"></b>`:`<img src="${GI(k)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
 function shopArt(){
  RETRY=()=>shopArt();
  const pick=shuffle(SHOPI.slice()).slice(0,4);
  const ST=['door','cart','in','f0','f1','f2','f3','go','belt','s0','s1','s2','s3','card','receipt','bag'];
- const icons=[SBI('m-doorl'),SBI('m-cart'),SBI('m-cart'),...pick.map(p=>SBI(p[0])),SBI('m-cartfull'),SBI('m-cartfull'),...pick.map(p=>SBI(p[0])),SBI('m-card'),SBI('m-receipt'),SBI('m-bag')];
+ const icons=[SBI('m-doorl'),SBI('m-cart'),SBI('m-cart'),...pick.map(p=>shopH(p[0])),SBI('m-cartfull'),SBI('m-cartfull'),...pick.map(p=>shopH(p[0])),SBI('m-card'),SBI('m-receipt'),SBI('m-bag')];
  const S=artStage(0,'shop','bg-market',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);let k=0;const bar=()=>stepBarI(icons,k);bar();
- const E=(n,x,y,w)=>S.put(n,x,y,w);
- (async()=>{await artPre(['m-cart','m-carts','m-cartfull','m-doorl','m-doorr','m-card','m-receipt','m-bag','m-bagfull','m-list','bg-aisle','bg-checkout',...SHOPI.map(p=>p[0])]);if(!ok())return;
+ const E=(n,x,y,w)=>{if(!n.startsWith('mx-'))return S.put(n,x,y,w);const e=S.div('ai shx',x,y,w,0);e.style.height='';e.style.cssText+=';'+shopBG(n);return e};
+ (async()=>{await artPre(['m-cart','m-carts','m-cartfull','m-doorl','m-doorr','m-card','m-receipt','m-bag','m-bagfull','m-list','bg-aisle','bg-checkout',...SHOPN.map(n=>'m-'+(n==='eggs'?'egg':n)),...Object.keys(SHOPX).map(f=>'mx-'+f)]);if(!ok())return;
   await S1("Let's go shopping!");if(!ok())return;
   /* ---- cảnh 1: cửa siêu thị ---- */
   const dw=document.createElement('div');dw.className='shdoor';Object.assign(dw.style,{left:'34.13%',top:'47.54%',width:'32.01%',height:'20.68%'});
@@ -2076,22 +2079,22 @@ function shopArt(){
   await S.scene('bg-aisle',756/1344,1.25);if(!ok())return;k++;
   /* ---- cảnh 2: kệ hàng, chọn đồ theo danh sách ---- */
   const rest=shuffle(SHOPI.filter(p=>!pick.includes(p))),pool=shuffle(pick.concat(rest.slice(0,16-pick.length)));const ROWS=pool.length>12?[31.8,41.5,50.8,60.1]:[41.5,50.8,60.1],COLS=[21,40,60,79];
-  const items=pool.map((p,i)=>{const e=E(p[0],COLS[i%4],ROWS[Math.floor(i/4)],12.5);e.style.translate='-50% -92%';e.style.width='auto';e.style.height='7.6%';e.style.maxWidth='15%';e.style.objectFit='contain';e.dataset.n=p[1];e.style.zIndex=3;return e});
+  const items=pool.map((p,i)=>{const e=E(p[0],COLS[i%4],ROWS[Math.floor(i/4)],12.5);e.style.translate='-50% -92%';e.style.width='auto';e.style.height=p[0].startsWith('mx-')?'8.6%':'7.6%';e.style.maxWidth='15%';e.style.objectFit='contain';e.dataset.n=p[1];e.style.zIndex=3;return e});
   const cart2=S.put('m-cart',66,86,36);cart2.style.zIndex=6;
-  const list=S.div('shlist',24,84,30,0);list.style.height='auto';list.style.zIndex=6;list.innerHTML='<div class="in">'+pick.map(p=>`<span><img src="${GI(p[0])}" alt=""></span>`).join('')+'</div>';
+  const list=S.div('shlist',24,84,30,0);list.style.height='auto';list.style.zIndex=6;list.innerHTML='<div class="in">'+pick.map(p=>`<span>${shopH(p[0])}</span>`).join('')+'</div>';
   list.style.left='-30%';await S.move(list,24,84,30,500);await S1('Here is your shopping list!');if(!ok())return;
   const inCart=[];
   for(let i=0;i<4;i++){bar();const [code,name]=pick[i],L=`Find the ${name}!`;await S1(L);if(!ok())return;
    const tg=items.find(e=>e.dataset.n===name);if(!await artChoose(S,nm,tg,items,L,'shop'))return;
-   items.splice(items.indexOf(tg),1);tg.style.zIndex=5;tg.style.height='';tg.style.maxWidth='';await S.move(tg,55+i*5,84-(i%2)*1.5,10,650);inCart.push(tg);
+   items.splice(items.indexOf(tg),1);tg.style.zIndex=7;tg.style.height='';tg.style.maxWidth='';await S.move(tg,[59,66,73,79][i],80.5+(i%2)*1.2,8,650);inCart.push(tg);
    list.firstChild.children[i].classList.add('ok');boop();k++}
   bar();await S1("Let's pay!");if(!ok())return;await S.tap(cart2,true);if(!ok())return;popS();
   await S.scene('bg-checkout',756/1344,1.25);if(!ok())return;k++;
   /* ---- cảnh 3: quầy thanh toán ---- */
   const cart3=S.put('m-cart',24,84,34);cart3.style.zIndex=6;
-  const goods=pick.map((p,i)=>{const e=E(p[0],12+i*6,76.5-(i%2)*1.5,9.5);e.dataset.n=p[1];e.style.zIndex=5;return e});
+  const goods=pick.map((p,i)=>{const e=E(p[0],[16,22,29,35][i],76.3+(i%2)*1,7.5);e.dataset.n=p[1];e.style.zIndex=7;return e});
   const bag=S.put('m-bag',76,82,22),card=S.put('m-card',50,90,18);bag.style.zIndex=4;card.style.zIndex=6;
-  bar();await S1('Put the food on the belt!');if(!ok())return;await S.tap(cart3,true);if(!ok())return;popS();
+  bar();await S1('Put the things on the belt!');if(!ok())return;await S.tap(cart3,true);if(!ok())return;popS();
   for(let i=0;i<4;i++){S.move(goods[i],13+i*12.5,57,11,550);await wait(160)}await wait(450);k++;
   const left=goods.slice();
   for(let i=0;i<4;i++){bar();const name=pick[i][1],L=`Scan the ${name}!`;await S1(L);if(!ok())return;
