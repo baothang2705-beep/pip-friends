@@ -1895,7 +1895,7 @@ function pizzaArt(){
     await rubZone(h,'',{nm,img:GI('p-pin'),size:Math.min(260,innerWidth*.5),onMove:()=>{n++;base.style.width=Math.min(94,60+n*1.7)+'%';if(n===10){base.src=GI('p-flat')}},check:()=>n>=20});h.remove();if(!ok())return;base.src=GI('p-flat');base.style.width='94%';pin.remove()}
    else if(t==='sauce'){const bw=await artIn(S,'p-saucebowl',24,80,22,6);const L='Take the tomato sauce!';await S1(L);if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,80,34,18,600);
     await S1('Spread the sauce!');if(!ok())return;const s2=artXF(S,base,'p-sauce',1);const h=S.hot(20,30,60,32);let n=0;
-    await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),bar:1.5,onMove:()=>{n++;s2.style.opacity=Math.min(1,n/20)},check:()=>n>=20});h.remove();if(!ok())return;base.remove();base=s2;base.style.opacity=1;artOut(S,bw)}
+    await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),bar:3.5,onMove:(x,y,f)=>{n=f==null?n:f;s2.style.opacity=n},check:()=>n>=1});h.remove();if(!ok())return;base.remove();base=s2;base.style.opacity=1;artOut(S,bw)}
    else if(t==='cheese'){const bw=await artIn(S,'p-cheesebowl',76,80,24,6);await S1('Sprinkle the cheese!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,62,32,22,600);bw.classList.add('tilt');
     const c2=artXF(S,base,'p-cheese',1);c2.style.transition='opacity .9s';void c2.offsetWidth;c2.style.opacity=1;await wait(950);base.remove();base=c2;bw.classList.remove('tilt');artOut(S,bw)}
    else if(TP[t]){const [im,w,spots,word]=TP[t];const piles={};const xs=[22,50,78];
@@ -1944,7 +1944,7 @@ function cakeArt(){
    if(t==='stand'){await S1('Put the cake on the stand!');if(!ok())return;await S.tap(lay,true);if(!ok())return;popS();lay.style.zIndex=3;await S.move(lay,CX,TOP-6.4,30,700);cake=lay;top=TOP-12.8}
    else if(t==='cream'||t==='cover'){const bw=await artIn(S,'c-cream',70,68,18,6);await S1(t==='cream'?'Spread the cream!':'Cover the cake with cream!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,70,59,17,500);
     let tgt,h;if(t==='cream'){tgt=S.div('acream',CX,top+1,29,0);tgt.style.height='auto';tgt.style.zIndex=4;tgt.style.scale=0;h=S.hot(30,top-6,40,14)}else{tgt=artXF(S,cake,'c-white');tgt.style.zIndex=4;Object.assign(tgt.style,{width:'33%',top:(TOP-8.1+1.5)+'%'});h=S.hot(28,top-4,44,24)}
-    let n=0;await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),bar:1.5,onMove:()=>{n++;const f=Math.min(1,n/20);if(t==='cream')tgt.style.scale=f;else tgt.style.opacity=f},check:()=>n>=20});h.remove();if(!ok())return;
+    let n=0;await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),bar:3.5,onMove:(x,y,g)=>{n=g==null?n:g;const f=n;if(t==='cream')tgt.style.scale=f;else tgt.style.opacity=f},check:()=>n>=1});h.remove();if(!ok())return;
     if(t==='cover'){cake.remove();cake=tgt;cake.style.zIndex=3;top=TOP-14.7}else S.cr=tgt;artOut(S,bw)}
    else if(t==='layer'){const l2=await artIn(S,'c-layer',70,68,19,6);await S1('Put on the second layer!');if(!ok())return;await S.tap(l2,true);if(!ok())return;popS();l2.style.zIndex=5;await S.move(l2,CX,top-5.6,30,700);
     const two=S.put('c-two',CX,TOP-7.5+.8,31);two.style.zIndex=3;cake.remove();l2.remove();S.cr&&S.cr.remove();cake=two;top=TOP-14.2}
@@ -2051,7 +2051,7 @@ function cookArt(){
   P.mix=f=>{sv.querySelector('.tbc').style.transform=`rotate(${f*540}deg)`;['egg','flour','banana'].forEach(n=>{if(+G(n).style.opacity>0)G(n).style.opacity=1-f});G('milk').style.opacity=1-f*.5;G('bat').style.opacity=f;G('sw').style.opacity=Math.sin(f*Math.PI)*.9};
   P.board=P.add('k-board',33,76,42);P.banana=P.add('k-banana',33,77,23);
   P.knife=P.add('k-knife',70,67,5.5,'knife');P.knife.style.rotate='-90deg';P.bin=P.add('k-bin',BIN[0],BIN[1],18);
-  P.egg=P.add('egg',81,24,11);P.milk=P.add('milk',81,37,12);P.flour=P.add('flour',81,51,14);
+  P.whisk=P.add('k-whisk',65,56,7);P.whisk.style.rotate='35deg';P.egg=P.add('egg',81,24,11);P.milk=P.add('milk',81,37,12);P.flour=P.add('flour',81,51,14);
   Object.values(it).forEach(e=>e.style.visibility='hidden');
   await S1("Let's make the batter!")};
  const stoveScene=async()=>{
@@ -2133,9 +2133,10 @@ function cookArt(){
      P.show(a);await wait(1200);st.remove();e.classList.remove('tilt');e.classList.add('gone');await wait(260);e.remove();continue}
     if(t==='addb'){const e=P.banana;await S.tap(e,true);if(!ok())return;popS();
      await S.move(e,42,35,20,500);e.classList.add('gone');P.show('banana');ting();await wait(300);e.remove();continue}
-    if(t==='mix'){const h=P.hot(15,19,54,32);h.style.zIndex=14;let n=0;
-     await rubZone(h,'',{nm,img:GI('k-whisk'),size:Math.min(240,innerWidth*.45),anchor:[.5,.22],bar:1.6,onMove:()=>{n++;P.mix(Math.min(1,n/24))},check:()=>n>=24});h.remove();if(!ok())return;
-     ting();continue}
+    if(t==='mix'){const wk=P.whisk;await S.tap(wk,true);if(!ok())return;popS();
+     const h=P.hot(15,19,54,32);h.style.zIndex=14;let mf=0;
+     const pr=rubZone(h,'',{nm,img:GI('k-whisk'),size:Math.min(240,innerWidth*.45),anchor:[.5,.22],bar:3.5,from:wk,onMove:(x,y,f)=>{mf=f==null?mf:f;P.mix(mf)},check:()=>mf>=1});wk.style.visibility='hidden';await pr;h.remove();if(!ok())return;
+     wk.style.visibility='';wk.classList.add('apop');ting();continue}
    }
    /* ---- bếp ga ---- */
    if(!Q){await stoveScene();if(!ok())return}
@@ -2242,17 +2243,17 @@ function pieTimer(S,x,y,w,secs,alive_){const e=S.div('apie',x,y,w,0);e.style.hei
   if(p<1){const x2=50+Math.sin(a)*30,y2=50-Math.cos(a)*30;pw.setAttribute('d',`M50 50L50 20A30 30 0 ${a>Math.PI?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z`);ph.setAttribute('transform',`rotate(${p*360} 50 50)`)}
   const tk=Math.floor(p*secs*4);if(tk!==lt&&p<1){lt=tk;tone([tk%2?1250:1500],.025,'square',.05)}
   if(p>=1){pw.setAttribute('d','M50 50m-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0');tone([1320,1760],.1,'sine',.15);e.classList.add('done');setTimeout(()=>{e.classList.add('gone');setTimeout(()=>e.remove(),300)},400);res(true);return}requestAnimationFrame(f)};f()})}
-function rubZone(area,tool,{onMove,check,nm,img,size,anchor,bar,rot}){
+function rubZone(area,tool,{onMove,check,nm,img,size,anchor,bar,rot,from}){
  return new Promise(res=>{let bt=0,lastM=0,bw=null;if(bar){const r=area.getBoundingClientRect();bw=document.createElement('div');bw.className='rbar';bw.innerHTML='<i></i>';Object.assign(bw.style,{left:(r.left+r.width/2)+'px',top:Math.max(70,r.top-30)+'px'});document.body.appendChild(bw)}
   const tl=document.createElement('div');tl.className='tool';tl.innerHTML=img?`<img src="${img}" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain${rot?';rotate:'+rot+'deg':''}">`:IMG(tool);const SZ=size||(innerWidth>=700?110:80),AX=(anchor||[.5,.5])[0]*SZ,AY=(anchor||[.5,.5])[1]*SZ;if(size){tl.style.width=tl.style.height=SZ+'px'}tl.style.pointerEvents='auto';tl.style.touchAction='none';document.body.appendChild(tl);
   let id=null,lx=0,ly=0,acc=0,done=false;
   const place=(x,y)=>{tl.style.translate=`${x-AX}px ${y-AY}px`};
-  const r0=area.getBoundingClientRect();if(r0.width<5)place(innerWidth*.7,innerHeight*.6);else place(Math.min(r0.right-20,innerWidth-SZ*.6),Math.min(r0.bottom+10,innerHeight-SZ*.6));tl.classList.add('idle');
+  const r0=area.getBoundingClientRect();if(from){const q=from.getBoundingClientRect();place(q.left+q.width/2-SZ/2+AX,q.top+q.height/2-SZ/2+AY)}else if(r0.width<5)place(innerWidth*.7,innerHeight*.6);else place(Math.min(r0.right-20,innerWidth-SZ*.6),Math.min(r0.bottom+10,innerHeight-SZ*.6));tl.classList.add('idle');
   const inA=(x,y)=>{const r=area.getBoundingClientRect();return x>r.left-24&&x<r.right+24&&y>r.top-24&&y<r.bottom+24};
   const off=()=>{area.removeEventListener('pointerdown',dn);tl.removeEventListener('pointerdown',dn);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
-  const fin=()=>{if(done)return;done=true;tl.remove();if(bw){for(let i=0;i<80&&!check();i++)onMove(lx,ly);bw.classList.add('ok');setTimeout(()=>bw.remove(),450)}off();res()};
+  const fin=()=>{if(done)return;done=true;tl.remove();if(bw){for(let i=0;i<80&&!check();i++)onMove(lx,ly,1);bw.classList.add('ok');setTimeout(()=>bw.remove(),450)}off();res()};
   const dn=e=>{e.preventDefault();e.stopPropagation();id=e.pointerId;lx=e.clientX;ly=e.clientY;tl.classList.remove('idle');tl.classList.add('on');place(lx,ly)};
-  const mv=e=>{if(e.pointerId!==id||done)return;if(!alive(nm)){fin();return}e.preventDefault();const x=e.clientX,y=e.clientY;place(x,y);const d=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(!inA(x,y)){lastM=0;return}acc+=d;if(bar){const now=performance.now();if(d>1&&lastM&&now-lastM<220)bt+=(now-lastM)/1000;lastM=now;bw.firstChild.style.width=Math.min(100,bt/bar*100)+'%';if(acc>26&&!check()){acc=0;onMove(x,y)}else if(acc>26)acc=0;if(bt>=bar)fin();return}if(acc>26){acc=0;onMove(x,y);if(check()){fin()}}};
+  const mv=e=>{if(e.pointerId!==id||done)return;if(!alive(nm)){fin();return}e.preventDefault();const x=e.clientX,y=e.clientY;place(x,y);const d=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(!inA(x,y)){lastM=0;return}acc+=d;if(bar){const now=performance.now();if(d>1&&lastM&&now-lastM<220)bt+=(now-lastM)/1000;lastM=now;bw.firstChild.style.width=Math.min(100,bt/bar*100)+'%';if(acc>26&&!check()){acc=0;onMove(x,y,Math.min(1,bt/bar))}else if(acc>26)acc=0;if(bt>=bar)fin();return}if(acc>26){acc=0;onMove(x,y);if(check()){fin()}}};
   const up=e=>{if(e.pointerId===id){id=null;lastM=0;tl.classList.remove('on')}};
   area.addEventListener('pointerdown',dn);tl.addEventListener('pointerdown',dn);addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
   const iv=setInterval(()=>{if(!alive(nm)){clearInterval(iv);fin()}else if(done)clearInterval(iv)},500);
