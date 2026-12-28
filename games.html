@@ -626,6 +626,9 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .awshake{animation:awshake .12s linear infinite}@keyframes awshake{50%{translate:1.5px 0}}
 .awlit{position:absolute;translate:-50% -50%;border-radius:4px;background:#7dffb0;box-shadow:0 0 12px #7dffb0;z-index:3;animation:cuePulse 1s infinite}
 .awpaste{position:absolute;translate:-50% -50%;border-radius:40%;background:linear-gradient(#fff,#bfe6ff);box-shadow:0 0 0 2px #8ac8f0}
+.awfill{position:absolute;translate:-50% -50%;border-radius:50%;background:radial-gradient(#d8f6ff,#6fd0f5);box-shadow:inset 0 -2px 0 #3aa9d8}.astream.awtap{background:linear-gradient(90deg,#7fd3ff,#e6f8ff 45%,#7fd3ff);box-shadow:0 0 4px #4fb8ef;transition:height .35s;animation:fl .2s infinite alternate}
+.awfly{position:absolute;width:0;height:0;z-index:7;pointer-events:none;transition:opacity .6s}.awfly i{position:absolute;left:-5px;top:-4px;width:10px;height:8px;border-radius:50%;background:#222}.awfly i:before,.awfly i:after{content:'';position:absolute;top:-6px;width:8px;height:7px;border-radius:50%;background:#fffc;border:1px solid #9ab;animation:wing .08s infinite alternate}.awfly i:before{left:-4px}.awfly i:after{left:5px}@keyframes wing{to{transform:scaleY(.4)}}.awfly.away{opacity:0}
+.awdryer{position:absolute;translate:-50% -50%}.awdryer svg{width:100%;display:block}.awair{position:absolute;translate:0 -50%;pointer-events:none;border-top:3px solid #fff;border-radius:50%;opacity:.9;animation:air .6s forwards}@keyframes air{to{translate:-60% -50%;opacity:0}}
 .awdark{position:absolute;background:#0b1240;opacity:0;transition:opacity .8s;z-index:6;pointer-events:none}.aw .awzzz{z-index:12}
 .awzzz{position:absolute;z-index:8;color:#fff;font:800 34px "Baloo 2";text-shadow:0 2px 8px #000a;white-space:nowrap;animation:awzzz 2.4s ease-in-out infinite}@keyframes awzzz{50%{translate:10px -14px;opacity:.6}}
 .awin{animation:awin .5s ease-out}@keyframes awin{from{opacity:0;translate:-50% -56%}}
@@ -924,6 +927,7 @@ const praise=()=>PRAISE[Math.random()*PRAISE.length|0];
 
 /* ================= ÂM THANH HIỆU ỨNG ================= */
 let AC=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function tone(fs,dur=.12,type='sine',vol=.18){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let t=AC.currentTime;fs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.8);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur*2);t+=dur})}catch(e){}}
 const ting=()=>tone([988,1319],.1,'triangle');
 const boop=()=>tone([300,240],.12,'sine',.12);
@@ -1768,20 +1772,33 @@ function bedArt(){
  let lamp,book,pug,teddy,pj;
  const room=pn=>{lamp=S.put('b-lamp',80,35.4,23);book=S.put('b-book',68.6,40.6,12);teddy=S.put('b-teddy',84,84,16);pug=S.put(pn,52,78,30)};
  const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};
- (async()=>{await artPre(['bg-bsink','b-pug-yawn','b-pug-pj','b-pug-sleep','b-cover','b-book-open','b-brush','b-paste','b-cup','b-lamp','b-teddy','b-book','b-pajamas']);if(!ok())return;
+ (async()=>{await artPre(['bg-bsink','b-pug-yawn','b-pug-pj','b-pug-sleep','b-cover','b-book-open','b-brush','b-paste','b-cup','b-sinkfront','b-lamp','b-teddy','b-book','b-pajamas']);if(!ok())return;
   room('b-pug-yawn');pj=S.put('b-pajamas',22,84,20);pug.style.left='-20%';pug.classList.add('walk');await S.move(pug,52,78,30,1400);pug.classList.remove('walk');
   await S1('Yawn! The puppy is sleepy.');if(!ok())return;await S1("It's time for bed!");if(!ok())return;
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
    if(t==='pj'){const L='Put on the pyjamas!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,pj,[pj,teddy],L,'bed'))return;popS();pj.style.zIndex=6;await S.move(pj,52,80,14,600);S.vanish(pj);S.swap(pug,'b-pug-pj');pug.classList.add('pop');await wait(300)}
    else if(t==='teeth'){await S1("Let's brush your teeth!");if(!ok())return;await S.tap(pug,true);if(!ok())return;popS();pug.classList.add('walk');await S.move(pug,130,78,30,800);
     await S.scene('bg-bsink',941/1670);if(!ok())return;
-    const p2=S.put('b-pug-pj',58,68,42),brush=S.put('b-brush',40,45,17),paste=S.put('b-paste',66,45.5,14),cup=S.put('b-cup',79,45,9);
-    const L='Take the toothbrush!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,brush,[brush,paste,cup],L,'bed'))return;popS();brush.style.zIndex=6;await S.move(brush,36,56,20,600);
-    await S1('Put on the toothpaste!');if(!ok())return;await S.tap(paste,true);if(!ok())return;popS();paste.style.zIndex=7;await S.move(paste,39,50,14,600);paste.classList.add('tilt');await wait(600);const blob=S.div('awpaste',31,54.5,5,1.6);blob.style.zIndex=7;paste.classList.remove('tilt');await S.move(paste,66,45.5,14,500);
-    await S.zoom(58,62,1.6,800);if(!ok())return;await S1('Brush, brush, brush!');if(!ok())return;brush.style.opacity=0;blob.remove();
-    const h=S.hot(44,56,28,14);let n=0,foam=[];await rubZone(h,'',{nm,img:GI('b-brush'),size:Math.min(220,innerWidth*.4),anchor:[.85,.5],onMove:()=>{n++;if(foam.length<14&&n%2)foam.push(B(52+Math.random()*12,63+Math.random()*4,1.6+Math.random()*1.6));p2.classList.toggle('wig',n%2===0)},check:()=>n>=20});h.remove();if(!ok())return;
-    cup.style.zIndex=8;await S.move(cup,74,60,12,500);await S1('Rinse with water!');if(!ok())return;await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=8;await S.move(cup,62,64,10,600);for(const b of foam){b.classList.add('pop');await wait(40)}await wait(300);foam.forEach(b=>b.remove());await S.move(cup,79,45,9,500);
-    await S1('Clean teeth!');if(!ok())return;await S.scene('bg-bedroom',941/1672);if(!ok())return;room('b-pug-pj');pug.style.left='120%';pug.classList.add('walk');await S.move(pug,52,78,30,900);pug.classList.remove('walk')}
+    const p2=S.put('b-pug-pj',40,40.6,36);p2.style.zIndex=2;const sk=S.put('b-sinkfront',60.15,51.4,62.7);sk.style.zIndex=3;sk.style.pointerEvents='none';
+    const brush=S.put('b-brush',74,43.6,13),paste=S.put('b-paste',86,44,11),cup=S.put('b-cup',31,43.4,8);[brush,paste,cup].forEach(e=>e.style.zIndex=4);
+    const tap_=S.hot(55,31,14,9);tap_.style.zIndex=9;let flow=null;
+    const water=on=>{if(on&&!flow){flow=S.div('astream awtap',57.6,36.4,1.9,0);flow.style.zIndex=5;void flow.offsetWidth;flow.style.height='6.4%'}else if(!on&&flow){flow.remove();flow=null}};
+    const fill=S.div('awfill',0,0,0,0);fill.style.display='none';
+    let L='Take the toothbrush!';await S1(L);if(!ok())return;if(!await artChoose(S,nm,brush,[brush,paste,cup],L,'bed'))return;popS();brush.style.zIndex=7;await S.move(brush,70,35,17,600);
+    await S1('Put on the toothpaste!');if(!ok())return;await S.tap(paste,true);if(!ok())return;popS();paste.style.zIndex=8;await S.move(paste,70,29.5,12,600);paste.classList.add('tilt');
+    const blob=S.div('awpaste',65.4,34.2,0.5,1.4);blob.style.zIndex=8;blob.style.transition='width .7s';void blob.offsetWidth;blob.style.width='5%';await wait(750);paste.classList.remove('tilt');await S.move(paste,86,44,11,500);paste.style.zIndex=4;ting();
+    await S.zoom(44,40,1.7,800);if(!ok())return;await S1('Brush your teeth!');if(!ok())return;brush.style.opacity=0;blob.style.opacity=0;
+    const h=S.hot(30,33,22,11);h.style.zIndex=9;let n=0,foam=[];
+    await rubZone(h,'',{nm,img:GI('b-brush'),size:Math.min(220,innerWidth*.42),anchor:[.2,.5],onMove:()=>{n++;if(foam.length<18)foam.push(...[0,1].map(()=>{const b=B(34+Math.random()*12,37+Math.random()*3.4,2+Math.random()*2.6);b.style.zIndex=6;return b}));p2.classList.toggle('wig',n%2===0)},check:()=>n>=22});h.remove();if(!ok())return;
+    blob.remove();brush.style.opacity=1;S.move(brush,74,43.6,13,500);brush.style.zIndex=4;ting();
+    await S1('Turn on the water!');if(!ok())return;await S.tap(tap_,true);if(!ok())return;popS();water(true);await wait(400);
+    await S1('Fill the cup with water!');if(!ok())return;await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=6;await S.move(cup,58.4,41.2,8,600);
+    Object.assign(fill.style,{display:'',left:'58%',top:'38.9%',width:'4.2%',height:'0.9%',zIndex:7});fill.style.opacity=0;fill.style.transition='opacity 1s';void fill.offsetWidth;fill.style.opacity=1;await wait(1100);ting();
+    await S1('Turn off the water!');if(!ok())return;await S.tap(tap_,true);if(!ok())return;popS();water(false);ting();
+    await S1('Rinse your mouth!');if(!ok())return;fill.remove();await S.tap(cup,true);if(!ok())return;popS();cup.style.zIndex=8;await S.move(cup,47,38,8,600);cup.classList.add('tilt');
+    for(const b of foam){b.classList.add('pop');await wait(30)}await wait(400);foam.forEach(b=>b.remove());cup.classList.remove('tilt');await S.move(cup,31,43.4,8,500);cup.style.zIndex=4;
+    await S1('Spit it out!');if(!ok())return;await S.tap(p2,true);if(!ok())return;popS();p2.classList.add('wig');S.fx(50,44.6,'','splash');boop();await wait(500);p2.classList.remove('wig');
+    await S.zoom(50,50,1,600);sparkle(innerWidth*.42,innerHeight*.4,10);await S1('Clean teeth!');if(!ok())return;await S.scene('bg-bedroom',941/1672);if(!ok())return;room('b-pug-pj');pug.style.left='120%';pug.classList.add('walk');await S.move(pug,52,78,30,900);pug.classList.remove('walk')}
    else if(t==='read'){await S1("Let's read a book!");if(!ok())return;await S.tap(book,true);if(!ok())return;popS();const bo=S.put('b-book-open',50,55,74);bo.style.zIndex=9;bo.classList.add('pop');
     await S1('Once upon a time, there was a little puppy.');if(!ok())return;await S1('The end!');if(!ok())return;bo.classList.add('gone');await wait(400);bo.remove()}
    else if(t==='bed'){await S1('Get into bed!');if(!ok())return;await S.tap(pug,true);if(!ok())return;popS();pug.style.zIndex=3;await S.move(pug,24,36,20,800);teddy.style.zIndex=3;S.move(teddy,50,60,14,700);await S.zoom(38,47,1.35,800)}
@@ -2086,11 +2103,12 @@ function cookArt(){
 /* ---------- TẮM CHO HEO ---------- */
 function bathArt(){
  RETRY=()=>bathArt();
- const ST=[['go'],['water'],['intub'],['shampoo'],['scrub'],['rinse'],['off'],['towel'],['dry']];
- const icons=['1f43e','1f6bf','1f6c1','1f9f4','1f9fc','1f6bf','1f6b0','1f9fd','2728'].map(c=>IMG(c));
+ const ST=[['go'],['water'],['intub'],['shampoo'],['scrub'],['rinse'],['off'],['towel'],['dry'],['dryer']];
+ const DRYER=`<svg viewBox="0 0 120 110"><defs><linearGradient id="gDr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a879ff"/><stop offset="1" stop-color="#6b3fe0"/></linearGradient></defs><path d="M62 52l14 4-12 46c-1 6-7 8-12 6l-6-2c-4-2-5-6-4-10z" fill="#5a31c4" stroke="#3a1d8a" stroke-width="3"/><rect x="64" y="74" width="8" height="12" rx="3" fill="#ffd23f" transform="rotate(15 68 80)"/><path d="M10 22c0-6 5-10 11-10h44v34H21c-6 0-11-4-11-10z" fill="url(#gDr)" stroke="#3a1d8a" stroke-width="3"/><rect x="2" y="16" width="12" height="26" rx="5" fill="#3a1d8a"/><circle cx="80" cy="30" r="28" fill="url(#gDr)" stroke="#3a1d8a" stroke-width="3"/><circle cx="80" cy="30" r="17" fill="#3a1d8a"/><path d="M74 18l-4 24M82 16l-4 28M90 18l-4 24" stroke="#8f66f5" stroke-width="3" stroke-linecap="round"/><path d="M24 18h26" stroke="#fff8" stroke-width="4" stroke-linecap="round"/></svg>`;
+ const icons=[...['1f43e','1f6bf','1f6c1','1f9f4','1f9fc','1f6bf','1f6b0','1f9fd','2728'].map(c=>IMG(c)),DRYER];
  const S=artStage(0,'bath','bg-bath',941/1672,1.25),nm=S.nm;
  bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
- const L={go:"Let's go to the bathroom!",water:'Turn on the water!',intub:'Put the pig in the bathtub!',shampoo:'Use the shampoo!',scrub:'Scrub, scrub, scrub!',rinse:'Rinse with the shower!',off:'Turn off the water!',towel:'Take the towel!',dry:'Dry the pig!'};
+ const L={go:"Let's go to the bathroom!",water:'Turn on the water!',intub:'Put the pig in the bathtub!',shampoo:'Use the shampoo!',scrub:'Scrub, scrub, scrub!',rinse:'Rinse with the shower!',off:'Turn off the water!',towel:'Take the towel!',dry:'Dry the pig!',dryer:'Use the hair dryer!'};
  const valve=S.hot(43,38.5,20,5),head=S.hot(44,13,20,10),towelHot=S.hot(79,35,19,13);
  const water=S.div('atwater',60.7,53.5,58,0);
  const pig=S.put('pig-mud',-20,72,32,'pig');const clean=S.put('pig',-20,72,32,'pig');clean.style.opacity=0;
@@ -2101,6 +2119,7 @@ function bathArt(){
  (async()=>{
   pig.classList.add('walk');clean.classList.add('walk');await setPig(30,74,32,1600);pig.classList.remove('walk');clean.classList.remove('walk');
   for(let i=0;i<6;i++)S.div('amudd',18+i*5,80+Math.sin(i)*2,3,1.6);
+  const flies=[0,1,2,3].map(i=>{const f=S.div('awfly f'+i,0,0,0,0);f.innerHTML='<i></i>';return f});const flyTick=setInterval(()=>{if(!ok()||!flies[0].isConnected){clearInterval(flyTick);return}const r=pig.getBoundingClientRect(),R=S.as.getBoundingClientRect(),t=performance.now()/1000;flies.forEach((f,i)=>{const cx=(r.left+r.width/2-R.left)/R.width*100,cy=(r.top+r.height*.35-R.top)/R.height*100;f.style.left=cx+Math.cos(t*(1.6+i*.3)+i*1.6)*(9+i*1.5)+'%';f.style.top=cy+Math.sin(t*(2.1+i*.25)+i)*(4.5+i)+'%'})},50);
   await S1('Oh no! The pig played in the mud!');if(!ok())return;await say(ins('bath'),insT('bath'));if(!ok())return;
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k][0];await S1(L[t]);if(!ok())return;
    if(t==='go'){await S.tap([pig,clean],true);if(!ok())return;popS();pig.classList.add('walk');clean.classList.add('walk');await setPig(36,76,32,900);pig.classList.remove('walk');clean.classList.remove('walk')}
@@ -2108,11 +2127,13 @@ function bathArt(){
    else if(t==='intub'){await S.tap([pig,clean],true);if(!ok())return;popS();pig.style.zIndex=clean.style.zIndex=3;await setPig(60,40,30,700);await setPig(60.5,49.5,30,300);
     duck.style.transition='opacity .5s';duck.style.opacity=1;S.fx(60,52,'','splash');await wait(400);await S.zoom(60,46,1.9);sham.style.zIndex=8;S.move(sham,75,53,9,500)}
    else if(t==='shampoo'){await S.tap(sham,true);if(!ok())return;popS();await S.move(sham,62,36,10,500);sham.classList.add('tilt');for(let i=0;i<6;i++){bubbles.push(B(52+Math.random()*16,42+Math.random()*6,3+Math.random()*2))}await wait(700);sham.classList.remove('tilt');await S.move(sham,75,53,9,500)}
-   else if(t==='scrub'){const h=S.hot(44,32,34,20);let n=0;await rubZone(h,'1f9fd',{nm,size:Math.min(200,innerWidth*.32),onMove:()=>{n++;if(bubbles.length<40)bubbles.push(B(46+Math.random()*28,36+Math.random()*14,2.5+Math.random()*3));const f=Math.min(1,n/26);clean.style.opacity=f;pig.style.opacity=1-f},check:()=>n>=26});h.remove();if(!ok())return;await S1('Bubbles!');if(!ok())return}
+   else if(t==='scrub'){const h=S.hot(44,32,34,20);let n=0;await rubZone(h,'1f9fd',{nm,size:Math.min(200,innerWidth*.32),onMove:()=>{n++;if(bubbles.length<40)bubbles.push(B(46+Math.random()*28,36+Math.random()*14,2.5+Math.random()*3));const f=Math.min(1,n/26);clean.style.opacity=f;pig.style.opacity=1-f},check:()=>n>=26});h.remove();if(!ok())return;flies.forEach(f=>{f.classList.add('away');setTimeout(()=>f.remove(),700)});await S1('Bubbles!');if(!ok())return}
    else if(t==='rinse'){await S.tap([head,valve],true);if(!ok())return;popS();shower(true);for(const b of bubbles){b.classList.add('pop');await wait(45)}await wait(500);bubbles.forEach(b=>b.remove());bubbles=[]}
    else if(t==='off'){await S.tap(valve,true);if(!ok())return;popS();shower(false);water.style.height='0%'}
    else if(t==='towel'){const tw=S.put('towel',76,40,13);tw.id='tw';tw.style.zIndex=8;await S.tap(tw,true);if(!ok())return;popS();await S.move(tw,64,38,16,600)}
    else if(t==='dry'){const h=S.hot(44,32,34,20);const tw=$('#tw');tw.style.opacity=0;let n=0;await rubZone(h,'',{nm,img:GI('towel'),size:Math.min(240,innerWidth*.4),onMove:()=>{n++;clean.classList.toggle('wig',n%2===0)},check:()=>n>=22});h.remove();tw.remove();if(!ok())return}
+   else if(t==='dryer'){const dr=S.div('awdryer',72,38,12,0);dr.innerHTML=DRYER;dr.style.height='auto';dr.style.zIndex=8;await S.tap(dr,true);if(!ok())return;popS();dr.remove();
+    const h=S.hot(44,32,34,20);let n=0;await rubZone(h,'',{nm,img:'data:image/svg+xml;utf8,'+encodeURIComponent(DRYER),size:Math.min(200,innerWidth*.36),anchor:[.05,.25],onMove:(x,y)=>{n++;clean.classList.toggle('wig',n%2===0);if(n%3===0){const R=S.as.getBoundingClientRect();const w=S.div('awair',(x-R.left)/R.width*100-4,(y-R.top)/R.height*100-1,6,2);w.style.zIndex=9;setTimeout(()=>w.remove(),600)}},check:()=>n>=18});h.remove();if(!ok())return;sparkle(innerWidth*.6,innerHeight*.45,8)}
    ting();}
   stepBarI(icons,ST.length);sham.classList.add('gone');await S.zoom(50,50,1);clean.style.zIndex=6;await S.move(clean,57,74,34,700);clean.classList.add('happy');sparkle(innerWidth/2,innerHeight*.6,14);confetti(60);fanfare();fireworks(4);
   await S1('Your pig is clean!');if(!ok())return;await S1('Oink! Thank you!');if(!ok())return;await wait(400);S.done();reward('ch-bath');
