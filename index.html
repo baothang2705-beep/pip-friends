@@ -746,6 +746,14 @@ body[data-scr=cookmenu] .cmstage{flex:none!important;min-height:0!important;heig
 .shscan{position:absolute;translate:-50% -50%;background:radial-gradient(#ff4d4d99,#ff000000 70%);border-radius:50%;pointer-events:none}
 .shok{position:absolute;translate:-50% -50%;color:#fff;background:#2e9e4f;border-radius:50%;text-align:center;font-weight:900;aspect-ratio:1;display:grid;place-items:center;font-size:min(6vw,34px)}
 .shdoor{position:absolute;overflow:hidden;z-index:2;pointer-events:auto}.shdoor img{position:absolute;top:0;height:100%;transition:transform .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.ckin{position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none}
+.ckl{position:absolute;border-radius:50%}
+.ckl.flr{inset:14% 18% 22% 12%;background:radial-gradient(#fffefa,#f3ead8 70%,#f3ead800)}
+.ckl.yolk{left:46%;top:30%;width:30%;height:30%;background:radial-gradient(circle at 50% 50%,#ffb81f 0 38%,#fff6e8 40% 100%)}
+.ckl.btr{left:22%;top:50%;width:24%;height:22%;border-radius:18%;background:#ffe37a;box-shadow:inset -4px -4px 0 #f2c94c}
+.ckl.slt{inset:20%;background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/14px 14px;opacity:.8}
+.ckl.chc{inset:24% 20% 26% 30%;border-radius:0;background:linear-gradient(90deg,#5b3520 0 28%,transparent 28% 36%,#6b3f26 36% 64%,transparent 64% 72%,#5b3520 72%) ;clip-path:polygon(0 30%,100% 10%,100% 60%,0 80%)}
+.ckl.bat{inset:4%;background:radial-gradient(circle at 40% 35%,#a5714c,#7d4c2e 70%)}
 </style>
 </head>
 <body>
@@ -2164,44 +2172,100 @@ function pizzaArt(){
  })();
 }
 /* ---------- BÁNH SINH NHẬT ---------- */
+/* ---------- BÁNH SINH NHẬT (làm từ đầu) ---------- */
+const CKD={circle:'M10 100 A90 90 0 1 0 190 100 A90 90 0 1 0 10 100Z',square:'M32 12 H168 Q188 12 188 32 V168 Q188 188 168 188 H32 Q12 188 12 168 V32 Q12 12 32 12Z',heart:'M100 182 C40 140 8 104 10 66 C12 30 46 12 74 22 C88 27 96 38 100 48 C104 38 112 27 126 22 C154 12 188 30 190 66 C192 104 160 140 100 182Z'};
+const CKSHOT={circle:'Circle!',square:'Square!',heart:'Heart!'};
+const CKCOL=[['Chocolate!','#7a4a2b','#5b3520'],['Vanilla!','#fff1cf','#e6cf9a'],['Strawberry!','#ffb0c6','#e67d9c'],['Mint!','#b8efd5','#6fc7a1'],['Blueberry!','#b9b8ff','#7b78e0']];
+const CKTOP=[['Cherries!','mx-28:3'],['Strawberries!','mx-28:2'],['Cookies!','oreo'],['Sprinkles!','c-sprinkles']];
+const OREO='<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="44" fill="#0003"/><circle cx="50" cy="50" r="44" fill="#2b2220"/><circle cx="50" cy="50" r="36" fill="none" stroke="#3d302c" stroke-width="5" stroke-dasharray="6 6"/><circle cx="50" cy="50" r="16" fill="none" stroke="#3d302c" stroke-width="4"/><path d="M8 58 Q50 70 92 58" stroke="#fff8ec" stroke-width="6" fill="none"/></svg>';
+const SALT='<svg viewBox="0 0 80 130"><rect x="10" y="40" width="60" height="86" rx="14" fill="#f4f7fb" stroke="#8a97a6" stroke-width="5"/><path d="M14 40 Q14 8 40 8 Q66 8 66 40Z" fill="#c3ccd6" stroke="#8a97a6" stroke-width="5"/>'+[[30,22],[40,18],[50,22],[35,30],[45,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#55606c"/>`).join('')+'<rect x="18" y="70" width="44" height="30" rx="8" fill="#ffffff"/><text x="40" y="92" font-size="22" font-family="Arial" font-weight="700" text-anchor="middle" fill="#55606c">S</text></svg>';
+const MITT='<svg viewBox="0 0 120 150"><path d="M30 140 V70 Q30 20 64 20 Q96 20 96 66 V140 Z" fill="#e5484d" stroke="#9d2b2f" stroke-width="6" stroke-linejoin="round"/><path d="M30 92 Q6 84 10 60 Q16 44 32 56" fill="#e5484d" stroke="#9d2b2f" stroke-width="6" stroke-linejoin="round"/><rect x="24" y="118" width="78" height="26" rx="8" fill="#fff" stroke="#9d2b2f" stroke-width="5"/><path d="M44 40 l10 10 M64 34 l10 10 M48 66 l10 10 M70 60 l10 10" stroke="#ffd7d8" stroke-width="5" stroke-linecap="round"/></svg>';
+function ckTin(sh){return `<svg viewBox="-14 -14 228 228"><path d="${CKD[sh]}" fill="#0002" transform="translate(4 8)"/><path d="${CKD[sh]}" fill="#c9d1d9" stroke="#7d8790" stroke-width="12"/><path class="ckb" d="${CKD[sh]}" fill="#e6bf86" opacity="0" transform="translate(100 100) scale(.88) translate(-100 -100)"/></svg>`}
 function cakeArt(){
  RETRY=()=>cakeArt();
- const ST=['stand','cream','layer','cover','pink','berry','sprinkle','candles','light','blow'];
- const icons=[SBI('c-layer'),SBI('c-cream'),SBI('c-layer'),SBI('c-white'),SBI('c-bag'),SBI('c-berry'),SBI('c-sprinkles'),SBI('c-candle2'),IMG('1f525'),IMG('1f382')];
- const S=artStage(0,'cook','bg-kitchen',941/1672,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
- const CX=50,TOP=57.6;let cake,stand,top=0,flames=[],cands=[];
- const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};
- (async()=>{await artPre(['c-layer','c-two','c-white','c-pink','c-cream','c-bag','c-stand','c-berries','c-berry','c-sprinkles','c-candle1','c-candle2','c-candle3','c-candle4','spoon']);if(!ok())return;
-  await S.zoom(50,62,1.3,700);if(!ok())return;
-  stand=S.put('c-stand',CX,63.5,40);const lay=S.put('c-layer',29,67,20);lay.classList.add('awin');
+ const ST=['flour','egg','butter','salt','choc','mix','pan','pour','open','in','close','fire','out','mitt','take','fcol','frost','bcol','border','top','candle','light','blow'];
+ const S=artStage(0,'cook','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);let k=0;const bar=()=>stepBarI(ST.map(()=>''),k);bar();
+ const fade=(e,v,ms=600)=>{e.style.transition=`opacity ${ms}ms`;e.style.opacity=v};
+ const svgDiv=(h,x,y,w,z)=>{const e=S.div('ai subx',x,y,w,0);e.style.height='auto';e.innerHTML=h;if(z)e.style.zIndex=z;return e};
+ const atl=(key,x,y,w)=>{const e=S.div('ai shx',x,y,w,0);e.style.height='';e.style.cssText+=';'+shopBG(key);return e};
+ const choose=async(opts)=>{const el=await S.tap(opts.map(o=>o.el),true);if(!ok())return null;popS();const o=opts.find(o=>o.el===el);await S1(o.name);return o};
+ (async()=>{await artPre(['k-bowl','k-whisk','flour','egg','egg-cracked','butter','k-plate','c-bag','c-sprinkles','c-candle1','c-candle2','c-candle3','c-candle4','bg-oven','o-door','o-knob','mx-28','mx-29']);if(!ok())return;
   await S1("Let's make a birthday cake!");if(!ok())return;
-  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
-   if(t==='stand'){await S1('Put the cake on the stand!');if(!ok())return;await S.tap(lay,true);if(!ok())return;popS();lay.style.zIndex=3;await S.move(lay,CX,TOP-6.4,30,700);cake=lay;top=TOP-12.8}
-   else if(t==='cream'||t==='cover'){const bw=await artIn(S,'c-cream',70,68,18,6);await S1(t==='cream'?'Spread the cream!':'Cover the cake with cream!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,70,59,17,500);
-    let tgt,h;if(t==='cream'){tgt=S.div('acream',CX,top+1,29,0);tgt.style.height='auto';tgt.style.zIndex=4;tgt.style.scale=0;h=S.hot(30,top-6,40,14)}else{tgt=artXF(S,cake,'c-white');tgt.style.zIndex=4;Object.assign(tgt.style,{width:'33%',top:(TOP-8.1+1.5)+'%'});h=S.hot(28,top-4,44,24)}
-    let n=0;await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),bar:3.5,onMove:(x,y,g)=>{n=g==null?n:g;const f=n;if(t==='cream')tgt.style.scale=f;else tgt.style.opacity=f},check:()=>n>=1});h.remove();if(!ok())return;
-    if(t==='cover'){cake.remove();cake=tgt;cake.style.zIndex=3;top=TOP-14.7}else S.cr=tgt;artOut(S,bw)}
-   else if(t==='layer'){const l2=await artIn(S,'c-layer',70,68,19,6);await S1('Put on the second layer!');if(!ok())return;await S.tap(l2,true);if(!ok())return;popS();l2.style.zIndex=5;await S.move(l2,CX,top-5.6,30,700);
-    const two=S.put('c-two',CX,TOP-7.5+.8,31);two.style.zIndex=3;cake.remove();l2.remove();S.cr&&S.cr.remove();cake=two;top=TOP-14.2}
-   else if(t==='pink'){const bag=await artIn(S,'c-bag',70,65,20,6);await S1('Squeeze the pink cream!');if(!ok())return;await S.tap(bag,true);if(!ok())return;popS();bag.style.opacity=0;
-    const pk=artXF(S,cake,'c-pink');pk.style.zIndex=4;Object.assign(pk.style,{width:'32%',top:(TOP-8.6+1.6)+'%'});const h=S.hot(28,top-5,44,14);let n=0;
-    await rubZone(h,'',{nm,img:GI('c-bag'),size:Math.min(190,innerWidth*.36),anchor:[.12,.88],onMove:()=>{n++;pk.style.opacity=Math.min(1,n/20)},check:()=>n>=20});h.remove();if(!ok())return;cake.remove();cake=pk;cake.style.zIndex=3;bag.remove();top=TOP-15.6}
-   else if(t==='berry'){const bw=await artIn(S,'c-berries',70,67,18,6);await S1('Put on the strawberries!');if(!ok())return;
-    for(const x of [41,50,59]){await S.tap(bw,true);if(!ok())return;popS();const b=S.put('c-berry',69,63,5);b.style.zIndex=7;await S.move(b,x,top+1.4,5.5,450);if(!ok())return}artOut(S,bw)}
-   else if(t==='sprinkle'){const bw=await artIn(S,'c-sprinkles',70,68,17,6);await S1('Add the sprinkles!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,66,50,18,500);bw.classList.add('tilt');
-    const C=['#ff5d8f','#ffd23f','#4cc9f0','#7bd389','#b388ff','#ff9f43'];for(let i=0;i<26;i++){const d=S.div('aspr',CX-13+Math.random()*26,top+5+Math.random()*9,1.3,0);d.style.background=C[i%6];d.style.rotate=(Math.random()*180)+'deg';d.style.zIndex=5;if(i%3===0)await wait(40)}
-    await wait(300);bw.classList.remove('tilt');artOut(S,bw)}
-   else if(t==='candles'){const xs=[38.5,46,54,61.5];const box=artGrp(S,70,68,20,6);[1,2,3,4].forEach((c,i)=>gput(box,'c-candle'+c,26+i*16,50,10));box.classList.add('awin');
-    await S1('Put on four candles!');if(!ok())return;
-    for(let i=0;i<4;i++){await S.tap(box,true);if(!ok())return;popS();const cv=box.children[0];cv.remove();const c=S.put('c-candle'+(i+1),70,67,3);c.style.zIndex=6;await S.move(c,xs[i],top-3.6,3,450);cands.push(c);if(!ok())return;await say(en(['One!','Two!','Three!','Four!'][i]),['One!','Two!','Three!','Four!'][i]);if(!ok())return}box.remove()}
-   else if(t==='light'){await S1('Light the candles!');if(!ok())return;await S.tap(cands,true);if(!ok())return;popS();
-    const dk=document.createElement('div');dk.className='awdark';Object.assign(dk.style,{inset:0});S.as.parentNode.appendChild(dk);void dk.offsetWidth;dk.style.opacity=.45;S.dk=dk;
-    for(const c of cands){const f=S.div('aflame',parseFloat(c.style.left),top-8.2,2.4,0);f.style.height='auto';flames.push(f);await wait(220)}
-    await S1('Happy birthday to you!');if(!ok())return}
-   else if(t==='blow'){await S1('Make a wish! Blow out the candles!');if(!ok())return;await S.tap([...cands,cake],true);if(!ok())return;popS();
-    for(const f of flames){f.classList.add('aout');await wait(120)}await wait(300);flames.forEach(f=>f.remove());S.dk.style.opacity=0;await wait(500);S.dk.remove()}
-   ting();}
-  stepBarI(icons,ST.length);sparkle(innerWidth*.5,innerHeight*.45,16);confetti(80);fanfare();fireworks(5);
+  /* ---- cảnh 1: trộn bột ---- */
+  const bowl=S.put('k-bowl',50,44,60);bowl.style.zIndex=2;
+  const inb=S.div('ckin',50,44,44,0);inb.style.height='auto';inb.style.zIndex=3;
+  const L=n=>{const d=document.createElement('div');d.className='ckl '+n;inb.appendChild(d);return d};
+  const flour=S.put('flour',20,79,19),egg=S.put('egg',37,81,10),butter=S.put('butter',53,81,15),salt=svgDiv(SALT,68,80,9),choc=atl('mx-29:5',83,80,17),whisk=S.put('k-whisk',85,40,6);
+  whisk.style.rotate='20deg';[flour,egg,butter,salt,choc,whisk].forEach(e=>e.style.zIndex=4);
+  const pourIn=async(e,line,lay,tilt=-35)=>{await S1(line);if(!ok())return false;await S.tap(e,true);if(!ok())return false;popS();e.style.zIndex=8;await S.move(e,62,30,parseFloat(e.style.width),550);e.style.transition='rotate .35s';e.style.rotate=tilt+'deg';await wait(380);lay();boop();await wait(350);e.style.rotate='0deg';await S.move(e,120,30,parseFloat(e.style.width),450);e.remove();return true};
+  bar();if(!await pourIn(flour,'Add the flour!',()=>{const l=L('flr');l.style.opacity=0;void l.offsetWidth;fade(l,1,500)}))return;k++;
+  bar();await S1('Crack the egg!');if(!ok())return;await S.tap(egg,true);if(!ok())return;popS();egg.style.zIndex=8;await S.move(egg,50,36,9,500);S.swap(egg,'egg-cracked');tone([300],.05,'triangle',.08);await wait(300);L('yolk');boop();fade(egg,0,300);await wait(300);egg.remove();k++;
+  bar();if(!await pourIn(butter,'Add the butter!',()=>L('btr')))return;k++;
+  bar();await S1('Add some salt!');if(!ok())return;await S.tap(salt,true);if(!ok())return;popS();salt.style.zIndex=8;await S.move(salt,58,30,9,500);salt.style.transition='rotate .15s';
+  for(let i=0;i<4;i++){salt.style.rotate=(i%2?150:170)+'deg';tone([1500+i*90],.03,'square',.03);await wait(160)}L('slt');salt.style.rotate='0deg';await S.move(salt,120,30,9,450);salt.remove();k++;
+  bar();if(!await pourIn(choc,'Add the chocolate!',()=>L('chc'),-25))return;k++;
+  bar();await S1('Mix it all up!');if(!ok())return;await S.tap(whisk,true);if(!ok())return;popS();whisk.style.opacity=0;
+  const bat=L('bat');bat.style.opacity=0;const olds=[...inb.children].filter(c=>c!==bat);
+  {const h=S.hot(26,28,48,32);h.style.zIndex=9;let f=0;
+   await rubZone(h,'',{nm,img:GI('k-whisk'),size:Math.min(150,innerWidth*.3),bar:3.5,from:whisk,onMove:(x,y,g)=>{f=g==null?1:g;bat.style.opacity=f;olds.forEach(o=>o.style.opacity=1-f)},check:()=>f>=1});h.remove();if(!ok())return}
+  olds.forEach(o=>o.remove());whisk.remove();ting();k++;
+  /* chọn khuôn */
+  bar();await S1('Choose a cake pan!');if(!ok())return;
+  const tins=['circle','square','heart'].map((sh,i)=>{const e=svgDiv(ckTin(sh),[24,50,76][i],80,22,4);e.dataset.sh=sh;return e});
+  const ch=await choose(tins.map(e=>({el:e,name:CKSHOT[e.dataset.sh]})));if(!ch)return;const SH=ch.el.dataset.sh;const tin=ch.el;
+  tins.forEach(e=>{if(e!==tin)fade(e,0,300)});await S.move(tin,50,79,34,600);tins.forEach(e=>{if(e!==tin)e.remove()});k++;
+  bar();await S1('Pour it into the pan!');if(!ok())return;await S.tap([bowl,inb],true);if(!ok())return;popS();
+  await Promise.all([S.move(bowl,50,52,46,550),S.move(inb,50,52,34,550)]);[bowl,inb].forEach(e=>{e.style.transition='rotate .4s';e.style.rotate='35deg'});
+  const tb=tin.querySelector('.ckb');tb.setAttribute('fill','#8a5a3b');tb.style.transition='opacity 1s';await wait(300);tb.style.opacity=1;for(let i=0;i<4;i++){tone([380-i*40],.06,'sine',.06);await wait(200)}
+  [bowl,inb].forEach(e=>e.style.rotate='0deg');await Promise.all([S.move(bowl,50,-30,46,500),S.move(inb,50,-30,34,500)]);bowl.remove();inb.remove();k++;
+  await S1("Let's bake it!");if(!ok())return;
+  await S.move(tin,50,130,34,500);
+  /* ---- cảnh 2: lò nướng ---- */
+  await S.scene('bg-oven',756/1344);if(!ok())return;
+  const cav=S.div('aoven',51.06,57.85,58.47,20.9),door=S.put('o-door',50.93,56.92,75.93,'adoor'),knob=S.put('o-knob',69.84,37.2,11.11,'aknob'),light=S.div('aolight',51.06,37.05,4.8,0);
+  const tin2=svgDiv(ckTin(SH),50,86,30,6);const tb2=tin2.querySelector('.ckb');tb2.setAttribute('fill','#8a5a3b');tb2.style.opacity=1;tin2.style.rotate='0deg';
+  bar();await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);k++;
+  bar();await S1('Put the cake in the oven!');if(!ok())return;await S.tap(tin2,true);if(!ok())return;popS();tin2.style.zIndex=3;tin2.style.scale='1 .45';await S.move(tin2,51,61,26,700);k++;
+  bar();await S1('Close the oven door!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.remove('open');await wait(650);k++;
+  bar();await S1('Turn on the oven!');if(!ok())return;await S.tap(knob,true);if(!ok())return;popS();knob.classList.add('on');light.classList.add('on');cav.classList.add('hot');
+  {const sp=S1('The cake is baking.');setTimeout(()=>tb2.setAttribute('fill','#6e4026'),1200);if(!await pieTimer(S,51,25,16,2.5,ok))return;await sp;if(!ok())return}
+  ting();knob.classList.remove('on');light.classList.remove('on');cav.classList.remove('hot');await S1('Ding! The cake is ready!');if(!ok())return;k++;
+  bar();await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);k++;
+  bar();const mitt=svgDiv(MITT,80,84,17,8);mitt.style.left='120%';await S.move(mitt,80,84,17,500);await S1('Put on the oven gloves!');if(!ok())return;await S.tap(mitt,true);if(!ok())return;popS();await S.move(mitt,58,60,15,550);boop();k++;
+  bar();await S1('Take out the cake!');if(!ok())return;await S.tap([tin2,mitt],true);if(!ok())return;popS();tin2.style.zIndex=7;await Promise.all([S.move(tin2,50,84,30,650),S.move(mitt,57,83,15,650)]);k++;
+  await S.scene('bg-counter',756/1344,1.25);if(!ok())return;
+  /* ---- cảnh 3: trang trí ---- */
+  const plate=S.put('k-plate',50,44,74);plate.style.zIndex=1;
+  const cake=svgDiv(`<svg viewBox="-14 -14 228 228"><path d="${CKD[SH]}" fill="#0003" transform="translate(5 9)"/><path d="${CKD[SH]}" fill="#7a4a2b" stroke="#4e2e1a" stroke-width="6"/><path d="${CKD[SH]}" fill="none" stroke="#ffffff22" stroke-width="18" transform="translate(100 100) scale(.82) translate(-100 -100)"/><path class="ckf" d="${CKD[SH]}" opacity="0" transform="translate(100 100) scale(.95) translate(-100 -100)"/><g class="ckdots"></g></svg>`,50,44,50,3);
+  cake.style.left='-40%';await S.move(cake,50,44,50,650);boop();
+  const pick5=(line)=>{const els=CKCOL.map((c,i)=>{const e=svgDiv(`<svg viewBox="0 0 100 80"><ellipse cx="50" cy="46" rx="46" ry="30" fill="#d6dde3" stroke="#8b97a1" stroke-width="4"/><ellipse cx="50" cy="40" rx="38" ry="22" fill="${c[1]}" stroke="${c[2]}" stroke-width="3"/><path d="M30 40 q10 -14 20 0 q10 -14 20 0" stroke="#fff8" stroke-width="4" fill="none"/></svg>`,[16,33,50,67,84][i],83,15,5);return e});return els};
+  const fr=cake.querySelector('.ckf');
+  bar();await S1('Choose the cream!');if(!ok())return;let bw=pick5();let c1=await choose(bw.map((e,i)=>({el:e,name:CKCOL[i][0]})));if(!c1)return;const C1=CKCOL[bw.indexOf(c1.el)];bw.forEach(e=>fade(e,0,300));await wait(320);bw.forEach(e=>e.remove());k++;
+  fr.setAttribute('fill',C1[1]);fr.setAttribute('stroke',C1[2]);fr.setAttribute('stroke-width','3');
+  bar();const bag=S.put('c-bag',82,74,20);bag.style.zIndex=6;bag.style.filter=`hue-rotate(0deg)`;await S1('Cover the cake with cream!');if(!ok())return;await S.tap(bag,true);if(!ok())return;popS();bag.style.opacity=0;
+  {const h=S.hot(26,30,48,30);h.style.zIndex=9;let f=0;await rubZone(h,'',{nm,img:GI('c-bag'),size:Math.min(170,innerWidth*.34),anchor:[.12,.88],bar:3.5,from:bag,onMove:(x,y,g)=>{f=g==null?1:g;fr.setAttribute('opacity',f)},check:()=>f>=1});h.remove();if(!ok())return}ting();k++;
+  bar();await S1('Choose a color for the border!');if(!ok())return;bw=pick5();let c2=await choose(bw.map((e,i)=>({el:e,name:CKCOL[i][0]})));if(!c2)return;const C2=CKCOL[bw.indexOf(c2.el)];bw.forEach(e=>fade(e,0,300));await wait(320);bw.forEach(e=>e.remove());k++;
+  bar();bag.style.opacity=1;await S1('Decorate the edge!');if(!ok())return;await S.tap(bag,true);if(!ok())return;popS();bag.style.opacity=0;
+  {const g=cake.querySelector('.ckdots'),p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',CKD[SH]);g.appendChild(p);p.setAttribute('fill','none');const Ln=p.getTotalLength(),N=30,pts=[];
+   for(let i=0;i<N;i++){const q=p.getPointAtLength(Ln*i/N);pts.push([100+(q.x-100)*.88,100+(q.y-100)*.88])}p.remove();let shown=0;
+   const h=S.hot(26,30,48,30);h.style.zIndex=9;let f=0;
+   await rubZone(h,'',{nm,img:GI('c-bag'),size:Math.min(170,innerWidth*.34),anchor:[.12,.88],bar:3,from:bag,onMove:(x,y,gg)=>{f=gg==null?1:gg;const want=Math.round(f*N);while(shown<want){const [cx,cy]=pts[shown++];g.insertAdjacentHTML('beforeend',`<circle cx="${cx}" cy="${cy}" r="8.5" fill="${C2[1]}" stroke="${C2[2]}" stroke-width="2.5"/><circle cx="${cx-2.5}" cy="${cy-2.5}" r="2.5" fill="#fff9"/>`)}},check:()=>f>=1});h.remove();if(!ok())return}
+  bag.remove();ting();k++;
+  bar();await S1('Choose a topping!');if(!ok())return;
+  const tops=CKTOP.map(([n,key],i)=>{const x=[20,40,60,80][i];let e;if(key==='oreo')e=svgDiv(OREO,x,83,11,5);else if(key.startsWith('mx-')){e=atl(key,x,83,13);e.style.zIndex=5}else{e=S.put(key,x,83,15);e.style.zIndex=5}e.dataset.k=key;return e});
+  const tp=await choose(tops.map((e,i)=>({el:e,name:CKTOP[i][0]})));if(!tp)return;const TK=tp.el.dataset.k;tops.forEach(e=>{if(e!==tp.el)fade(e,0,300)});
+  {const cx=50,cy=44,R=SH==='heart'?7.5:9;
+   if(TK==='c-sprinkles'){const C=['#ff5d8f','#ffd23f','#4cc9f0','#7bd389','#b388ff','#ff9f43'];for(let i=0;i<30;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*R*1.6;const d=S.div('aspr',cx+Math.cos(a)*r,cy+Math.sin(a)*r*.56+(SH==='heart'?-1.5:0),1.2,0);d.style.background=C[i%6];d.style.rotate=(Math.random()*180)+'deg';d.style.zIndex=5;if(i%3===0)await wait(40)}}
+   else for(let i=0;i<6;i++){const a=i/6*6.283-1.57,x=cx+Math.cos(a)*R*1.35,y=cy+Math.sin(a)*R*.75+(SH==='heart'?-1.2:0);let e;if(TK==='oreo')e=svgDiv(OREO,parseFloat(tp.el.style.left),83,8,6);else{e=atl(TK,parseFloat(tp.el.style.left),83,9);e.style.zIndex=6}await S.move(e,x,y,TK==='oreo'?7:8,380);boop();if(!ok())return}}
+  tops.forEach(e=>e.remove());ting();k++;
+  bar();await S1('Choose a candle!');if(!ok())return;
+  const cds=[1,2,3,4].map((n,i)=>{const e=S.put('c-candle'+n,[26,42,58,74][i],83,4);e.style.zIndex=5;return e});
+  const cel=await S.tap(cds,true);if(!ok())return;popS();cds.forEach(e=>{if(e!==cel)fade(e,0,300)});cel.style.zIndex=8;await S.move(cel,50,37.5,4,600);boop();cds.forEach(e=>{if(e!==cel)e.remove()});k++;
+  bar();await S1('Light the candle!');if(!ok())return;await S.tap(cel,true);if(!ok())return;popS();
+  const dk=document.createElement('div');dk.className='awdark';Object.assign(dk.style,{inset:0});S.as.parentNode.appendChild(dk);void dk.offsetWidth;dk.style.opacity=.45;
+  const fl=S.div('aflame',50,31.6,3,0);fl.style.height='auto';fl.style.zIndex=9;await S1('Happy birthday to you!');if(!ok())return;k++;
+  bar();await S1('Make a wish! Blow out the candle!');if(!ok())return;await S.tap([cel,cake],true);if(!ok())return;popS();fl.classList.add('aout');await wait(400);fl.remove();dk.style.opacity=0;await wait(500);dk.remove();k++;
+  k=ST.length;bar();sparkle(innerWidth*.5,innerHeight*.45,16);confetti(80);fanfare();fireworks(5);
   await S1('Hooray! Happy birthday!');if(!ok())return;await wait(400);S.done();reward('ck-cake');cookBest();
  })();
 }
