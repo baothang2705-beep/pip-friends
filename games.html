@@ -631,7 +631,7 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 .awdryer{position:absolute;translate:-50% -50%}.awdryer svg{width:100%;display:block}.awair{position:absolute;translate:0 -50%;pointer-events:none;border-top:3px solid #fff;border-radius:50%;opacity:.9;animation:air .6s forwards}@keyframes air{to{translate:-60% -50%;opacity:0}}
 .rbar{position:fixed;z-index:60;translate:-50% 0;width:min(56vw,260px);height:18px;border-radius:12px;background:#3b3b58;border:3px solid #fff;box-shadow:0 4px 10px #0004;overflow:hidden;pointer-events:none}.rbar i{display:block;height:100%;width:0;background:linear-gradient(#8ef06b,#3fbf3f);border-radius:9px;transition:width .1s}.rbar.ok{animation:cuePulse .4s}
 .apie{position:absolute;translate:-50% -50%;z-index:12;pointer-events:none;animation:asin .25s}.apie svg{display:block;width:100%}.apie.done{scale:1.12;transition:scale .2s}.apie.gone{opacity:0;transition:opacity .3s}
-.awplug{position:absolute;translate:-50% -50%}.awplug svg{display:block;width:100%}.awsinkw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform-origin:61.5% 64.4%;scale:.3;transition:opacity 1.4s,scale 1.4s}.awsinkw svg{width:100%;height:100%;display:block}.awsinkw.on{opacity:1;scale:1}.awsinkw.drain{opacity:0;scale:.1;rotate:25deg;transition:opacity 1.4s,scale 1.4s,rotate 1.4s}.awsinkw .rip{animation:fl .6s infinite alternate}
+.awplug{position:absolute;translate:-50% -50%}.awtray{position:absolute;translate:-50% -50%;pointer-events:none}.awtray svg{display:block;width:100%}.awplug svg{display:block;width:100%}.awsinkw{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform-origin:34.7% 57.4%;scale:.3;transition:opacity 1.4s,scale 1.4s}.awsinkw svg{width:100%;height:100%;display:block}.awsinkw.on{opacity:1;scale:1}.awsinkw.drain{opacity:0;scale:.1;rotate:25deg;transition:opacity 1.4s,scale 1.4s,rotate 1.4s}.awsinkw .rip{animation:fl .6s infinite alternate}
 .acutl{position:absolute;translate:-50% -50%;rotate:-22deg;border-radius:4px;background:#b8923e;box-shadow:0 1px 0 #fff8;pointer-events:none;animation:asin .15s}
 .awdark{position:absolute;background:#0b1240;opacity:0;transition:opacity .8s;z-index:6;pointer-events:none}.aw .awzzz{z-index:12}
 .awzzz{position:absolute;z-index:8;color:#fff;font:800 34px "Baloo 2";text-shadow:0 2px 8px #000a;white-space:nowrap;animation:awzzz 2.4s ease-in-out infinite}@keyframes awzzz{50%{translate:10px -14px;opacity:.6}}
@@ -1737,36 +1737,44 @@ function washArt(){
 /* ---------- RỬA BÁT ---------- */
 function dishArt(){
  RETRY=()=>dishArt();
- const D=[['plate','plate',28,52,22,'d-plate'],['bowl','bowl',37,57.5,16,'d-bowl'],['cup','cup',24,55,10,'d-cup'],['spoon','spoon',40,49.5,6.5,'d-spoon']];
- const RK={plate:[86,64,18],bowl:[84,71,15],cup:[90,74,10],spoon:[78,65,6]};
+ /* bát bẩn để trên khay cạnh bồn; bồn trái là bồn rửa (vòi chảy vào) */
+ const D=[['plate','plate',80.5,42.6,13],['bowl','bowl',78,39.6,9],['cup','cup',85,39.2,5.5],['spoon','spoon',83,43.4,4]];
+ const RK={plate:[82,62,16],bowl:[80.5,68.5,13],cup:[85.5,71,9],spoon:[77.5,63.5,5]};
+ const WX=34,WY=52;
  const PLUG='<svg viewBox="0 0 100 100"><ellipse cx="50" cy="62" rx="44" ry="26" fill="#0003"/><ellipse cx="50" cy="56" rx="44" ry="26" fill="#9aa4ae" stroke="#5c6670" stroke-width="4"/><ellipse cx="50" cy="52" rx="36" ry="19" fill="#c9d1d8"/><rect x="44" y="18" width="12" height="34" rx="6" fill="#7d8790" stroke="#5c6670" stroke-width="3"/><circle cx="50" cy="16" r="11" fill="none" stroke="#5c6670" stroke-width="5"/></svg>';
- const ST=['plug','water','soap','plate','bowl','cup','spoon','off','unplug'];
- const icons=[PLUG,IMG('1f6b0'),SBI('d-soap'),SBI('d-plate'),SBI('d-bowl'),SBI('d-cup'),SBI('d-spoon'),IMG('1f6b0'),PLUG];
+ const TRAY='<svg viewBox="0 0 200 90"><path d="M22 14Q24 6 34 6H170Q180 6 182 14L196 72Q198 84 186 84H14Q2 84 4 72Z" fill="#0002" transform="translate(0 5)"/><path d="M22 10Q24 2 34 2H170Q180 2 182 10L196 68Q198 80 186 80H14Q2 80 4 68Z" fill="#6cc4e8" stroke="#2d7fa6" stroke-width="4"/><path d="M34 14H168L178 66H22Z" fill="#a9e0f5" stroke="#2d7fa6" stroke-width="3" opacity=".9"/></svg>';
+ const ST=['plug','water','off','plate','bowl','cup','spoon','unplug'];
+ const icons=[PLUG,IMG('1f6b0'),IMG('1f6b0'),SBI('d-plate'),SBI('d-bowl'),SBI('d-cup'),SBI('d-spoon'),PLUG];
  const S=artStage(0,'dish','bg-dish',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
- const lever=S.hot(62,37,13,9);
- const dirty={},clean={};for(const [k,,x,y,w] of D){dirty[k]=S.put('d-'+k+'-dirty',x,y,w);clean[k]=S.put('d-'+k,x,y,w);clean[k].style.opacity=0;clean[k].style.pointerEvents='none'}
- const front=S.put('d-sinkfront',37.04,58.04,74.07);front.style.zIndex=5;front.style.pointerEvents='none';const soap=S.put('d-soap',15,38.5,10),sponge=S.put('d-sponge',81,47,14);
- const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';return e};let bubbles=[];let stream=null;
- const plug=S.div('awplug',83,40.5,10,0);plug.style.height='auto';plug.innerHTML=PLUG;plug.style.zIndex=4;
- const wat=document.createElement('div');wat.className='awsinkw';wat.innerHTML='<svg viewBox="0 0 756 1344" preserveAspectRatio="none"><path d="M452 686Q470 676 492 681L598 706Q624 714 614 738L548 900Q536 930 506 922L322 862Q296 852 308 826L404 716Q420 694 452 686Z" fill="#9fdcff" fill-opacity=".72" stroke="#e6f7ff" stroke-width="6"/><path class="rip" d="M390 780q60-18 120 0M420 830q50-14 100 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></svg>';S.as.appendChild(wat);
+ const lever=S.hot(61,36,12,10);
+ const tray=S.div('awtray',80.5,42.2,19,0);tray.style.height='auto';tray.innerHTML=TRAY;tray.style.zIndex=1;
+ const dirty={},clean={};for(const [k,,x,y,w] of D){dirty[k]=S.put('d-'+k+'-dirty',x,y,w);clean[k]=S.put('d-'+k,x,y,w);clean[k].style.opacity=0;clean[k].style.pointerEvents='none';dirty[k].style.zIndex=clean[k].style.zIndex=k==='spoon'?3:2}
+ const front=S.put('d-sinkfront',37.04,58.04,74.07);front.style.zIndex=5;front.style.pointerEvents='none';
+ const soap=S.put('d-soap',15,38.5,10),sponge=S.put('d-sponge',62,60,13);sponge.style.zIndex=3;
+ const rackHot=S.hot(73,55,17,24);
+ const B=(x,y,w)=>{const e=S.div('abub',x,y,w,0);e.style.height='auto';e.style.zIndex=8;return e};let bubbles=[];let stream=null;
+ const plug=S.div('awplug',15,47.5,9,0);plug.style.height='auto';plug.innerHTML=PLUG;plug.style.zIndex=6;
+ const wat=document.createElement('div');wat.className='awsinkw';wat.innerHTML='<svg viewBox="0 0 756 1344" preserveAspectRatio="none"><path d="M242 614Q256 600 280 606L388 642Q410 652 401 673L345 802Q333 826 306 818L88 741Q64 731 74 708L206 628Q220 612 242 614Z" fill="#8fd3ff" fill-opacity=".7" stroke="#e6f7ff" stroke-width="6"/><path class="rip" d="M170 700q60-18 120 0M200 750q50-14 100 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></svg>';S.as.appendChild(wat);
  const both=(k,x,y,w,ms)=>Promise.all([S.move(dirty[k],x,y,w,ms),S.move(clean[k],x,y,w,ms)]);
  (async()=>{await artPre(['d-sponge','d-plate','d-bowl','d-cup','d-spoon']);if(!ok())return;
   await S1('Look! Lots of dirty dishes!');if(!ok())return;await S1("Let's wash the dishes!");if(!ok())return;
-  let left=D.map(d=>d[0]);
+  let left=D.map(d=>d[0]),soapy=false;
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
-   if(t==='plug'){await S1('Put in the plug!');if(!ok())return;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,61.5,63.6,7,600);boop();await wait(200)}
-   else if(t==='unplug'){await S1('Pull out the plug!');if(!ok())return;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,83,40.5,10,600);wat.classList.add('drain');for(let i=0;i<6;i++){tone([300-i*30],.06,'sine',.07);await wait(160)}await wait(600)}
-   else if(t==='water'){await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();stream=S.div('awstream',47.9,38.1,2.6,0);void stream.offsetWidth;stream.style.height='13%';await wait(450);S.spl=S.div('awsplash',47.4,51.1,6.5,2);wat.classList.add('on');await wait(1500)}
-   else if(t==='soap'){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=8;await S.move(soap,81,36,10,600);soap.classList.add('tilt');await wait(700);for(let i=0;i<4;i++)bubbles.push(B(76+Math.random()*10,44+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,15,38.5,10,500);await S.zoom(36,47,1.6,900);if(!ok())return}
-   else if(t==='off'){await S.zoom(50,50,1,800);await S1('Turn off the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();S.spl&&S.spl.remove();stream.style.transition='opacity .3s';stream.style.opacity=0;await wait(350);stream.remove()}
+   if(t==='plug'){await S1('Put in the plug!');if(!ok())return;await S.tap(plug,true);if(!ok())return;popS();await S.move(plug,34.7,57,6.5,600);boop();plug.classList.add('in')}
+   else if(t==='water'){await S1('Turn on the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();stream=S.div('awstream',47.9,38.1,2.6,0);void stream.offsetWidth;stream.style.height='13%';await wait(450);S.spl=S.div('awsplash',47.4,51.1,6.5,2);wat.classList.add('on');await wait(1600)}
+   else if(t==='off'){await S1('Turn off the tap!');if(!ok())return;await S.tap(lever,true);if(!ok())return;popS();S.spl&&S.spl.remove();stream.style.transition='opacity .3s';stream.style.opacity=0;await wait(350);stream.remove()}
+   else if(t==='unplug'){await S.zoom(50,50,1,600);await S1('Pull out the plug!');if(!ok())return;await S.tap(plug,true);if(!ok())return;popS();plug.classList.remove('in');await S.move(plug,15,47.5,9,600);wat.classList.add('drain');for(let i=0;i<6;i++){tone([300-i*30],.06,'sine',.07);await wait(160)}await wait(500)}
    else{const k2=left[Math.floor(Math.random()*left.length)],L=`Wash the ${k2}!`;await S1(L);if(!ok())return;
     if(!await artChoose(S,nm,dirty[k2],left.map(w=>dirty[w]),L,'dish'))return;popS();left=left.filter(w=>w!==k2);
-    const w0=D.find(d=>d[0]===k2)[4];dirty[k2].style.zIndex=clean[k2].style.zIndex=6;await both(k2,32,44,Math.min(30,w0*1.6),600);
-    await S1('Scrub, scrub, scrub!');if(!ok())return;const h=S.hot(16,34,32,20);let n=0;
-    await rubZone(h,'',{nm,img:GI('d-sponge'),size:Math.min(190,innerWidth*.34),onMove:()=>{n++;if(bubbles.length<30&&n%2)bubbles.push(B(22+Math.random()*20,38+Math.random()*12,2+Math.random()*2.5));const f=Math.min(1,n/20);clean[k2].style.opacity=f;dirty[k2].style.opacity=1-f},check:()=>n>=20});h.remove();if(!ok())return;
-    await S1('Rinse it!');if(!ok())return;const sh=S.hot(42,37,12,19);await S.tap(sh,true);if(!ok())return;sh.remove();popS();await both(k2,47.6,49,Math.min(30,w0*1.5)*.85,500);
-    for(const b of bubbles){b.classList.add('pop');await wait(30)}await wait(300);bubbles.forEach(b=>b.remove());bubbles=[];
-    const [rx,ry,rw]=RK[k2];await both(k2,rx,ry,rw,700);S.vanish(dirty[k2]);sparkle(innerWidth*.8,innerHeight*.6,5)}
+    const w0=D.find(d=>d[0]===k2)[4];dirty[k2].style.zIndex=clean[k2].style.zIndex=4;const ww={plate:24,bowl:17,cup:11,spoon:7.5}[k2];await both(k2,WX,WY,ww,650);S.fx(WX,WY+2,'','splash');
+    await S.zoom(42,52,1.45,700);if(!ok())return;
+    if(!soapy){await S1('Put soap on the sponge!');if(!ok())return;await S.tap(soap,true);if(!ok())return;popS();soap.style.zIndex=9;await S.move(soap,62,51,10,600);soap.classList.add('tilt');await wait(650);for(let i=0;i<4;i++)bubbles.push(B(58+Math.random()*8,57+Math.random()*3,2+Math.random()*2));soap.classList.remove('tilt');await S.move(soap,15,38.5,10,500);soapy=true}
+    await S1('Scrub, scrub, scrub!');if(!ok())return;sponge.style.opacity=0;const h=S.hot(WX-14,WY-9,28,18);h.style.zIndex=9;let n=0;
+    await rubZone(h,'',{nm,img:GI('d-sponge'),size:Math.min(170,innerWidth*.32),onMove:()=>{n++;if(bubbles.length<26&&n%2)bubbles.push(B(WX-9+Math.random()*18,WY-5+Math.random()*9,2+Math.random()*2.5));const f=Math.min(1,n/18);clean[k2].style.opacity=f;dirty[k2].style.opacity=1-f},check:()=>n>=18});h.remove();sponge.style.opacity=1;if(!ok())return;
+    await S1('Rinse it in the water!');if(!ok())return;await S.tap(clean[k2].style.opacity>0?[dirty[k2],clean[k2]]:dirty[k2],true);if(!ok())return;popS();
+    await both(k2,WX,WY+2.5,ww*.94,300);S.fx(WX,WY+2,'','splash');for(const b of bubbles){b.classList.add('pop');await wait(25)}await both(k2,WX,WY,ww,300);bubbles.forEach(b=>b.remove());bubbles=[];sparkle(innerWidth*.4,innerHeight*.5,5);
+    await S.zoom(50,50,1,600);await S1('Put it on the rack!');if(!ok())return;await S.tap(rackHot,true);if(!ok())return;popS();
+    const [rx,ry,rw]=RK[k2];dirty[k2].style.zIndex=clean[k2].style.zIndex=6;await both(k2,rx,ry,rw,700);S.vanish(dirty[k2]);sparkle(innerWidth*.8,innerHeight*.6,5)}
    ting();}
   stepBarI(icons,ST.length);sparkle(innerWidth*.8,innerHeight*.62,16);confetti(60);fanfare();fireworks(4);
   await S1('The dishes are clean!');if(!ok())return;await wait(400);S.done();reward('ch-dish');
