@@ -1,0 +1,6 @@
+const st = require('./stories'), { EM } = require('./rig'), { SETS } = require('./sets'); global.window = {};
+const src = require('fs').readFileSync(__dirname + '/../topics.txt', 'utf8'); let bad = 0, n = 0; const T = {}; let c;
+for (const l of src.split('\n')) { if (l[0] === '#') c = T[l.slice(1).split('|')[0].trim()] = []; else if (l[0] === '@') c.push(l.slice(1).split('|')[0].trim()); }
+const icons = JSON.stringify(st).matchAll(/"e":"([^"]+)"/g); for (const [, e] of icons) if (!EM[e]) { console.log('thiếu hình', e); bad++; }
+for (const e of st) { const seen = new Set(); for (const b of e.b) { if (b.k === 'S') for (const x of [...(b.st.table || []), ...(b.st.items || [])]) if (!EM[x[0]]) { console.log('thiếu hình', x[0]); bad++; } if (b.set && !SETS[b.set]) { console.log('cảnh', b.set); bad++; } for (const v of b.v || []) { const [k, m] = [].concat(v), s = m || k; n++; seen.add(k); if (!T[e.id].includes(k)) { console.log(e.id, 'từ lạ', k); bad++; } if (!b.en.toLowerCase().includes(s.toLowerCase())) { console.log(e.id, 'không có trong câu', s); bad++; } } } for (const w of T[e.id]) if (!seen.has(w)) { console.log(e.id, 'THIẾU TỪ', w); bad++; } }
+console.log(n, 'từ,', st.reduce((a, e) => a + e.b.filter(b => b.k === 'L').length, 0), 'câu, lỗi', bad); process.exit(bad ? 1 : 0);
