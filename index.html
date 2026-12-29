@@ -2588,7 +2588,7 @@ function sushiArt(){
      const r=tg.getBoundingClientRect(),R=S.as.getBoundingClientRect();tg.style.visibility='hidden';
      const e=S.put(a,(r.left+r.width/2-R.left)/R.width*100,(r.top+r.height/2-R.top)/R.height*100,r.width/R.width*100);e.style.zIndex=9;await S.move(e,...SLOT[a],650);e.style.zIndex=''}
     ting()}
-   await S.scene('bg-counter',756/1344,1.25);if(!ok())return}
+   await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S)}
   /* ---- cảnh 1: chậu rửa vo gạo, nồi cơm ---- */
   const sinkB=S.div('ai subx',29,62,40,0);sinkB.style.height='auto';sinkB.innerHTML=SUSINK;sinkB.style.zIndex=1;sinkB.style.pointerEvents='none';
   const tapB=S.div('ai subx awtap',22,51.7,20,0);tapB.style.height='auto';tapB.innerHTML=SUTAP;tapB.style.zIndex=6;tapB.style.pointerEvents='none';const lever=S.hot(11,49,15,12);lever.style.zIndex=9;
@@ -2609,7 +2609,7 @@ function sushiArt(){
     await S.move(bowl,66,33,30,650);S.swap(cooker,'su2-cook1');bowl.style.transition='opacity .3s';bowl.style.opacity=0;boop();await wait(320);bowl.remove()}
    else if(t==='lid'){await S1('Close the lid!');if(!ok())return;await S.tap(lid,true);if(!ok())return;popS();await S.move(lid,66,31.6,37.5,600);boop()}
    else if(t==='button'){await S1('Press the button!');if(!ok())return;btn.style.pointerEvents='auto';await S.tap(btn,true);if(!ok())return;popS();btn.style.pointerEvents='none';const led=S.div('suled',66,43.6,2,0);led.style.zIndex=9;tone([660,880],.08,'triangle',.08);steam(66,22);cookT=Date.now();await wait(900);
-    await S.scene('bg-counter',756/1344,1.25);if(!ok())return;k++;break}
+    await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S);k++;break}
    ting()}
   /* ---- cảnh 2: chuẩn bị đồ cuốn trên bàn ---- */
   {const board=S.put('k-board',50,52,40);board.style.zIndex=1;
@@ -2641,7 +2641,7 @@ function sushiArt(){
      pcs.forEach(p=>{p.style.transition='opacity .3s';p.style.opacity=0});const [sn]=STK[f];stk=S.put(sn,BX,BY,22);stk.style.zIndex=7;stk.style.opacity=0;void stk.offsetWidth;fade(stk,1,300);await wait(320);pcs.forEach(p=>p.remove())}
     else if(t[0]==='p'){await S1('Put it on the plate!');if(!ok())return;const pi=STK[f][1];await S.tap(stk,true);if(!ok())return;popS();await S.move(stk,PL[pi][0]-0.5,PL[pi][1]-0.6,21,600);stk.style.zIndex=3;boop()}
     ting();if(t==='ps'){k++;break}}
-   await wait(300);await S.scene('bg-counter',756/1344,1.25);if(!ok())return}
+   await wait(300);await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S)}
   /* ---- cảnh 3: mở nồi cơm, cuộn sushi ---- */
   const mat=S.put('su2-mat',50,52,60),rice=S.put('su2-cook1',77,24,22),rlid=S.put('su2-lid',77,23.3,20.6),nori=S.put('su2-nori',24,25,24);mat.style.zIndex=1;rice.style.zIndex=4;rlid.style.zIndex=5;nori.style.zIndex=3;steam(77,14);
   const PLs=[22,50,78].map(x=>{const p=S.put('su2-plate',x,84,25);p.style.zIndex=2;return p});
@@ -2747,7 +2747,7 @@ function pizzaArt(){
  const ord=sh(['pep','mush','olive']);
  const ST=['roll','sauce','cheese',...ord,'paddle','open','in','close','fire','out','cut'];
  const icons=[SBI('p-pin'),SBI('p-saucebowl'),SBI('p-cheesebowl'),...ord.map(t=>SBI(TP[t][0])),SBI('p-paddle'),IMG('1f6aa'),SBI('p-cheese'),IMG('1f6aa'),IMG('1f525'),SBI('p-done'),IMG('1f52a')];
- const S=artStage(0,'cook','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
+ const S=artStage(0,'cook','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});ckWall(S);stepBarI(icons,0);const ok=()=>alive(nm);
  let g,base,paddle,door,knob,light,cav;
  (async()=>{await artPre(['p-ball','p-flat','p-sauce','p-cheese','p-done','p-pin','p-saucebowl','p-cheesebowl','p-pep','p-mush','p-olive','p-paddle','bg-oven','o-door','o-knob','spoon','k-knife','bg-counter']);if(!ok())return;
   g=artGrp(S,50,46,56,3);base=gput(g,'p-ball',50,50,60);g.classList.add('pop');
@@ -2781,7 +2781,7 @@ function pizzaArt(){
     const sayP=S1('The pizza is baking.');setTimeout(()=>{base.src=GI('p-done');base.style.width='100%';[...g.children].forEach(c=>{if(c!==base)c.remove()})},1200);if(!await pieTimer(S,51,25,16,2,ok))return
     await sayP;if(!ok())return;ting();knob.classList.remove('on');light.classList.remove('on');cav.classList.remove('hot');await S1('Ding! The pizza is ready!');if(!ok())return}
    else if(t==='out'){await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);
-    await S1('Take out the pizza!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=7;await S.move(g,51,84,44,700);await S.scene('bg-counter',756/1344);if(!ok())return;
+    await S1('Take out the pizza!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=7;await S.move(g,51,84,44,700);await S.scene('bg-counter',756/1344);if(!ok())return;ckWall(S);
     g=artGrp(S,50,47,80,3);base=gput(g,'p-done',50,50,100);g.classList.add('pop')}
    else if(t==='cut'){const kn=await artIn(S,'k-knife',82,80,8,6);await S1('Cut the pizza!');if(!ok())return;await S.tap(kn,true);if(!ok())return;popS();kn.style.opacity=0;
     const cw=document.createElement('div');cw.className='acutw';g.appendChild(cw);const cuts=[0,45,90,135].map(a=>{const c=document.createElement('i');c.className='acut';c.style.rotate=a+'deg';cw.appendChild(c);return c});const h=S.hot(12,26,76,44);let n=0;
@@ -2804,7 +2804,8 @@ const SALT='<svg viewBox="0 0 80 130"><rect x="10" y="40" width="60" height="86"
 const MITT='<svg viewBox="0 0 120 150"><path d="M30 140 V70 Q30 20 64 20 Q96 20 96 66 V140 Z" fill="#e5484d" stroke="#9d2b2f" stroke-width="6" stroke-linejoin="round"/><path d="M30 92 Q6 84 10 60 Q16 44 32 56" fill="#e5484d" stroke="#9d2b2f" stroke-width="6" stroke-linejoin="round"/><rect x="24" y="118" width="78" height="26" rx="8" fill="#fff" stroke="#9d2b2f" stroke-width="5"/><path d="M44 40 l10 10 M64 34 l10 10 M48 66 l10 10 M70 60 l10 10" stroke="#ffd7d8" stroke-width="5" stroke-linecap="round"/></svg>';
 const CKI={circle:0,square:1,heart:2};
 function ckTin(sh){const i=CKI[sh];return `<b class="shx" style="display:block;width:100%;${shopBG('mx-34:'+i)}"></b><svg viewBox="0 0 200 200" style="position:absolute;left:0;top:0;width:100%;height:100%"><path class="ckb" d="${CKD[sh]}" fill="#e6bf86" opacity="0" transform="translate(100 100) scale(.78) translate(-100 -100)"/></svg><b class="shx ckbk" style="position:absolute;left:13%;top:13%;width:74%;opacity:0;transition:opacity 1.2s;${shopBG('mx-34:'+(4+i))}"></b>`}
-function ckWall(S){const w=document.createElement('div');w.className='ckwall';S.as.appendChild(w);const d=(x,y,w2,h,bg)=>{const e=S.div('ckdeco',x,y,w2,h);e.style.background=bg;return e};d(14,9.5,30,12,`url(${GI('bg-oven')}) 2% 12%/330% auto no-repeat`);d(88,9.5,24,11,`url(${GI('bg-oven')}) 100% 15%/400% auto no-repeat`)}
+function ckWallEl(){const w=document.createElement('div');w.className='ckwall';w.innerHTML=`<i class="ckdeco" style="left:14%;top:59%;width:30%;height:75%;background:url(${GI('bg-oven')}) 2% 12%/330% auto no-repeat"></i><i class="ckdeco" style="left:88%;top:59%;width:24%;height:69%;background:url(${GI('bg-oven')}) 100% 15%/400% auto no-repeat"></i>`;return w}
+function ckWall(S,host){const h=host||S.as;h.insertBefore(ckWallEl(),h.firstChild)}
 function cakeArt(){
  RETRY=()=>cakeArt();
  const ST=['flour','egg','butter','salt','choc','mix','pour','open','in','close','fire','out','mitt','take','frost','top','candle','light','blow','cut','p1','p2','p3'];
@@ -2996,7 +2997,7 @@ function cookArt(){
  const panel=(kind,list)=>{const p=document.createElement('div');p.className='apanel '+kind;p.innerHTML=`<div class="ap-in">${list.map(n=>`<img class="ai2" data-n="${n}" src="${GI(n)}" alt="">`).join('')}</div>`;S.as.appendChild(p);requestAnimationFrame(()=>p.classList.add('on'));return p};
  let pan_=null;
  /* cảnh nhìn từ trên xuống: mặt bàn đá */
- const scene=(cls,html)=>{const o=document.createElement('div');o.className='topv '+cls;o.innerHTML=html||'';S.as.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+ const scene=(cls,html)=>{const o=document.createElement('div');o.className='topv '+cls;o.innerHTML=html||'';ckWall(S,o);S.as.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   const add=(n,x,y,w,c='')=>{const e=document.createElement('img');e.src=GI(n);e.className='ai '+c;e.draggable=false;e.alt='';Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});o.appendChild(e);return e};
   const box=(h,x,y,w,c='')=>{const e=document.createElement('div');e.className='ai tsv '+c;e.innerHTML=h;Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});o.appendChild(e);return e};
   const hot=(x,y,w,h)=>{const e=document.createElement('div');e.className='ahot';Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});o.appendChild(e);return e};
@@ -4424,7 +4425,7 @@ function parent(){
  <h3>Giọng Pip hướng dẫn</h3><div class="row"><button class="pb${S.lang==='en'?' sel':''}" data-l="en">English</button></div>
  <h3>Tốc độ đọc</h3><div class="row">${[[.8,'Chậm'],[1,'Vừa'],[1.15,'Nhanh']].map(([r,t])=>`<button class="pb${S.rate===r?' sel':''}" data-r="${r}">${t}</button>`).join('')}</div>
  <h3>Mức Toán (chạm để đổi)</h3><div class="row">${[['count','Đếm'],['compare','So sánh'],['pattern','Quy luật'],['add','Cộng'],['sub','Trừ'],['odd','Khác loại'],['shape','Hình/vị trí'],['clock','Xem giờ']].map(([k,n])=>`<button class="pb${S.lv[k]?' sel':''}" data-m="${k}">${n}: ${S.lv[k]?'Nâng cao':'Cơ bản'}</button>`).join('')}</div>
- <div class="row"><button class="pb" id="test">Nghe thử giọng</button><button class="pb red" id="rs">Xoá tiến độ</button><button class="pb sel" id="cl">Đóng</button></div><div id="rsbox" hidden class="row"><input id="rspw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật mã" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #cdd8e2;width:9em"><button class="pb red" id="rsok">Xoá toàn bộ</button><span id="rsmsg" style="color:#b00020;align-self:center"></span></div><p id="rsmsg2" hidden style="color:#1f7a3a">Đã xoá toàn bộ tiến độ.</p>
+ <div class="row"><button class="pb" id="test">Nghe thử giọng</button><button class="pb red" id="rs">Xoá tiến độ</button><button class="pb sel" id="cl">Đóng</button></div><div id="rsbox" hidden class="row"><input id="rspw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật mã" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #cdd8e2;width:9em"><button class="pb red" id="rsok">Xoá toàn bộ</button><span id="rsmsg" style="color:#b00020;align-self:center"></span></div><p id="rsmsg2" hidden style="color:#1f7a3a">Đã xoá toàn bộ tiến độ.</p><div class="row"><button class="pb" id="rp">Khôi phục máy bay</button></div><div id="rpbox" hidden class="row"><input id="rppw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật mã" style="font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #cdd8e2;width:9em"><button class="pb sel" id="rpok1">Mở lại máy bay thường</button><button class="pb sel" id="rpok2">Mở lại tất cả, cả máy bay hiếm</button><span id="rpmsg" style="color:#b00020;align-self:center"></span></div><p id="rpmsg2" hidden style="color:#1f7a3a"></p>
  <p class="note">Từ tiếng Anh luôn đọc bằng tiếng Anh. Âm phonics do giọng máy đọc nên chỉ gần đúng. Tiến độ lưu trên máy này và trong tài khoản Claude của bạn. Hình minh họa: Twemoji (CC BY 4.0).</p>
  <details><summary>Nguồn ảnh máy bay (Wikimedia Commons)</summary><ul style="font-size:13px;padding-left:18px">${PHOTOS.map(p=>`<li>${esc(p.t)} · ${esc(p.a||'xem trang ảnh')} · ${esc(p.l)} · <a href="${esc(p.u)}" target="_blank" rel="noopener">trang ảnh</a></li>`).join('')}</ul></details>`;
  pw.classList.add('on');
@@ -4434,6 +4435,8 @@ function parent(){
  pp.querySelector('#test').addEventListener('click',()=>say([...ins('hello'),...en('This is a cat. Meow!')]));
  pp.querySelector('#cl').addEventListener('click',()=>{pw.classList.remove('on');home(true)});
  const rs=pp.querySelector('#rs');rs.addEventListener('click',()=>{const box=pp.querySelector('#rsbox');box.hidden=!box.hidden;if(!box.hidden)pp.querySelector('#rspw').focus()});
+ pp.querySelector('#rp').addEventListener('click',()=>{const box=pp.querySelector('#rpbox');box.hidden=!box.hidden;if(!box.hidden)pp.querySelector('#rppw').focus()});
+ [1,2].forEach(m=>pp.querySelector('#rpok'+m).addEventListener('click',()=>{const pw=pp.querySelector('#rppw'),msg=pp.querySelector('#rpmsg');if(pw.value!=='1993'){pw.value='';msg.textContent='Sai mật mã.';return}let n=0;STK.forEach(t=>{if(m===1&&t.r)return;if(!(S.pst[t.id]>0)){S.pst[t.id]=1;n++}});save();msg.textContent='';const o=pp.querySelector('#rpmsg2');o.hidden=false;o.textContent=`Đã mở lại ${n} máy bay. Bé đang có ${Object.keys(S.pst).filter(k=>S.pst[k]>0).length} máy bay.`}));
  pp.querySelector('#rsok').addEventListener('click',()=>{const pw=pp.querySelector('#rspw'),msg=pp.querySelector('#rsmsg');if(pw.value==='1993'){const l=S.lang,r=S.rate;S=blank();S.lang=l;S.rate=r;save();parent();pp.querySelector('#rsmsg2').hidden=false}else{pw.value='';msg.textContent='Sai mật mã.'}});
 }
 
