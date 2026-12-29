@@ -2211,28 +2211,28 @@ function cakeArt(){
   olds.forEach(o=>o.remove());whisk.remove();ting();k++;
   /* chọn khuôn */
   bar();await S1('Choose a cake pan!');if(!ok())return;
-  const tins=['circle','square','heart'].map((sh,i)=>{const e=svgDiv(ckTin(sh),[24,50,76][i],80,22,4);e.dataset.sh=sh;return e});
+  const tins=['circle','square','heart'].map((sh,i)=>{const e=svgDiv(ckTin(sh),[22,50,78][i],80,25,4);e.dataset.sh=sh;return e});
   const ch=await choose(tins.map(e=>({el:e,name:CKSHOT[e.dataset.sh]})));if(!ch)return;const SH=ch.el.dataset.sh;const tin=ch.el;
-  tins.forEach(e=>{if(e!==tin)fade(e,0,300)});await S.move(tin,50,79,34,600);tins.forEach(e=>{if(e!==tin)e.remove()});k++;
+  tins.forEach(e=>{if(e!==tin)fade(e,0,300)});await S.move(tin,50,77,48,600);tins.forEach(e=>{if(e!==tin)e.remove()});k++;
   bar();await S1('Pour it into the pan!');if(!ok())return;await S.tap([bowl,inb],true);if(!ok())return;popS();
-  await Promise.all([S.move(bowl,50,52,46,550),S.move(inb,50,52,34,550)]);[bowl,inb].forEach(e=>{e.style.transition='rotate .4s';e.style.rotate='35deg'});
+  await Promise.all([S.move(bowl,50,46,44,550),S.move(inb,50,46,32,550)]);[bowl,inb].forEach(e=>{e.style.transition='rotate .4s';e.style.rotate='35deg'});
   const tb=tin.querySelector('.ckb');tb.setAttribute('fill','#8a5a3b');tb.style.transition='opacity 1s';await wait(300);tb.style.opacity=1;for(let i=0;i<4;i++){tone([380-i*40],.06,'sine',.06);await wait(200)}
   [bowl,inb].forEach(e=>e.style.rotate='0deg');await Promise.all([S.move(bowl,50,-30,46,500),S.move(inb,50,-30,34,500)]);bowl.remove();inb.remove();k++;
   await S1("Let's bake it!");if(!ok())return;
-  await S.move(tin,50,130,34,500);
+  await S.move(tin,50,130,48,500);
   /* ---- cảnh 2: lò nướng ---- */
   await S.scene('bg-oven',756/1344);if(!ok())return;
   const cav=S.div('aoven',51.06,57.85,58.47,20.9),door=S.put('o-door',50.93,56.92,75.93,'adoor'),knob=S.put('o-knob',69.84,37.2,11.11,'aknob'),light=S.div('aolight',51.06,37.05,4.8,0);
-  const tin2=svgDiv(ckTin(SH),50,86,30,6);const tb2=tin2.querySelector('.ckb');tb2.setAttribute('fill','#8a5a3b');tb2.style.opacity=1;tin2.style.rotate='0deg';
+  const tin2=svgDiv(ckTin(SH),50,84,40,6);const tb2=tin2.querySelector('.ckb');tb2.setAttribute('fill','#8a5a3b');tb2.style.opacity=1;tin2.style.rotate='0deg';
   bar();await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);k++;
-  bar();await S1('Put the cake in the oven!');if(!ok())return;await S.tap(tin2,true);if(!ok())return;popS();tin2.style.zIndex=3;tin2.style.scale='1 .45';await S.move(tin2,51,61,26,700);k++;
+  bar();await S1('Put the cake in the oven!');if(!ok())return;await S.tap(tin2,true);if(!ok())return;popS();tin2.style.zIndex=3;tin2.style.scale='1 .45';await S.move(tin2,51,61,36,700);k++;
   bar();await S1('Close the oven door!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.remove('open');await wait(650);k++;
   bar();await S1('Turn on the oven!');if(!ok())return;await S.tap(knob,true);if(!ok())return;popS();knob.classList.add('on');light.classList.add('on');cav.classList.add('hot');
   {const sp=S1('The cake is baking.');setTimeout(()=>tb2.setAttribute('fill','#6e4026'),1200);if(!await pieTimer(S,51,25,16,2.5,ok))return;await sp;if(!ok())return}
   ting();knob.classList.remove('on');light.classList.remove('on');cav.classList.remove('hot');await S1('Ding! The cake is ready!');if(!ok())return;k++;
   bar();await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);k++;
   bar();const mitt=svgDiv(MITT,80,84,17,8);mitt.style.left='120%';await S.move(mitt,80,84,17,500);await S1('Put on the oven gloves!');if(!ok())return;await S.tap(mitt,true);if(!ok())return;popS();await S.move(mitt,58,60,15,550);boop();k++;
-  bar();await S1('Take out the cake!');if(!ok())return;await S.tap([tin2,mitt],true);if(!ok())return;popS();tin2.style.zIndex=7;await Promise.all([S.move(tin2,50,84,30,650),S.move(mitt,57,83,15,650)]);k++;
+  bar();await S1('Take out the cake!');if(!ok())return;await S.tap([tin2,mitt],true);if(!ok())return;popS();tin2.style.zIndex=7;await Promise.all([S.move(tin2,50,84,40,650),S.move(mitt,60,83,15,650)]);k++;
   await S.scene('bg-counter',756/1344,1.25);if(!ok())return;
   /* ---- cảnh 3: trang trí ---- */
   const plate=S.put('k-plate',50,44,74);plate.style.zIndex=1;
