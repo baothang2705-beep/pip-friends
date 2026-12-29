@@ -1652,15 +1652,17 @@ ${h?`<path d="M-19-22q19-20 38 0v18q-19 9-38 0z" fill="url(#gl)" stroke="${O}" s
 const shSvg=(k,px,sd)=>new Promise(r=>{const A=shArt(),[s,x,y,w,h]=A.SP[k],im=new Image(),cw=Math.ceil(w*px),ch=Math.ceil(h*px);im.onload=()=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,0,0,cw,ch);const o={c,x,y,w,h};if(sd){const q=document.createElement('canvas');q.width=cw>>1;q.height=ch>>1;const g=q.getContext('2d');g.drawImage(c,0,0,q.width,q.height);g.globalCompositeOperation='source-in';g.fillStyle='rgba(8,40,80,.24)';g.fillRect(0,0,q.width,q.height);o.sh=q}r(o)};im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${cw}" height="${ch}">${A.defs}${s}</svg>`)});
 function planeGame(){
  greeted=true;RETRY=()=>planeGame();
- const NQ=9,NB=3,A=shArt();
+ const NQ=12,NB=3,A=shArt();
  /* chọn từ: dùng chung kho từ và nhóm dễ nhầm với trò Đua xe */
  const near=(a,b)=>a.w===b.w||rcSame(a.w)===rcSame(b.w)||RCG.some(g=>g.includes(a.w)&&g.includes(b.w));
  const PLS=rcPools();let old=[];try{old=JSON.parse(localStorage.getItem('pip-plane-last')||'[]')}catch(e){}
- const tgs=[],from=[],TP=sh(PLS.tp);const fresh=L=>{const f=L.filter(i=>!old.includes(i.w)&&!tgs.some(t=>rcSame(t.w)===rcSame(i.w)));return sh(f.length?f:L)[0]};
+ const wid=w=>{for(const t of TOPICS)for(const i of t.items)if(i.w&&rcSame(i.w)===rcSame(w))return i.id;return null};
+ const tgs=[],from=[],TP=sh(PLS.tp);let rl=[];try{rl=JSON.parse(localStorage.getItem('pip-race-last')||'[]')}catch(e){}
+ /* ưu tiên: chưa học bao giờ → chưa gặp gần đây ở trò này và Đua xe → chưa gặp ở trò này → còn lại */
+ const fresh=L=>{const u=L.filter(i=>!tgs.some(t=>rcSame(t.w)===rcSame(i.w))),a=u.filter(i=>!old.includes(i.w)),b=a.filter(i=>!rl.includes(i.w)),n=b.filter(i=>{const id=i.id||wid(i.w);return !id||!S.seen[id]});return sh([n,b,a,u,L].find(x=>x.length))[0]};
  for(let i=0;i<NQ;i++){const L=i%3===0?PLS.shop:TP[(i-1-Math.floor(i/3))%TP.length];from.push(L);tgs.push(fresh(L))}
  try{localStorage.setItem('pip-plane-last',JSON.stringify([...old,...tgs.map(t=>t.w)].slice(-90)))}catch(e){}
  const rounds=sh(tgs.map((tg,n)=>{const o=[tg];for(const i of [...sh(from[n]),...sh(PLS.shop)]){if(o.length>2)break;if(!o.some(x=>near(x,i)))o.push(i)}return {tg,opts:sh(o),miss:0}}));
- const wid=w=>{for(const t of TOPICS)for(const i of t.items)if(i.w&&rcSame(i.w)===rcSame(w))return i.id;return null};
  const svgOf=(b,vb='-94 -100 188 188')=>`<svg viewBox="${vb}">${b}</svg>`,COINI=svgOf(A.SP.coin[0],'-24 -24 48 50');
  let kind=0;try{kind=Math.max(0,Math.min(3,+localStorage.getItem('pip-plane-kind')||0))}catch(e){}
  const nm=screen('plane',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${A.defs}</svg><div class="top"><button class="ib xb" id="bHome" aria-label="Thoát">${XI}</button><div class="rcc" id="shc" style="visibility:hidden" aria-label="Số xu">${COINI}<b id="rcn">0</b></div></div><button class="rcq" id="rcq" aria-label="Nghe lại"><i>${SPK}</i><span class="bubble"></span></button><div class="shw" id="shw"><canvas id="shv"></canvas><div class="shp" id="shp"><div class="big on" id="shb">${svgOf(A.PL[kind][1])}</div><div class="row">${A.PL.map((p,i)=>`<button data-p="${i}" class="${i===kind?'on':''}" aria-label="${p[0]}">${svgOf(p[1])}</button>`).join('')}</div><button class="go" id="shg" aria-label="Bay"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div></div>`);
@@ -1678,7 +1680,7 @@ function planeGame(){
  const slot=i=>W/2+(i-1)*gap();
  const go=m=>{mode=m;mt=0};
  async function ask(){const my=++asked,r=rounds[k],t=r.tg.q;heard=false;inp=-99;idleT=0;showQ(true);await say(en(t),t);if(!alive(nm)||my!==asked)return;heard=true;idleT=0}
- function startSeg(){go('run');segT=0;const n=k<NQ-NB?2:1;waves=[];const f=sh([0,1,2]);for(let i=0;i<n;i++)waves.push({t:.4+i*3.6,k:f[i]});waves.push({t:2.2,k:'c'});
+ function startSeg(){go('run');segT=0;const n=k?1:2;waves=[];const f=sh([0,1,2]);for(let i=0;i<n;i++)waves.push({t:.1+i*3.4,k:f[i]});if(k%2===0)waves.push({t:1.2,k:'c'});
   const r=rounds[k];if(r){prefA([r.tg.q,'en']);prefA([r.tg.a,'en'])}}
  function wave(w){const m=Math.min(gap(),150*K);
   if(w==='c'){const x=W/2+(Math.random()<.5?-1:1)*gap();for(let i=0;i<5;i++)drops.push({x,y:-30*K-i*54*K,vy:120*K,vx:0,free:1});return}
@@ -1762,8 +1764,8 @@ function planeGame(){
   if(deckY<H+20*K&&mode!=='pick'){if(mode==='take'&&mt>90)deckY+=(60+Math.min(1,mt-90)*420)*K*dt;else if(mode!=='take')deckY+=480*K*dt}
   if(mode==='take'){if(mt>90){const a=mt-90;if(a<1.4)ty=py=H*.66-0+(deckTake-H*.66)*Math.max(0,1-a/1.2)**2,px=tx=W/2;if(Math.random()<dt*24&&a<.9)smk(px,py+92*K,1,.7);if(a>=1.5)startSeg()}}
   else if(mode==='run'){segT+=dt;while(waves.length&&waves[0].t>=0&&waves.some(w=>w.t<=segT)){const i=waves.findIndex(w=>w.t<=segT);wave(waves[i].k);waves.splice(i,1)}
-   const busy=drones.some(d=>d.y<H*.75)||drops.some(d=>d.free&&d.y<H*.7);if(!waves.length&&(!busy||segT>10.5)&&segT>5){drones.forEach(d=>d.fast=1);k<NQ-NB?trio():bossIn()}}
-  else if(mode==='boom'){if(mt>2.3){if(k===NQ-NB)wing=wing||.01;startSeg()}}
+   const busy=drones.some(d=>d.y<H*.5)||drops.some(d=>d.free&&d.y<H*.6);if(!waves.length&&(!busy||segT>(k?6:9))&&segT>2.6){drones.forEach(d=>d.fast=1);k<NQ-NB?trio():bossIn()}}
+  else if(mode==='boom'){if(mt>2){if(k>=6)wing=wing||.01;startSeg()}}
   else if(mode==='die'){if(bosses&&!bosses.gone){if(Math.random()<dt*9){const x=bosses.x+(Math.random()-.5)*340*K,y=bosses.y+(Math.random()-.5)*150*K;poof(x,y,.5,4,['dk','dr']);tone([140],.05,'sawtooth',.06)}if(mt>1.7){bosses.gone=1;poof(bosses.x,bosses.y,2.1,34,['dk','dr','dw']);smk(bosses.x,bosses.y,18,1.6);spill(bosses.x,bosses.y,20);drops.push({ch:1,x:bosses.x,y:bosses.y,vx:0,vy:46*K});popS();tone([120,90,60],.14,'sawtooth',.12)}}else if(mt>4.6){go('fin');tx=px;ty=py}}
   else if(mode==='fin'){tx=W/2;ty=Math.min(H*.3,300*K);if(mt>1.3)finish()}
   if((mode==='ask'||mode==='boss')&&heard){idleT+=dt;if(idleT>7){idleT=0;ask()}}
