@@ -1445,17 +1445,33 @@ const RCSP={
 /* tên trong siêu thị → từ đọc (đúng số nhiều với hình) */
 const RCW={apple:'apples',banana:'bananas',carrot:'carrots',tomato:'tomatoes'};
 /* các nhóm dễ nhầm: không đặt chung một câu */
-const RCG=['juice,milk,water,honey,yogurt,shampoo,soap,ice cream,glue,paints','cheese,butter,bread,cookies,donut,cereal,noodles,rice,chicken,chocolate','orange,peach,lemon,apples,tomatoes,strawberries,cherries,onion,potato,pear','broccoli,cucumber,corn,carrots,bananas','towel,tissues,toilet paper,sponge','toothbrush,toothpaste','pencil,crayons,pencil case,ruler,sharpener,eraser,notebook,compass,paper clip,scissors','T-shirt,jacket,dress,shorts','cap,hat','sneakers,sandals,socks','sunglasses,magnifying glass,watch','kite,pinwheel,paper plane,balloons,ball','teddy bear,doll,duck','car,train,blocks,drum','light bulb,battery'].map(x=>x.split(','));
+const RCG=['juice,milk,water,honey,yogurt,shampoo,soap,ice cream,glue,paints','cheese,butter,bread,cookies,donut,cereal,noodles,rice,chicken,chocolate','orange,peach,lemon,apples,tomatoes,strawberries,cherries,onion,potato,pear','broccoli,cucumber,corn,carrots,bananas','towel,tissues,toilet paper,sponge','toothbrush,toothpaste','pencil,crayons,pencil case,ruler,sharpener,eraser,notebook,compass,paper clip,scissors','T-shirt,jacket,dress,shorts','cap,hat','sneakers,sandals,socks','sunglasses,magnifying glass,watch','kite,pinwheel,paper plane,balloons,ball','teddy bear,doll,duck','car,train,blocks,drum','light bulb,battery',
+ 'bag,backpack','crayon,crayons,paint','shirt,T-shirt,jacket,dress','shoes,sneakers,boots,sandals,socks','glasses,sunglasses','pants,shorts','gloves,scarf','plane,paper plane,helicopter,rocket','car,taxi,bus,truck,fire truck,ambulance,tractor,train','bike,motorbike,scooter','mommy,sister,grandma,baby','daddy,brother,grandpa,baby','sleepy,tired,sick,sad','happy,surprised','scared,surprised,angry','leg,foot,hand,finger','mouth,tongue,tooth','square,rectangle','red,pink,orange,brown','black,gray','blue,purple','cloudy,rainy,stormy,snowy','sunny,hot','cold,snowy,snow','run,walk,dance','swim,climb','whale,dolphin,shark,fish','bird,duck,chick,penguin,owl','cat,tiger,lion,fox','dog,bear,panda,koala,mouse','horse,zebra,camel,giraffe','frog,turtle,snake,dinosaur','bee,ladybug,butterfly,snail','hamburger,bread,pizza','cake,donut,cookies','guitar,piano,violin','octopus,crab'].map(x=>x.split(','));
+/* thêm từ có hình rõ: mã hình:từ (dùng câu "Where is the ...?") */
+const RCX=['1f430:rabbit,1f993:zebra,1f433:whale,1f43c:panda,1f422:turtle,1f98b:butterfly,1f41d:bee,1f992:giraffe,1f425:chick,1f996:dinosaur,1f419:octopus,1f98a:fox,1f41e:ladybug,1f42c:dolphin,1f438:frog,1f42f:tiger,1f43b:bear,1f40d:snake,1f427:penguin,1f980:crab,1f42d:mouse,1f428:koala,1f989:owl,1f40c:snail,1f988:shark,1f42a:camel,1f99b:hippo','1f3e0:house,1f6cf:bed,1f6aa:door,1f4e6:box,1f381:gift,1f944:spoon,1f333:tree,1f511:key,1f4f1:phone,1f451:crown,1f3b8:guitar,1f3b9:piano,1f33b:sunflower','1f354:hamburger,1f355:pizza,1f36d:lollipop,1f35f:fries,1f344:mushroom,1f370:cake','1f69c:tractor,1f695:taxi,1f6f4:scooter,1f68c:bus,1f681:helicopter,1f680:rocket,26f5:boat,1f692:fire truck,1f6b2:bike'].map(g=>g.split(',').map(x=>{const [e,w]=x.split(':');return w==='fries'?{e,w,q:'Where are the fries?',a:'These are fries.'}:{e,w,q:'Where is the '+w+'?',a:'This is '+(/^[aeiou]/.test(w)?'an ':'a ')+w+'.'}}));
+const RCNO=new Set('uncle,aunt,silly,excited,foggy,windy,hot,arm,family,friend,teacher,paint,crayon,bag,jump,sing,draw,throw,slide'.split(','));
+const rcSame=w=>w.toLowerCase().replace(/(oes|ies|s)$/,m=>m==='oes'?'o':m==='ies'?'y':'');
+/* các nhóm từ cho một lượt đua: tranh vẽ siêu thị, chủ đề trong app, nhóm thêm */
+function rcPools(){const seen=new Set();const uniq=L=>L.filter(i=>{const k=rcSame(i.w);if(seen.has(k))return false;seen.add(k);return true});
+ const shop=uniq(SHOPI.map(([k,n])=>{const w=RCW[n]||n;return {k,w,q:'Find the '+w+'!',a:cap(w)+'!'}}).filter(i=>!RCSKIP.has(i.w)));
+ const tp=TOPICS.filter(t=>!t.abs&&t.id!=='day').map(t=>t.items.filter(i=>!i.e2&&!RCNO.has(i.w)&&(t.id==='colors'||t.id==='shapes'||!seen.has(rcSame(i.w)))).map(i=>({w:i.w,q:i.q,a:i.s||cap(i.w)+'!',e:i.e,it:i,id:i.id})));
+ tp.forEach(L=>L.forEach(i=>seen.add(rcSame(i.w))));
+ return {shop,tp:[...tp,...RCX.map(uniq)].filter(L=>L.length>3)}}
 const RCSKIP=new Set(['battery','compass','paper clip','sharpener','cereal','tissues']);
 const rcSvg=(k,px)=>new Promise(r=>{const [s,x,y,w,h]=RCSP[k];const im=new Image();const cw=Math.ceil(w*px),ch=Math.ceil(h*px);im.onload=()=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,0,0,cw,ch);r({c,x,y,w,h})};im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${cw}" height="${ch}">${RCDEF}${s}</svg>`)});
+/* hình chủ đề (svg emoji, màu, khối) → canvas 320px */
+const rcEm=async o=>{let t='';try{t=o.e?await (await fetch('e/'+o.e+'.svg')).text():pic(o.it)}catch(e){}const i0=t.indexOf('<svg');if(i0<0)return rcImg('e/'+o.e+'.svg');t=t.slice(i0);const tag=t.slice(0,t.indexOf('>'));let n=tag.replace(/\s(width|height|class|style)="[^"]*"/g,'').replace('<svg','<svg width="320" height="320"');if(!/xmlns=/.test(n))n=n.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');const im=await rcImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(n+t.slice(tag.length)));if(!im)return null;const c=document.createElement('canvas');c.width=c.height=320;c.getContext('2d').drawImage(im,20,20,280,280);return c};
 const rcImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 function raceGame(){
  greeted=true;RETRY=()=>raceGame();
- const NQ=6,ZC=1.33,HOLD=1.8,L=2/3;
- const items=SHOPI.map(([k,n])=>({k,w:RCW[n]||n})).filter(i=>!RCSKIP.has(i.w)&&!(i.k.startsWith('mx-')&&/^(bread|milk)$/.test(i.w)));
- const near=(a,b)=>a.w===b.w||RCG.some(g=>g.includes(a.w)&&g.includes(b.w));
- const wid=w=>{for(const t of TOPICS)for(const i of t.items)if(i.w&&(i.w.toLowerCase()===w.toLowerCase()||i.w.toLowerCase()+'s'===w.toLowerCase()))return i.id;return null};
- const tgs=sh(items).slice(0,NQ);const rounds=tgs.map(tg=>{const o=[tg];for(const i of sh(items)){if(o.length>2)break;if(!o.some(x=>near(x,i)))o.push(i)}return {tg,opts:sh(o),miss:0}});
+ const NQ=9,ZC=1.33,HOLD=1.8,L=2/3;
+ const near=(a,b)=>a.w===b.w||rcSame(a.w)===rcSame(b.w)||RCG.some(g=>g.includes(a.w)&&g.includes(b.w));
+ const PL=rcPools();let old=[];try{old=JSON.parse(localStorage.getItem('pip-race-last')||'[]')}catch(e){}
+ const fresh=L=>{const f=L.filter(i=>!old.includes(i.w)&&!tgs.some(t=>rcSame(t.w)===rcSame(i.w)));return sh(f.length?f:L)[0]};
+ const tgs=[],from=[];const TP=sh(PL.tp);for(let i=0;i<NQ;i++){const L=i%3===0?PL.shop:TP[(i-1-Math.floor(i/3))%TP.length];from.push(L);tgs.push(fresh(L))}
+ try{localStorage.setItem('pip-race-last',JSON.stringify([...old,...tgs.map(t=>t.w)].slice(-90)))}catch(e){}
+ const rounds=sh(tgs.map((tg,n)=>{const o=[tg];for(const i of [...sh(from[n]),...sh(PL.shop)]){if(o.length>2)break;if(!o.some(x=>near(x,i)))o.push(i)}return {tg,opts:sh(o),miss:0}}));
+ const wid=w=>{for(const t of TOPICS)for(const i of t.items)if(i.w&&rcSame(i.w)===rcSame(w))return i.id;return null};
  const COINI=`<svg viewBox="-40 -42 82 84">${RCDEF}${RCCOIN}</svg>`;
  const nm=screen('race',`<div class="top"><button class="ib xb" id="bHome" aria-label="Thoát">${XI}</button><div class="rcc" aria-label="Số xu">${COINI}<b id="rcn">0</b></div></div><button class="rcq" id="rcq" aria-label="Nghe lại"><i>${SPK}</i><span class="bubble"></span></button><div class="rcw" id="rcw"><canvas id="rcv"></canvas></div>`);
  bindTop(exitTo);const box=$('#rcw'),cv=$('#rcv'),c=cv.getContext('2d'),qb=$('#rcq'),cn=$('#rcn');
@@ -1473,10 +1489,10 @@ function raceGame(){
  let mode='wait',v=0,vt=0,dist=0,objs=[],lane=0,u=0,rot=0,lift=0,shake2=0,coins=0,k=0,okN=0,cr=null,inp=0,heard=false,idleT=0,parts=[],flys=[],last=performance.now(),T=0,lights=0,asked=0,done=false,boostT=0;
  const riv=[{s:'pig',u:-L,l:-L,z:1.36,tz:1.36,back:0},{s:'bear',u:L,l:L,z:1.36,tz:1.36,back:0}];
  const add=(t,u,z,o)=>{const x={t,u,z,...o};objs.push(x);return x};
- function segment(z0){let z=z0;const Ls=sh([-L,0,L]);for(let g=0;g<3;g++){const cl=Ls[g];for(let i=0;i<5;i++)add('coin',cl,z+i*.85);const oth=sh([-L,0,L].filter(x=>x!==cl));add('cone',oth[0],z+1.7);if(k>1&&Math.random()<.6)add('cone',oth[1],z+3.2);z+=6.6}
-  const r=rounds[k];cr={z:z+3,r,gone:-1};r.opts.forEach((it,i)=>add('crate',(i-1)*L,cr.z,{it,i,cv:it.cv,pic:it.pic}));prefA(['Find the '+r.tg.w+'!','en']);prefA([cap(r.tg.w)+'!','en'])}
+ function segment(z0){let z=z0;const Ls=sh([-L,0,L]);for(let g=0;g<2;g++){const cl=Ls[g];for(let i=0;i<5;i++)add('coin',cl,z+i*.85);const oth=sh([-L,0,L].filter(x=>x!==cl));add('cone',oth[0],z+1.7);if(k>1&&Math.random()<.6)add('cone',oth[1],z+3.2);z+=6.6}
+  const r=rounds[k];cr={z:z+3,r,gone:-1};r.opts.forEach((it,i)=>add('crate',(i-1)*L,cr.z,{it,i,cv:it.cv,pic:it.pic}));prefA([r.tg.q,'en']);prefA([r.tg.a,'en'])}
  const showQ=b=>qb.classList.toggle('on',b);
- async function ask(){const my=++asked,t='Find the '+cr.r.tg.w+'!';heard=false;inp=0;idleT=0;showQ(true);await say(en(t),t);if(!alive(nm)||my!==asked)return;heard=true}
+ async function ask(){const my=++asked,t=cr.r.tg.q;heard=false;inp=0;idleT=0;showQ(true);await say(en(t),t);if(!alive(nm)||my!==asked)return;heard=true}
  function input(){if(mode==='ask')inp=T}
  function steer(d){const n=Math.max(-1,Math.min(1,lane+d));if(n!==lane){lane=n;tone([420,560],.05,'sine',.07)}input()}
  let ax=0,ay=0,mv=false,dn=false;
@@ -1485,17 +1501,17 @@ function raceGame(){
  const up=e=>{if(!dn)return;dn=false;if(mv||e.type==='pointercancel')return;const r=box.getBoundingClientRect(),x=e.clientX-r.left,z=mode==='ask'&&cr?cr.z:ZC;const n=Math.max(-1,Math.min(1,Math.round((x-W/2)/(HW/z)/L)));if(n!==lane){lane=n;tone([420,560],.05,'sine',.07)}input()};
  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
  qb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(mode==='ask'&&heard)ask()});
- function hit(){const r=cr.r,ch=objs.find(o=>o.t==='crate'&&o.i===lane+1),ok=ch.it===r.tg,id=wid(r.tg.w);
+ function hit(){const r=cr.r,ch=objs.find(o=>o.t==='crate'&&o.i===lane+1),ok=ch.it===r.tg,id=r.tg.id||wid(r.tg.w);
   if(ok){mode='boost';boostT=0;asked++;showQ(false);ting();popS();objs.splice(objs.indexOf(ch),1);const p=P(ch.u,ch.z);parts.push({s:'boom',x:p[0],y:p[1]-90*p[2],k:p[2],t:0,d:.45});
    for(let i=0;i<14;i++){const a=-Math.PI*(Math.random()*1.1-.05),q=(260+Math.random()*320)*K;parts.push({s:'plank',x:p[0],y:p[1]-80*p[2],vx:Math.cos(a)*q,vy:Math.sin(a)*q,g:900*K,r:Math.random()*6,vr:(Math.random()-.5)*14,k:p[2],t:0,d:.9})}
    parts.push({im:ch.pic,x:p[0],y:p[1]-100*p[2],vx:0,vy:-120*K,w:120*p[2],t:0,d:1.3});
    if(!r.miss){okN++;stat('race',1);if(id)wstat(id,1)}else{GS.q++;GS.miss=false}if(id)S.seen[id]=1;save();
-   for(let i=0;i<6;i++)add('coin',lane*L,3.4+i*1.15);
-   if(okN>=2&&!riv[0].back){riv[0].back=1}else if(okN>=4&&!riv[1].back){riv[1].back=1}
-   k++;cr=null;const w=cap(r.tg.w)+'!';say(en(w),w);
-   if(k<NQ)segment(15);else{objs.push({t:'arch',u:0,z:17})}
+   for(let i=0;i<6;i++)add('coin',lane*L,3.2+i*.95);
+   if(okN>=3&&!riv[0].back){riv[0].back=1}else if(okN>=6&&!riv[1].back){riv[1].back=1}
+   k++;cr=null;const w=r.tg.a;say(en(w),w);
+   if(k<NQ)segment(12);else{objs.push({t:'arch',u:0,z:17})}
   }else{mode='back';boop();shake2=1;v=-3.2;if(inp&&!r.miss){r.miss=1;stat('race',0);if(id)wstat(id,0)}}}
- async function finish(){if(done)return;done=true;mode='end';vt=0;showQ(false);const rk=okN>=4?1:okN>=2?2:3;const st=Math.min(6,Math.floor(coins/20));
+ async function finish(){if(done)return;done=true;mode='end';vt=0;showQ(false);const rk=okN>=6?1:okN>=3?2:3;const st=Math.min(6,Math.floor(coins/20));
   const pod=document.createElement('div');pod.className='rcpod';const pl=rk===1?['pug','pig','teddy']:rk===2?['pig','pug','teddy']:['pig','teddy','pug'];
   const col=(x,y,w,h,f,n)=>`<g stroke="${RCO}" stroke-width="5" stroke-linejoin="round"><path d="M${x} ${y}l14-20h${w-28}l14 20z" fill="#fff4d6"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/></g><text x="${x+w/2}" y="${y+h/2+20}" font-family="'Baloo 2',sans-serif" font-size="58" font-weight="800" text-anchor="middle" fill="#fff" stroke="${RCO}" stroke-width="4" paint-order="stroke">${n}</text>`;
   const im=(n,x,y,w)=>`<image class="rcj" href="${GI(n)}" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`;
@@ -1533,13 +1549,13 @@ function raceGame(){
   for(const p of parts){const f=p.t/p.d;c.globalAlpha=Math.max(0,f>.6?(1-f)/.4:1);if(p.im)c.drawImage(...p.im,p.x-p.w/2,p.y-p.w/2,p.w,p.w);else spr(p.s,p.x,p.y,p.s==='boom'?p.k*(.5+f*.8):p.k,p.r)}
   c.globalAlpha=1;for(const f of flys){const e=f.t*f.t*(3-2*f.t);spr('coin',f.x+(f.tx-f.x)*e,f.y+(f.ty-f.y)*e,f.k*(1-e*.55))}}
  function step(dt){T+=dt;
-  if(mode==='run'){vt=4.3;if(cr&&cr.z<9){mode='ask';ask()}}
-  else if(mode==='ask'){const go=heard&&((inp&&T-inp>.55)||idleT>9);vt=go?3.4:Math.max(0,Math.min(3,(cr.z-HOLD)*1.3));if(cr.z<HOLD+.15&&!go)v=Math.min(v,vt+.05);
-   if(heard&&!inp){const a=idleT;idleT+=dt;if(a<5&&idleT>=5){const t='Find the '+cr.r.tg.w+'!';say(en(t),t)}}
+  if(mode==='run'){vt=3.2;if(cr&&cr.z<9){mode='ask';ask()}}
+  else if(mode==='ask'){const go=heard&&((inp&&T-inp>.55)||idleT>9);vt=go?2.8:Math.max(0,Math.min(2.6,(cr.z-HOLD)*1.3));if(cr.z<HOLD+.15&&!go)v=Math.min(v,vt+.05);
+   if(heard&&!inp){const a=idleT;idleT+=dt;if(a<5&&idleT>=5){const t=cr.r.tg.q;say(en(t),t)}}
    if(cr.z<=1.66&&Math.abs(u-lane*L)<.2)hit();else if(cr.z<=1.66){v=0}}
   else if(mode==='back'){vt=0;if(cr.z>=HOLD||v>-.15){v=0;mode='ask';ask()}}
-  else if(mode==='boost'){boostT+=dt;vt=7;lift=Math.max(0,Math.sin(Math.min(1,boostT/1)*Math.PI))*46;if(boostT>1.7){mode=k<NQ?'run':'fin';lift=0}}
-  else if(mode==='fin'){vt=5}
+  else if(mode==='boost'){boostT+=dt;vt=5;lift=Math.max(0,Math.sin(Math.min(1,boostT/1)*Math.PI))*46;if(boostT>1.7){mode=k<NQ?'run':'fin';lift=0}}
+  else if(mode==='fin'){vt=3.8}
   v+=(vt-v)*Math.min(1,dt*(mode==='back'?2.2:mode==='ask'?6:3));
   const dz=v*dt;dist=Math.max(0,dist+dz);
   if(cr)cr.z-=dz;
@@ -1551,15 +1567,16 @@ function raceGame(){
    if(o.z<.6)objs.splice(i,1)}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>=p.d){parts.splice(i,1);continue}p.x+=(p.vx||0)*dt;p.vy=(p.vy||0)+(p.g||0)*dt;p.y+=p.vy*dt;p.r=(p.r||0)+(p.vr||0)*dt}
   for(let i=flys.length-1;i>=0;i--){const f=flys[i];f.t+=dt*2.4;if(f.t>=1){flys.splice(i,1);cn.textContent=coins;cn.parentElement.classList.remove('jump');void cn.offsetWidth;cn.parentElement.classList.add('jump')}}
-  if(mode!=='wait'&&mode!=='end')riv.forEach((r,i)=>{if(r.back){if(r.z>0){r.z-=dt*4.2;if(r.z<4&&r.z>.6&&Math.abs(r.l-tu)<.1)r.l=tu===0?(i?L:-L):0}}
+  if(mode!=='wait'&&mode!=='end')riv.forEach((r,i)=>{if(r.back){if(r.z>0){r.z-=dt*3.2;if(r.z<4&&r.z>.6&&Math.abs(r.l-tu)<.1)r.l=tu===0?(i?L:-L):0}}
     else{const far=cr&&cr.z<16||mode==='fin';const tz=far?15:4.2+i*1.7+Math.sin(T*.6+i)*.5;r.z+=(tz-r.z)*Math.min(1,dt*(far?1.6:.9));if(r.z<2.2&&Math.abs(r.l-tu)<.1)r.l=i?L:-L;else if(Math.random()<dt*.25&&r.z>3)r.l=[-L,0,L][Math.random()*3|0]}
     r.u+=(r.l-r.u)*Math.min(1,dt*3.5)})}
  function frame(now){if(!alive(nm)||done&&mode==='gone')return;const dt=Math.min(.05,(now-last)/1000);last=now;size();step(dt);if(alive(nm))draw();requestAnimationFrame(frame)}
- window.__race=()=>({mode,k,lane,coins,z:cr&&cr.z,okN,heard,objs:objs.map(o=>[o.t,Math.round(o.u/L),o.z]),want:cr&&cr.r.opts.indexOf(cr.r.tg)-1,opts:cr&&cr.r.opts.map(o=>o.w),tg:cr&&cr.r.tg.w});
- (async()=>{size();const px=Math.min(2.4,K*dpr*1.05);const ks=Object.keys(RCSP);const keys=[...new Set(rounds.flatMap(r=>r.opts.map(o=>o.k.split(':')[0])))];
+ window.__racePools=rcPools;window.__race=()=>({mode,k,lane,coins,z:cr&&cr.z,okN,heard,objs:objs.map(o=>[o.t,Math.round(o.u/L),o.z]),want:cr&&cr.r.opts.indexOf(cr.r.tg)-1,opts:cr&&cr.r.opts.map(o=>o.w),tg:cr&&cr.r.tg.w});
+ (async()=>{size();const px=Math.min(2.4,K*dpr*1.05);const ks=Object.keys(RCSP);const keys=[...new Set(rounds.flatMap(r=>r.opts.map(o=>o.k?o.k.split(':')[0]:'')).filter(Boolean))];
   const [sp,ims]=await Promise.all([Promise.all(ks.map(s=>rcSvg(s,s==='arch'?px*.7:px))),Promise.all(keys.map(f=>rcImg(GI(f))))]);if(!alive(nm))return;
   SP={};ks.forEach((s,i)=>SP[s]=sp[i]);const IM={};keys.forEach((f,i)=>IM[f]=ims[i]);
-  const mk=it=>{if(it.cv)return;const [f,i]=it.k.split(':'),im=IM[f],a=SP.crate,cc=document.createElement('canvas');cc.width=a.c.width;cc.height=a.c.height;const g=cc.getContext('2d');g.drawImage(a.c,0,0);const q=cc.width/a.w;if(im){if(i!==undefined)it.pic=[im,(i%4)*im.width/4,Math.floor(i/4)*im.height/3,im.width/4,im.height/3];else{const m=Math.max(im.width,im.height);const sq=document.createElement('canvas');sq.width=sq.height=Math.min(320,m);const f2=sq.width/m;sq.getContext('2d').drawImage(im,(sq.width-im.width*f2)/2,(sq.height-im.height*f2)/2,im.width*f2,im.height*f2);it.pic=[sq,0,0,sq.width,sq.height]}g.drawImage(...it.pic,(-62-a.x)*q,(-160-a.y)*q,124*q,124*q)}it.cv={c:cc,x:a.x,y:a.y,w:a.w,h:a.h}};
+  const EM=new Map();await Promise.all(rounds.flatMap(r=>r.opts).filter(o=>!o.k).map(async o=>EM.set(o,await rcEm(o))));if(!alive(nm))return;
+  const mk=it=>{if(it.cv)return;const [f,i]=(it.k||'').split(':'),im=it.k?IM[f]:EM.get(it),a=SP.crate,cc=document.createElement('canvas');cc.width=a.c.width;cc.height=a.c.height;const g=cc.getContext('2d');g.drawImage(a.c,0,0);const q=cc.width/a.w;if(im){if(i!==undefined)it.pic=[im,(i%4)*im.width/4,Math.floor(i/4)*im.height/3,im.width/4,im.height/3];else{const m=Math.max(im.width,im.height);const sq=document.createElement('canvas');sq.width=sq.height=Math.min(320,m);const f2=sq.width/m;sq.getContext('2d').drawImage(im,(sq.width-im.width*f2)/2,(sq.height-im.height*f2)/2,im.width*f2,im.height*f2);it.pic=[sq,0,0,sq.width,sq.height]}g.drawImage(...it.pic,(-62-a.x)*q,(-160-a.y)*q,124*q,124*q)}it.cv={c:cc,x:a.x,y:a.y,w:a.w,h:a.h}};
   rounds.forEach(r=>r.opts.forEach(mk));
   add('line',0,1.62);add('light',0,3.1);segment(8.5);
   last=performance.now();requestAnimationFrame(frame);
