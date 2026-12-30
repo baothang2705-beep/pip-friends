@@ -677,25 +677,25 @@ body[data-scr=home]:has(.gh){background:radial-gradient(120% 420px at 50% 0,#ffe
 /*G3CSS*/body[data-scr=balloon]{background:#3a1478}body[data-scr=run]{background:#ff9a55}body[data-scr=soccer]{background:#0a1f58}
 .g3w{position:fixed;inset:0;z-index:0;height:max(100%,100lvh);bottom:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}.g3w canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .25s;touch-action:none}.g3w.on canvas{opacity:1}
 body[data-scr=balloon] .top,body[data-scr=run] .top,body[data-scr=soccer] .top{position:relative;z-index:4;justify-content:space-between}
-body[data-scr=balloon] .rcq .bubble,body[data-scr=run] .rcq .bubble,body[data-scr=soccer] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:nowrap}
+body[data-scr=balloon] .rcq .bubble,body[data-scr=run] .rcq .bubble,body[data-scr=soccer] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}
 .g3go{position:absolute;left:50%;bottom:max(7.5%,calc(env(safe-area-inset-bottom) + 20px));translate:-50% 0;width:min(180px,44vw);height:76px;border-radius:40px;border:4px solid #4a2a18;background:linear-gradient(#c4f58c,#4fc24a 50%,#1f8436);box-shadow:0 8px 0 #0005;display:none;place-items:center;animation:g3p 1.2s ease-in-out infinite}.g3go svg{width:46px;height:46px}.g3w.on .g3go{display:grid}.g3w.g3on .g3go{display:none}@keyframes g3p{50%{scale:1.05}}
 .g3end{position:absolute;left:0;right:0;bottom:max(6%,calc(env(safe-area-inset-bottom) + 16px));z-index:3;display:flex;justify-content:center;animation:rcp .5s .5s ease-out both}
 .gh-bal{background:url(g/bal-card.webp) 50% 50%/cover}.gh-run{background:url(g/run-card.webp) 50% 50%/cover}.gh-soc{background:url(g/soc-card.webp) 50% 50%/cover}
 .gh-bal:after,.gh-run:after,.gh-soc:after{background:linear-gradient(180deg,#0000 55%,#0005)}/*G3CSSEND*/
 /*VNCSS*/body[data-scr=vn-tub]{background:#22b9c0}body[data-scr=vn-room]{background:#ffd23a}body[data-scr=vn-wash]{background:#b48cf5}body[data-scr=vn-dish]{background:#8fd63a}body[data-scr=vn-bed]{background:#1f3a9e}body[data-scr=vn-shop]{background:#ff7d6a}
 body[data-scr^=vn-] .top{position:relative;z-index:4;justify-content:space-between}
-body[data-scr^=vn-] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 min(22px,5.2vw) "Baloo 2";color:#1d2759;white-space:nowrap}/*VNCSSEND*/
+body[data-scr^=vn-] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 min(22px,5.2vw) "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}/*VNCSSEND*/
 /*RKCSS*/body[data-scr=resto]{background:#fff0dc}body[data-scr=resto] .top{position:relative;z-index:4;justify-content:space-between}
-body[data-scr=resto] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:nowrap}/*RKCSSEND*/
+body[data-scr=resto] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}/*RKCSSEND*/
 /*RCCSS*/body[data-scr=race]{background:#5cb63c}
 .rcw{position:fixed;inset:0;z-index:0;height:max(100%,100lvh);bottom:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#8fd3ff}.rcw canvas{width:100%;height:100%;display:block}
 body[data-scr=race] .top{position:relative;z-index:4;justify-content:space-between}
 .rcc{display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:5px 16px 5px 8px;font:800 24px "Baloo 2";color:#1d2759;box-shadow:0 3px 0 #0002}.rcc svg{width:34px;height:34px;display:block}.rcc b{min-width:28px;text-align:center;line-height:1}
 .rcc.jump{animation:rcj .25s}@keyframes rcj{50%{scale:1.12}}
-.rcq{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 76px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:34px;padding:7px 22px 7px 8px;box-shadow:0 3px 0 #0002;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.rcq{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 76px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:34px;padding:7px 22px 7px 8px;box-shadow:0 3px 0 #0002;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:90vw}
 .rcq.on{opacity:1;pointer-events:auto}.rcq.ns{padding-left:22px;pointer-events:none}.rcq.ns i{display:none}
 .rcq i{width:46px;height:46px;border-radius:50%;background:#e4f0ff;display:grid;place-items:center;flex:none}.rcq i svg{width:30px;height:30px}
-body[data-scr=race] .rcq .bubble{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:nowrap}.rcq .bubble:after{display:none}
+body[data-scr=race] .rcq .bubble{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}.rcq .bubble:after{display:none}
 .rcpod{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-top:16vh;animation:rcp .5s ease-out both}@keyframes rcp{from{translate:0 40%;opacity:0}}
 .rcpod>svg{width:min(94vw,560px,66vh);height:auto;overflow:visible}.rcj{animation:rch .6s ease-in-out infinite alternate}@keyframes rch{to{transform:translateY(-10px)}}
 .rcs{display:flex;align-items:center;gap:14px;background:#fff;border-radius:40px;padding:8px 22px;font:800 30px "Baloo 2";color:#1d2759;box-shadow:0 4px 0 #0002}.rcs span{display:flex;align-items:center;gap:8px}.rcs svg{width:42px;height:42px}.rcs em{font-style:normal;color:#ff8a1f}
@@ -704,7 +704,7 @@ body[data-scr=race] .rcq .bubble{background:none;box-shadow:none;padding:0;min-h
 /*SHCSS*/body[data-scr=plane]{background:#2f9fe0}
 .shw{position:fixed;inset:0;z-index:0;height:max(100%,100lvh);bottom:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#3aa9e6}.shw canvas{width:100%;height:100%;display:block}
 body[data-scr=plane] .top{position:relative;z-index:6;justify-content:space-between}
-body[data-scr=plane] .rcq .bubble{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:nowrap}
+body[data-scr=plane] .rcq .bubble{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}
 .shp{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,26px);padding:calc(env(safe-area-inset-top) + 74px) 16px calc(env(safe-area-inset-bottom) + 14px);background:repeating-linear-gradient(90deg,#6f9cc8 0 51px,#5f8db9 51px 55px) 0 0/100% 27% no-repeat,linear-gradient(180deg,#c9d3df,#aebccd);touch-action:manipulation}
 .shp .big{flex:0 1 auto;width:min(82vw,400px,42vh);aspect-ratio:1.12;border-radius:50%;background:#fff4d6;border:12px solid #ffc42e;outline:4px solid #4a2a18;display:grid;place-items:center;box-shadow:0 14px 0 #0002}.shp .big svg{width:86%;height:auto;overflow:visible}.shp .big.on svg{animation:shin .35s ease-out}@keyframes shin{from{transform:translateY(40%) scale(.6);opacity:.2}}
 .shp .row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,520px)}.shp .row button{border:4px solid #4a2a18;border-radius:22px;background:#fff;padding:6px 2px;display:grid;place-items:center}.shp .row button.on{background:#ffe08a}.shp .row svg{width:88%;height:auto;display:block}
@@ -794,21 +794,32 @@ const TOPICS=[
  {id:'day',vi:'Một ngày của bé',comm:1,items:[{w:'wake up',e:'23f0',e2:'1f971',s:'I wake up.',ph:1},{w:'brush my teeth',e:'1faa5',e2:'1f601',s:'I brush my teeth.',ph:1},{w:'eat breakfast',e:'1f963',e2:'1f373',s:'I eat breakfast.',ph:1},{w:'go to school',e:'1f3eb',e2:'1f392',s:'I go to school.',ph:1},{w:'take a bath',e:'1f6c1',e2:'1f986',s:'I take a bath.',ph:1},{w:'go to bed',e:'1f6cc',e2:'1f319',s:'I go to bed.',ph:1},{w:'get dressed',e:'1f455',e2:'1f456',s:'I get dressed.',ph:1},{w:'wash my hands',e:'1f9fc',e2:'1f450',s:'I wash my hands.',ph:1},{w:'eat lunch',e:'1f371',s:'I eat lunch.',ph:1},{w:'play outside',e:'1f6dd',e2:'2600',s:'I play outside.',ph:1},{w:'watch TV',e:'1f4fa',s:'I watch TV.',ph:1},{w:'read a book',e:'1f4d6',s:'I read a book.',ph:1}]},
  {id:'school',vi:'Ở trường',comm:1,items:[{w:'teacher',e:'1f9d1-200d-1f3eb',s:'This is my teacher.',ph:1},{w:'pencil',e:'270f',s:'This is a pencil.',ph:1},{w:'book',e:'1f4d5',s:'This is a book.',ph:1},{w:'bag',e:'1f392',s:'This is my bag.',ph:1},{w:'crayon',e:'1f58d',s:'This is a crayon.',ph:1},{w:'scissors',e:'2702',s:'These are scissors.',ph:1},{w:'ruler',e:'1f4cf',s:'This is a ruler.',ph:1},{w:'paint',e:'1f3a8',s:'This is paint.',ph:1},{w:'chair',e:'1fa91',s:'This is a chair.',ph:1},{w:'friend',e:'1f46b',s:'This is my friend.',ph:1},{w:'computer',e:'1f4bb',s:'This is a computer.',ph:1},{w:'clock',e:'1f570',s:'This is a clock.',ph:1}]},
  {id:'act',vi:'Bé vận động',comm:1,items:[{w:'run',e:'1f3c3',s:'I can run!',ph:1},{w:'jump',e:'1f998',s:'I can jump!',ph:1},{w:'swim',e:'1f3ca',s:'I can swim!',ph:1},{w:'dance',e:'1f483',s:'I can dance!',ph:1},{w:'sing',e:'1f3a4',s:'I can sing!',ph:1},{w:'climb',e:'1f9d7',s:'I can climb!',ph:1},{w:'walk',e:'1f6b6',s:'I can walk!',ph:1},{w:'kick',e:'26bd',e2:'1f9b5',s:'I can kick!',ph:1},{w:'throw',e:'1f93e',s:'I can throw!',ph:1},{w:'clap',e:'1f44f',s:'I can clap!',ph:1},{w:'ride a bike',e:'1f6b4',s:'I can ride a bike!',ph:1},{w:'draw',e:'1f58c',s:'I can draw!',ph:1}]},
- {id:'animals',vi:'Con vật',items:[T('cat','1f431',0,0,'Meow!'),T('dog','1f436',0,0,'Woof woof!'),T('duck','1f986',0,0,'Quack quack!'),T('cow','1f42e',0,0,'Moo!'),T('pig','1f437',0,0,'Oink oink!'),T('lion','1f981',0,0,'Roar!'),T('bird','1f426',0,0,'Tweet tweet!'),T('fish','1f41f',0,0,'Blub blub!'),T('horse','1f434',0,0,'Neigh!'),T('sheep','1f411',0,0,'Baa baa!'),T('monkey','1f435',0,0,'Ooh ooh, ah ah!'),T('elephant','1f418',0,0,'Toot toot!')]},
+ {id:'animals',vi:'Con vật',items:[T('cat','1f431',0,0,'The cat says meow!'),T('dog','1f436',0,0,'The dog says woof woof!'),T('duck','1f986',0,0,'The duck says quack quack!'),T('cow','1f42e',0,0,'The cow says moo!'),T('pig','1f437',0,0,'The pig says oink oink!'),T('lion','1f981',0,0,'The lion says roar!'),T('bird','1f426',0,0,'The bird says tweet tweet!'),T('fish','1f41f',0,0,'The fish can swim!'),T('horse','1f434',0,0,'The horse says neigh!'),T('sheep','1f411',0,0,'The sheep says baa baa!'),T('monkey','1f435',0,0,'The monkey can climb!'),T('elephant','1f418',0,0,'The elephant is big!')]},
  {id:'colors',vi:'Màu sắc',items:[['red','#e63946'],['blue','#3a86ff'],['yellow','#ffd23f'],['green','#3fb950'],['orange','#ff8c1a'],['purple','#8e5cf7'],['pink','#ff6fae'],['brown','#8d5524'],['black','#222222'],['gray','#9aa0a6']].map(([w,c])=>({w,c,s:"It's "+w+'.',q:'Where is '+w+'?'}))},
  {id:'shapes',vi:'Hình khối',icon:{sh:'star'},items:['circle','square','triangle','star','heart','rectangle'].map(w=>({w,sh:w}))},
  {id:'family',vi:'Gia đình',items:[T('mommy','1f469','This is my mommy.','Where is mommy?'),T('daddy','1f468','This is my daddy.','Where is daddy?'),T('sister','1f467','This is my sister.','Where is sister?'),T('brother','1f466','This is my brother.','Where is brother?'),T('grandma','1f475','This is my grandma.','Where is grandma?'),T('grandpa','1f474','This is my grandpa.','Where is grandpa?'),T('baby','1f476','This is the baby.','Where is the baby?'),T('uncle','1f9d4','This is my uncle.','Where is uncle?'),T('aunt','1f469-200d-1f9b0','This is my aunt.','Where is aunt?'),T('family','1f46a','This is my family.','Where is the family?')]},
  {id:'body',vi:'Cơ thể',items:[T('eye','1f441','This is my eye.','Where is the eye?','Touch your eye!'),T('ear','1f442','This is my ear.','Where is the ear?','Touch your ear!'),T('nose','1f443','This is my nose.','Where is the nose?','Touch your nose!'),T('mouth','1f444','This is my mouth.','Where is the mouth?','Touch your mouth!'),T('hand','270b','This is my hand.','Where is the hand?','Clap your hands!'),T('foot','1f9b6','This is my foot.','Where is the foot?','Stamp your feet!'),T('leg','1f9b5','This is my leg.','Where is the leg?','Shake your leg!'),T('arm','1f4aa','This is my arm.','Where is the arm?','Wave your arms!'),T('tooth','1f9b7','This is my tooth.','Where is the tooth?','Show your teeth!'),T('hair','1f9d1-200d-1f9b1','This is my hair.','Where is the hair?','Touch your hair!'),T('finger','261d','This is my finger.','Where is the finger?','Wiggle your fingers!'),T('tongue','1f445','This is my tongue.','Where is the tongue?','Show your tongue!')]},
- {id:'food',vi:'Đồ ăn',items:[T('apple','1f34e',"It's an apple.",0,'Yum yum!'),T('banana','1f34c',0,0,'Yum!'),T('milk','1f95b',"It's milk.",'Where is the milk?','I like milk!'),T('bread','1f35e',"It's bread.",'Where is the bread?'),T('egg','1f95a',"It's an egg."),T('cake','1f370',0,0,'Yummy!'),T('orange','1f34a',"It's an orange."),T('strawberry','1f353',0,0,'Yum yum!'),T('rice','1f35a',"It's rice.",'Where is the rice?'),T('carrot','1f955',0,0,'Crunch, crunch!'),T('ice cream','1f366',"It's ice cream.",'Where is the ice cream?','So cold!'),T('watermelon','1f349',0,0,'Yummy!')]},
- {id:'toys',vi:'Đồ chơi',items:[T('ball','26bd',0,0,'Bounce, bounce!'),T('teddy bear','1f9f8'),T('kite','1fa81',0,0,'Fly, kite, fly!'),T('robot','1f916',0,0,'Beep boop!'),T('drum','1f941',0,0,'Boom boom!'),T('yo-yo','1fa80'),T('puzzle','1f9e9'),T('balloon','1f388',0,0,'Pop!'),T('blocks','1f9f1','These are blocks.','Where are the blocks?'),T('doll','1fa86'),T('bubbles','1fae7','These are bubbles.','Where are the bubbles?','Pop, pop, pop!'),T('slide','1f6dd',0,0,'Wheee!')]},
- {id:'vehicles',vi:'Xe cộ',items:[T('car','1f697',0,0,'Beep beep!'),T('bus','1f68c'),T('train','1f682',0,0,'Choo choo!'),T('plane','2708',0,0,'Zoom!'),T('boat','26f5'),T('bike','1f6b2',0,0,'Ring ring!'),T('truck','1f69a'),T('helicopter','1f681',0,0,'Whirr whirr!'),T('fire truck','1f692',0,0,'Nee naw, nee naw!'),T('ambulance','1f691'),T('rocket','1f680',0,0,'Blast off!'),T('motorbike','1f3cd',0,0,'Vroom vroom!')]},
+ {id:'food',vi:'Đồ ăn',items:[T('apple','1f34e',"It's an apple.",0,'I like apples!'),T('banana','1f34c',0,0,'I like bananas!'),T('milk','1f95b',"It's milk.",'Where is the milk?','I like milk!'),T('bread','1f35e',"It's bread.",'Where is the bread?'),T('egg','1f95a',"It's an egg."),T('cake','1f370',0,0,'The cake is yummy!'),T('orange','1f34a',"It's an orange."),T('strawberry','1f353',0,0,'I like strawberries!'),T('rice','1f35a',"It's rice.",'Where is the rice?'),T('carrot','1f955',0,0,'The carrot is crunchy!'),T('ice cream','1f366',"It's ice cream.",'Where is the ice cream?','The ice cream is cold!'),T('watermelon','1f349',0,0,'The watermelon is yummy!')]},
+ {id:'toys',vi:'Đồ chơi',items:[T('ball','26bd',0,0,'The ball can bounce!'),T('teddy bear','1f9f8'),T('kite','1fa81',0,0,'The kite can fly!'),T('robot','1f916',0,0,'The robot says beep boop!'),T('drum','1f941',0,0,'The drum goes boom boom!'),T('yo-yo','1fa80'),T('puzzle','1f9e9'),T('balloon','1f388',0,0,'The balloon goes pop!'),T('blocks','1f9f1','These are blocks.','Where are the blocks?'),T('doll','1fa86'),T('bubbles','1fae7','These are bubbles.','Where are the bubbles?','The bubbles go pop, pop, pop!'),T('slide','1f6dd',0,0,'I like the slide!')]},
+ {id:'vehicles',vi:'Xe cộ',items:[T('car','1f697',0,0,'The car goes beep beep!'),T('bus','1f68c'),T('train','1f682',0,0,'The train goes choo choo!'),T('plane','2708',0,0,'The plane can fly!'),T('boat','26f5'),T('bike','1f6b2',0,0,'The bike goes ring ring!'),T('truck','1f69a'),T('helicopter','1f681',0,0,'The helicopter can fly!'),T('fire truck','1f692',0,0,'The fire truck is fast!'),T('ambulance','1f691'),T('rocket','1f680',0,0,'The rocket goes up!'),T('motorbike','1f3cd',0,0,'The motorbike goes vroom vroom!')]},
  {id:'clothes',vi:'Quần áo',items:[T('hat','1f452'),T('shirt','1f455'),T('dress','1f457'),T('shoes','1f45f','These are shoes.','Where are the shoes?'),T('socks','1f9e6','These are socks.','Where are the socks?'),T('pants','1f456','These are pants.','Where are the pants?'),T('jacket','1f9e5'),T('scarf','1f9e3'),T('gloves','1f9e4','These are gloves.','Where are the gloves?'),T('shorts','1fa73','These are shorts.','Where are the shorts?'),T('boots','1f97e','These are boots.','Where are the boots?'),T('glasses','1f453','These are glasses.','Where are the glasses?')]},
  {id:'weather',vi:'Thời tiết',items:[T('sunny','2600',"It's sunny.",'Which one is sunny?'),T('rainy','1f327',"It's rainy.",'Which one is rainy?'),T('cloudy','2601',"It's cloudy.",'Which one is cloudy?'),T('snowy','2744',"It's snowy.",'Which one is snowy?'),T('windy','1f32c',"It's windy.",'Which one is windy?'),T('rainbow','1f308',"It's a rainbow!",'Where is the rainbow?'),T('hot','1f975',"It's hot.",'Which one is hot?'),T('cold','1f976',"It's cold.",'Which one is cold?'),T('stormy','26c8',"It's stormy.",'Which one is stormy?'),T('foggy','1f32b',"It's foggy.",'Which one is foggy?'),T('umbrella','2602',"It's an umbrella.",'Where is the umbrella?'),T('moon','1f319',"It's the moon.",'Where is the moon?')]},
  {id:'home',vi:'Trong nhà',items:[T('vase','1f3fa'),T('bed','1f6cf'),T('sofa','1f6cb'),T('door','1f6aa'),T('window','1fa9f'),T('light bulb','1f4a1'),T('mirror','1fa9e'),T('bathtub','1f6c1'),T('key','1f511'),T('broom','1f9f9'),T('bucket','1faa3'),T('candle','1f56f')]},
  {id:'camp',vi:'Dã ngoại',items:[T('tent','26fa'),T('fire','1f525',"It's a fire!",'Where is the fire?'),T('flashlight','1f526'),T('tree','1f333'),T('flower','1f337'),T('sunflower','1f33b'),T('leaf','1f343'),T('cactus','1f335'),T('mountain','26f0'),T('rock','1faa8'),T('wood','1fab5','This is wood.','Where is the wood?'),T('compass','1f9ed')]},
 ];
 const art=w=>/^[aeiou]/.test(w)?'an':'a';
-TOPICS.forEach(t=>t.items.forEach((it,i)=>{it.id=t.id+'-'+i;it.s=it.s||'This is '+art(it.w)+' '+it.w+'.';it.q=it.q||(it.ph?'Show me: '+it.w+'!':'Where is the '+it.w+'?');it.d=it.ph?it.s+' Put it in the basket!':'Put the '+it.w+' in the basket!'}));
+/* câu đầy đủ cho một từ: "duck" → "This is a duck." (dùng thay cho đọc trống "Duck!") */
+function itS(w){const l=w.toLowerCase(),c=(l.match(/^(pink|yellow|blue|green|red|gray|orange|purple|brown|black|white)$/)&&w!=='orange');
+ if(c||/^(sunny|rainy|cloudy|snowy|windy|hot|cold|stormy|foggy)$/.test(l))return "It's "+w+'.';
+ if(/^(mommy|daddy|sister|brother|grandma|grandpa|family|uncle|aunt)$/.test(l))return 'This is my '+w+'.';
+ if(/^(sun|moon|sky|floor)$/.test(l))return 'This is the '+w+'.';
+ if(/^(milk|flour|butter|cheese|corn|rice|bread|juice|yogurt|broccoli|chicken|chocolate|honey|ice cream|cereal|water|soap|toothpaste|toilet paper|shampoo|glue|ham|pepperoni|salmon|paper|hair|wood|paint|lightning|sushi|rain|love|pizza|trash)$/.test(l))return 'This is '+w+'.';
+ if(/(feet|teeth|dice)$/.test(l)||(/s$/.test(l)&&!/(bus|dress|compass|cactus|octopus|glass|magnifying glass|circus|cross|walrus)$/.test(l)))return 'These are '+w+'.';
+ return 'This is '+(/^[aeiou]/i.test(w)?'an ':'a ')+w+'.'}
+/* câu hỏi cho mục là câu nói / hoạt động */
+const PHQ={toilet:'Who needs the toilet?',water:'Who wants water?',help:'Who needs help?',play:'Who wants to play?','yes, please':'Who says yes, please?','no, thank you':'Who says no, thank you?','a hug':'Who wants a hug?',food:'Who wants to eat?',sleep:'Who wants to sleep?',wait:'Who says wait for me?',stop:'Who says stop?','more, please':'Who wants more?',scissors:'Where are the scissors?'};
+const phQ=(id,w)=>id==='act'?'Who can '+w+'?':id==='feel'?'Who is '+w+'?':id==='greet'?'Who says '+w+'?':id==='day'?'Show me how you '+w.replace(/\bmy\b/,'your')+'!':PHQ[w]||'Where is the '+w+'?';
+TOPICS.forEach(t=>t.items.forEach((it,i)=>{it.id=t.id+'-'+i;it.s=it.s||'This is '+art(it.w)+' '+it.w+'.';it.q=it.q||(it.ph?phQ(t.id,it.w):'Where is the '+it.w+'?');it.d=it.ph?it.s+' Put it in the basket!':'Put the '+it.w+' in the basket!'}));
 /* TỪ THÊM cho trò học theo chủ đề (t.more): "mã hình:từ:câu mẫu:câu hỏi". Để riêng, không nhập vào t.items để không đổi kho từ của Đua xe / Bắn máy bay. Chỉ nối vào CUỐI danh sách vì mã từ (id) theo thứ tự. */
 const NW=9;
 const MORE={
@@ -826,7 +837,7 @@ const MORE={
 TOPICS.forEach(t=>{t.more=(MORE[t.id]||'').split(',').filter(Boolean).map((x,i)=>{let o;
  if(t.id==='shapes')o={w:x,sh:x,s:'This is '+art(x)+' '+x+'.',q:'Where is the '+x+'?'};
  else{let [e,w]=x.split(':');const k=/[+-]$/.test(w)?w.slice(-1):'';if(k)w=w.slice(0,-1);
-  if(t.id==='act')o={e,w,s:'I can '+w+'!',q:'Show me: '+w+'!',ph:1};
+  if(t.id==='act')o={e,w,s:'I can '+w+'!',q:phQ('act',w),ph:1};
   else o=k==='+'?{e,w,s:'These are '+w+'.',q:'Where are the '+w+'?'}:{e,w,s:(k?'This is ':'This is '+art(w)+' ')+w+'.',q:'Where is the '+w+'?'}}
  o.id=t.id+'-'+(t.items.length+i);o.d=o.ph?o.s+' Put it in the basket!':'Put the '+o.w+' in the basket!';return o})});
 const tall=t=>[...t.items,...t.more];
@@ -861,21 +872,21 @@ const PRAISE=['Yes! Great job!','Yay! Well done!','Super!','You got it!','Awesom
 /* ================= CÂU PIP NÓI (Việt / Anh) ================= */
 const L={
  hello:['Chào bé! Mình là Pip. Bé chạm vào nút vàng để chơi cùng Pip nhé!',"Hi! I'm Pip. Tap the yellow button to play!"],
- back:['Bé có muốn chơi tiếp không? Chạm vào nút vàng nhé!','Ready to play? Tap the yellow button!'],
+ back:['Bé có muốn chơi tiếp không? Chạm vào nút vàng nhé!','Are you ready to play? Tap the yellow button!'],
  topics:['Bé chọn một chủ đề nhé!','Pick a topic!'],
  topic:['Bé chọn một trò chơi nhé!','Pick a game!'],
- math:['Đây là vườn số! Bé muốn chơi trò nào?','Number garden! Pick a game!'],
+ math:['Đây là vườn số! Bé muốn chơi trò nào?','This is the number garden! Pick a game!'],
  abc:['Bé chọn một chùm bóng chữ nhé!','Pick some letter balloons!'],
- gift:['Có hộp quà rơi xuống nè! Bé chạm vào từng hộp để xem bên trong có gì nhé.',"Gift boxes! Tap a box to see what's inside!"],
+ gift:['Có hộp quà rơi xuống nè! Bé chạm vào từng hộp để xem bên trong có gì nhé.',"Tap a gift box to see what's inside!"],
  show:['Mình cùng xem phim của Pip nhé! Bé nghe thật kỹ và nói theo Pip nha.',"Let's watch Pip's show! Listen and say it with me!"],
- showDone:['Bé xem xong phim rồi! Giờ mình mở quà để học lại các từ nhé.',"Great watching! Now let's open the presents!"],
+ showDone:['Bé xem xong phim rồi! Giờ mình mở quà để học lại các từ nhé.',"Now let's open the presents!"],
  fly:['Bé bắn bóng bay nhé! Nghe Pip gọi tên, rồi chạm vào quả bóng có hình đúng.','Shoot the right balloon!'],
  chores:['Mình cùng làm việc nhà với Pip nhé! Bé chọn nấu ăn, dọn nhà hay tắm cho thú cưng?',"Let's help at home! Cook, clean, or give a bath?"],
  cook:['Mình cùng nấu ăn nhé! Bé làm theo từng bước Pip nói.',"Let's cook! Do each step with Pip!"],
  cookPick:['Hôm nay bé muốn nấu món gì?','What do you want to cook?'],
  clean:['Nhà bừa quá! Mình cùng dọn nhà nhé. Bé làm theo từng bước Pip nói.',"What a mess! Let's clean up, step by step!"],
  bath:['Mình cùng tắm cho bạn ấy nhé! Bé làm theo từng bước Pip nói.',"Let's give a bath, step by step!"],
- giftDone:['Giỏi quá! Giờ mình chơi trò tìm hình nhé.',"Great! Now let's find them!"],
+ giftDone:['Giỏi quá! Giờ mình chơi trò tìm hình nhé.',"Now let's find them!"],
  listen:['Bé nghe Pip nói, rồi chạm đúng hình nhé.','Listen, then tap the right picture!'],
  mem:['Bé lật thẻ, tìm hai thẻ giống nhau nhé.','Find two cards that match!'],
  abcPop:['Bé chạm vào bóng bay để nghe chữ cái nhé.','Tap a balloon to hear the letter!'],
@@ -887,22 +898,22 @@ const L={
  add:['Bé gộp hai nhóm lại rồi đếm xem tất cả có bao nhiêu nhé.','Put them together. How many in all?'],
  drag:['Bé nghe Pip nói, rồi kéo đúng hình vào giỏ nhé.','Listen, then drag the right picture into the basket!'],
  stories:['Bé chọn một quyển truyện nhé!','Pick a story!'],
- storyQ:['Truyện hay quá! Giờ Pip hỏi bé một câu nhé.','Great story! Here is a question.'],
+ storyQ:['Truyện hay quá! Giờ Pip hỏi bé một câu nhé.','Here is a question.'],
  shape:['Bé nghe tên hình, rồi chạm đúng hình nhé.','Listen and tap the right shape!'],
  position:['Bé nghe Pip nói đồ vật ở đâu, rồi chạm vào đúng bức tranh nhé.','Listen: where is it? Tap the right picture!'],
  clock:['Mình cùng xem đồng hồ nhé!',"Let's look at the clock!"],
- bigGift:['Bé đã đủ sao rồi! Đây là hộp quà lớn, bé chạm vào để mở nhé!','You collected lots of stars! A big present! Tap to open it!'],
+ bigGift:['Bé đã đủ sao rồi! Đây là hộp quà lớn, bé chạm vào để mở nhé!','You have lots of stars! Here is a big present! Tap to open it!'],
  badge:['Bé đã học xong cả chủ đề rồi! Bé được tặng một huy hiệu!','You finished the topic! You got a badge!'],
  pipUp:['Nhìn kìa, Pip lớn thêm rồi! Cảm ơn bé nhé!',"Look! Pip grew up! Thank you!"],
  house:['Đây là nhà của Pip. Bé dùng sao để mua đồ trang trí cho Pip nhé!',"This is Pip's house! Use your stars to buy things for Pip!"],
  house2:['Nhà của Pip đẹp quá! Bé có thể kéo đồ vật đi chỗ khác.',"Pip's house is so nice! You can move things around."],
  needStars:['Bé cần thêm sao nữa. Chơi tiếp để có thêm sao nhé!','You need more stars. Play more to get stars!'],
  review:['Mình ôn lại các từ bé đã học nhé!',"Let's review words you know!"],
- dayDone:['Bé học xong bài hôm nay rồi! Pip thưởng thêm năm sao!',"You finished today's lessons! Five more stars!"],
- levelUp:['Bé giỏi quá! Lần sau Pip sẽ cho bài khó hơn một chút nhé.',"You're so good! Next time it gets a little harder!"],
- reward:['Bé được một hộp quà! Chạm vào để mở nhé!','A present for you! Tap to open it!'],
+ dayDone:['Bé học xong bài hôm nay rồi! Pip thưởng thêm năm sao!',"You finished today's lessons! You get five more stars!"],
+ levelUp:['Bé giỏi quá! Lần sau Pip sẽ cho bài khó hơn một chút nhé.',"Next time, the game is a little harder!"],
+ reward:['Bé được một hộp quà! Chạm vào để mở nhé!','This present is for you! Tap to open it!'],
  speak:['Bé nghe Pip nói, rồi chạm nút micro đỏ và nói theo nhé!','Listen to Pip. Then tap the red button and say it!'],
- speakEcho:['Đến lượt bé rồi! Bé nói thật to nhé!','Your turn! Say it out loud!'],
+ speakEcho:['Đến lượt bé rồi! Bé nói thật to nhé!',"It's your turn! Say it out loud!"],
  songs:['Mình cùng hát nhé! Bé chọn một bài hát nào.',"Let's sing! Pick a song!"],
  songLine:['Bé nghe Pip đọc lời, rồi cùng hát theo nhé!','Listen to the words, then sing along!'],
  songAll:['Giờ mình hát cả bài nào!',"Now let's sing the whole song!"],
@@ -1384,7 +1395,7 @@ function runMath(m){greeted=true;RETRY=()=>runMath(m);({count:countGame,compare:
 const exitTo=()=>{(backTo||home)()};
 
 /* ================= TIẾNG ANH 1: HỘP QUÀ ================= */
-function sayItem(it){return say(it.ph?[[it.s,'en'],[it.s,'en']]:[[cap(it.w)+'!','en'],[it.s,'en'],...(it.x?[[it.x,'en']]:[])],it.s)}
+function sayItem(it){return say(it.ph?[[it.s,'en'],[it.s,'en']]:[[it.s,'en'],[it.x||it.s,'en']],it.s)}
 function giftGame(t){
  const nm=screen('gift',topBar(dots(NW,0))+`<div class="stage"><p class="bubble"></p><div class="grid g9">${t.items.map((a,i)=>`<button class="gift" data-i="${i}" style="animation-delay:${i*.12}s" aria-label="Hộp quà">${giftSvg(...GIFTC[i%GIFTC.length])}</button>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
@@ -1422,7 +1433,7 @@ function listenGame(t){
  }
  async function pick(c,tgt){
   if(lock||!alive(nm))return;
-  if(c.dataset.id!==tgt.id){wstat(tgt.id,0);boop();shake(c);pipAnim('tilt');stat('listen',0);await say([['Hmm, try again!','en'],[tgt.q,'en']],'Hmm, try again!');if(alive(nm))hint($(`[data-id="${tgt.id}"]`),3000);return}
+  if(c.dataset.id!==tgt.id){wstat(tgt.id,0);boop();shake(c);pipAnim('tilt');stat('listen',0);await say([["Let's try again!",'en'],[tgt.q,'en']],"Let's try again!");if(alive(nm))hint($(`[data-id="${tgt.id}"]`),3000);return}
   lock=true;noHint();ting();fireworks();c.classList.add('good','wig');pipAnim('jump');S.seen[tgt.id]=1;wstat(tgt.id,1);addStar(c);stat('listen',1);
   k++;setDots(NW,k);
   await say([[tgt.s,'en']],tgt.s);
@@ -1450,14 +1461,14 @@ function showGame(t){
   const o=$('#obj'),wd=$('#wd'),sc=$('.scene');sc.classList.remove('ear');
   o.className='obj';o.innerHTML=`<span class="em">${pic(it)}</span>`;void o.offsetWidth;o.classList.add('in-'+A);
   wd.innerHTML=[...it.w].map((ch,j)=>`<span style="animation-delay:${.5+j*.06}s">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');
-  setBubble(cap(it.w)+'!');pipAnim('jump');
+  setBubble(it.s);pipAnim('jump');
   await wait(500);if(!ok(my))return;
   o.classList.add('act-'+A);
-  await say(en(cap(it.w)+'!'),cap(it.w)+'!');if(!ok(my))return;
+  await say(en(it.s),it.s);if(!ok(my))return;
   if(it.x){bump();await say(en(it.x),it.x);if(!ok(my))return}
   await karaoke(it.s,my);if(!ok(my))return;
   await say(en('Say it with me!'),'Say it with me!');if(!ok(my))return;
-  bump();await say(en(cap(it.w)+'!'),cap(it.w)+'!');if(!ok(my))return;
+  bump();await say(en(it.s),it.s);if(!ok(my))return;
   sc.classList.add('ear');await wait(1800);if(!ok(my))return;sc.classList.remove('ear');
   play(i+1);
  }
@@ -1466,7 +1477,7 @@ function showGame(t){
   await say(ins('showDone'),insT('showDone'));if(!alive(nm))return;giftGame(t)}
  $('#spk').addEventListener('click',()=>{popS();play(k)});
  $('#nx').addEventListener('click',()=>{popS();play(k+1)});
- $('#obj').addEventListener('click',()=>{const it=items[k];if(!it)return;popS();bump();say(en(cap(it.w)+'!'))});
+ $('#obj').addEventListener('click',()=>{const it=items[k];if(!it)return;popS();bump();say(en(it.s))});
  {const o=$('#obj');o.innerHTML=`<span class="em">${pic(items[0])}</span>`;o.classList.add('in-'+A)}
  say(ins('show'),insT('show')).then(()=>{if(alive(nm)&&tok===0)play(0)});
  setTimeout(()=>{if(alive(nm)&&tok===0)play(0)},7000);
@@ -1498,7 +1509,7 @@ function flyGame(t){
    if(k>=NW){doneEn(t,'fly');reward(t.id+'-fly')}else round();
   }else{
    boop();b.classList.add('no');pl.classList.add('wob');wstat(tgt.id,0);stat('fly',0);
-   await say([['Hmm, try again!','en']],'Hmm, try again!');if(!alive(nm))return;
+   await say([["Let's try again!",'en']],"Let's try again!");if(!alive(nm))return;
    pl.classList.remove('wob');b.classList.remove('no');busy=false;
   }
  }
@@ -1547,8 +1558,8 @@ const RCNO=new Set('uncle,aunt,silly,excited,foggy,windy,hot,arm,family,friend,t
 const rcSame=w=>w.toLowerCase().replace(/(oes|ies|s)$/,m=>m==='oes'?'o':m==='ies'?'y':'');
 /* các nhóm từ cho một lượt đua: tranh vẽ siêu thị, chủ đề trong app, nhóm thêm */
 function rcPools(){const seen=new Set();const uniq=L=>L.filter(i=>{const k=rcSame(i.w);if(seen.has(k))return false;seen.add(k);return true});
- const shop=uniq(SHOPI.map(([k,n])=>{const w=RCW[n]||n;return {k,w,q:'Find the '+w+'!',a:cap(w)+'!'}}).filter(i=>!RCSKIP.has(i.w)));
- const tp=TOPICS.filter(t=>!t.abs&&t.id!=='day').map(t=>t.items.filter(i=>!i.e2&&!RCNO.has(i.w)&&(t.id==='colors'||t.id==='shapes'||!seen.has(rcSame(i.w)))).map(i=>({w:i.w,q:i.q,a:i.s||cap(i.w)+'!',e:i.e,it:i,id:i.id})));
+ const shop=uniq(SHOPI.map(([k,n])=>{const w=RCW[n]||n;return {k,w,q:'Find the '+w+'!',a:itS(w)}}).filter(i=>!RCSKIP.has(i.w)));
+ const tp=TOPICS.filter(t=>!t.abs&&t.id!=='day').map(t=>t.items.filter(i=>!i.e2&&!RCNO.has(i.w)&&(t.id==='colors'||t.id==='shapes'||!seen.has(rcSame(i.w)))).map(i=>({w:i.w,q:i.q,a:i.s||itS(i.w),e:i.e,it:i,id:i.id})));
  tp.forEach(L=>L.forEach(i=>seen.add(rcSame(i.w))));
  return {shop,tp:[...tp,...RCX.map(uniq)].filter(L=>L.length>3)}}
 const RCSKIP=new Set(['battery','compass','paper clip','sharpener','cereal','tissues']);
@@ -1631,7 +1642,7 @@ function raceGame(){
   const im=(n,x,y,w)=>`<image class="rcj" href="${GI(n)}" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`;
   pod.innerHTML=`<svg viewBox="0 0 440 370"><ellipse cx="220" cy="348" rx="212" ry="20" fill="#0003"/>${col(24,240,134,106,'#5aa9f0',2)}${col(282,262,134,84,'#f08a4a',3)}${col(148,182,144,164,'#ffb91f',1)}${im(pl[1],36,122,110)}${im(pl[2],294,144,110)}${im(pl[0],148,34,144)}</svg><div class="rcs"><span>${COINI}<b id="rcm">${coins}</b></span><em>→</em><span>${STAR}<b id="rcx">0</b></span></div>`;
   box.appendChild(pod);confetti(70);fanfare();if(rk===1)fireworks(4);
-  const t=['First place!','Second place!','Third place!'][rk-1];showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1200)]);if(!alive(nm))return;
+  const t=['You are in first place!','You are in second place!','You are in third place!'][rk-1];showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1200)]);if(!alive(nm))return;
   for(let i=1;i<=st;i++){$('#rcx').textContent=i;$('#rcm').textContent=Math.max(0,coins-i*20);tone([660+i*90,880+i*90],.07,'triangle',.14);await wait(260);if(!alive(nm))return}
   S.stars+=st;save();await wait(1300);if(alive(nm))reward('race')}
  /* ---- vẽ ---- */
@@ -1742,7 +1753,7 @@ ${h?`<path d="M-19-22q19-20 38 0v18q-19 9-38 0z" fill="url(#gl)" stroke="${O}" s
  const bolt=f=>`<defs><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset=".45" stop-color="#ff4a12"/><stop offset="1" stop-color="#e01f0a" stop-opacity="0"/></linearGradient><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ffd02e"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></linearGradient><radialGradient id="b3"><stop offset="0" stop-color="#ffb52e" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient></defs><ellipse cy="-4" rx="23" ry="25" fill="url(#b3)"/><path d="${f?'M0-25C13-16 16 0 11 13 14 24 9 32 5 40 6 52 2 60-2 70-3 56-8 50-7 38-13 30-14 22-11 12-16 0-13-16 0-25z':'M0-25C13-16 16 0 11 12 14 22 13 30 7 38 8 50 3 56 2 70-2 60-6 52-5 40-9 32-14 24-11 13-16 0-13-16 0-25z'}" fill="url(#b1)"/><path d="M0-18C8-11 10 0 7 10 6 22 ${f?'3 30-1 44-3 30-6':'5 30 1 44-1 30-5'} 22-7 10-10 0-8-11 0-18z" fill="url(#b2)"/><ellipse cy="-4" rx="4.5" ry="8" fill="#fffdf0"/>`;
  const ember=`<path d="M1-16C10-6 13 2 10 9 7 16-7 16-10 9-13 2-6-2-5-8-2-6-1-10 1-16z" fill="#ff5a14"/><path d="M1-5C6 1 7 6 5 10 2 14-4 13-5 9-6 4-1 2 1-5z" fill="#ffd83a"/>`;
  const J=b=>[b,-92,-98,184,184];
- const PL=[['Red plane!',jet('r','d',{fire:0})],['Gray plane!',stealth],['Blue plane!',liner],['Green plane!',prop]];
+ const PL=[['This is the red plane!',jet('r','d',{fire:0})],['This is the gray plane!',stealth],['This is the blue plane!',liner],['This is the green plane!',prop]];
  const SP={p0:J(PL[0][1]),p1:J(stealth),p2:J(liner),p3:J(prop),pig:J(jet('p','p',{fire:0})),bear:J(jet('b','b',{fire:0})),fire:[fl,-40,60,80,72],
   eg:en('g'),ev:en('v'),eo:en('o'),et:en('t'),es:en('s'),drone:[drone,-76,-34,152,64],boss:[boss,-216,-132,432,290],deck:[deck,-134,-6,296,710],
   coin:[coin(0,0),-24,-24,48,50],shot:[bolt(0),-24,-30,48,104],shot2:[bolt(1),-24,-30,48,104],ember:[ember,-15,-18,30,36],
@@ -1800,7 +1811,7 @@ function planeGame(){
  function trio(){go('ask');const r=rounds[k],cs=r.opts.some(o=>o.it&&o.it.c)?['es','es','es']:sh(cols);en3=r.opts.map((it,i)=>({it,i,s:cs[i],x:slot(i),y:-170*K-i*30*K,ty:(i===1?448:318)*K,hp:0,ht:-9,sd:0,p:i*1.7}));fit();shPlay('swoosh',.35);ask()}
  /* màn thấp (ngang): kéo các máy bay lên để còn chỗ cho bé bay */
  function fit(){const m=H*.5;en3.forEach(e=>{e.ty=Math.min(e.ty,e.i===1&&W>620*K?318*K:m)})}
- function bossIn(){go('boss');bosses={x:W/2,y:-200*K,ty:Math.min(360*K,H*.42),hp:NB,op:0,hits:[0,0,0],ht:-9,sd:[0,0,0],sc:Math.min(1.25,W/(440*K)),shake:0,on:0};const t='Big plane!';shPlay('warn',.5);
+ function bossIn(){go('boss');bosses={x:W/2,y:-200*K,ty:Math.min(360*K,H*.42),hp:NB,op:0,hits:[0,0,0],ht:-9,sd:[0,0,0],sc:Math.min(1.25,W/(440*K)),shake:0,on:0};const t='Here comes a big plane!';shPlay('warn',.5);
   (async()=>{await wait(1450);if(!alive(nm))return;showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1100)]);if(!alive(nm))return;showQ(false);qb.classList.remove('ns');if(bosses)bosses.on=1;ask()})()}
  const poof=(x,y,s,n,cs)=>{parts.push({s:'boom',x,y,k:s,t:0,d:.42,b:1});for(let i=0;i<n;i++){const a=Math.random()*6.283,q=(150+Math.random()*260)*K*Math.min(1.4,s+.3);parts.push({s:cs[i%cs.length],x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,g:240*K,r:a,vr:(Math.random()-.5)*12,k:.7+s*.35,t:0,d:.9})}};
  const smk=(x,y,n,s)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,q=(30+Math.random()*70)*K;parts.push({s:'smoke',x:x+Math.cos(a)*24*K,y:y+Math.sin(a)*24*K,vx:Math.cos(a)*q,vy:Math.sin(a)*q,k:s*(.6+Math.random()*.6),t:-Math.random()*.1,d:.8,f:1})}};
@@ -1907,7 +1918,7 @@ function planeGame(){
  window.__plane=()=>({snd:[Object.keys(SHA2.b),SHA2.off,Object.values(SHA2.b).map(b=>b.duration)],mode,k,coins,okN,heard,px,py,W,H,K,en:en3.map(e=>[e.x,e.y,e.it===(rounds[k]||{}).tg]),boss:bosses&&[bosses.x,bosses.y,bosses.op,bosses.hp],bi:rounds[k]&&rounds[k].opts.indexOf(rounds[k].tg),bw:136*K*(bosses?bosses.sc:1),dr:drones.map(d=>[d.x,d.y]),tg:rounds[k]&&rounds[k].tg.w,opts:rounds[k]&&rounds[k].opts.map(o=>o.w),pics:rounds.every(r=>r.opts.every(o=>o.pic))});
  /* ---- chọn máy bay ---- */
  $$('.shp [data-p]').forEach(b=>b.addEventListener('click',()=>{kind=+b.dataset.p;try{localStorage.setItem('pip-plane-kind',kind)}catch(e){}$$('.shp [data-p]').forEach(x=>x.classList.toggle('on',x===b));const B=$('#shb');B.innerHTML=svgOf(A.PL[kind][1]);B.classList.remove('on');void B.offsetWidth;B.classList.add('on');tone([520,700],.06,'sine',.1);say(en(A.PL[kind][0]))}));
- [...A.PL.map(p=>p[0]),'Three, two, one, go!','Big plane!'].forEach(t=>prefA([t,'en']));
+ [...A.PL.map(p=>p[0]),'Three, two, one, go!','Here comes a big plane!'].forEach(t=>prefA([t,'en']));
  const load=(async()=>{size();const q=Math.min(2.4,K*dpr*1.05),ks=Object.keys(A.SP),SD=new Set(['p0','p1','p2','p3','pig','drone','boss','eg','ev','eo','et','es']);const keys=[...new Set(rounds.flatMap(r=>r.opts.map(o=>o.k?o.k.split(':')[0]:'')).filter(Boolean))];
   const [sp,ims]=await Promise.all([Promise.all(ks.map(s=>shSvg(s,s==='deck'?q*.75:q,SD.has(s)))),Promise.all(keys.map(f=>rcImg(GI(f))))]);if(!alive(nm))return;
   const M={};ks.forEach((s,i)=>M[s]=sp[i]);const IM={};keys.forEach((f,i)=>IM[f]=ims[i]);const EM=new Map();await Promise.all(rounds.flatMap(r=>r.opts).filter(o=>!o.k).map(async o=>EM.set(o,await rcEm(o))));if(!alive(nm))return;
@@ -2404,7 +2415,7 @@ function rkGame(key,again,o){
  /* chấm điểm từ */
  let miss=0;E.bad=w=>{boop();if(!miss){miss=1;stat('cook',0);const i=g3Id(w);if(i)wstat(i,0)}if(E.line)E.ask(E.line)};
  E.good=w=>{ting();const i=g3Id(w);if(!miss){stat('cook',1);if(i)wstat(i,1)}else{GS.q++;GS.miss=false}miss=0;if(i)S.seen[i]=1;save()};
- E.word=w=>say(en(cap(w)+'!'),undefined);
+ E.word=w=>say(en(itS(w)),undefined);
  /* xu, hạt */
  E.coin=(x,y,d=0)=>{const b=cn.getBoundingClientRect(),w=box.getBoundingClientRect();E.flys.push({x,y,tx:(b.left-w.left-20)/K+E.V.x,ty:(b.top-w.top+b.height/2)/K+E.V.y,t:-d});E.coins++;if(!d)tone([1175,1568],.05,'triangle',.08)};
  E.spill=(x,y,n)=>{for(let i=0;i<n;i++){const a=i/n*6.283,q=40+RND()*50;E.coin(x+Math.cos(a)*q,y+Math.sin(a)*q,.2+i*.07)}};
@@ -2515,7 +2526,7 @@ function rkChopDraw(E,g){if(!g||!g.on)return;const c=E.c,A=E.SP[g.food];E.spr('b
 /* quét/rắc: lộ dần hình top trên hình dưới */
 function rkPaint(w,h){const m=mkCv(w,h,()=>{}),x=m.getContext('2d'),t=mkCv(w,h,()=>{}),y=t.getContext('2d'),N=12,cell=new Set();return {m,t,p:0,cover(u,v,r,ok){x.fillStyle='#000';x.beginPath();x.arc(u*w,v*h,r*w,0,7);x.fill();let tot=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=(i+.5)/N,b=(j+.5)/N;if(!ok(a,b))continue;tot++;if(Math.hypot(a-u,b-v)<r*.95)cell.add(i*N+j)}this.p=cell.size/tot},full(){x.fillStyle='#000';x.fillRect(0,0,w,h);this.p=1},comp(im){y.globalCompositeOperation='source-over';y.clearRect(0,0,w,h);y.drawImage(m,0,0);y.globalCompositeOperation='source-in';y.drawImage(im,0,0,w,h);return t},free(){m.width=t.width=m.height=t.height=0}}}
 /* khách ăn từng miếng, đếm số */
-async function rkEat(E,{who,food,n=3,mouth=[150,560],at,line,lines}){const v=E.view;v.mood='dung';for(let i=0;i<n;i++){const L=lines?lines[i]:['One bite!','Two bites!','Three bites!'][i];E.ask(L);const q=at(i);await E.do({hint:()=>({t:'tap',x:at(i)[0],y:at(i)[1]}),dbg:()=>({p:at(i)}),down(x,y){const p=at(i);if(Math.hypot(x-p[0],y-p[1])<130)this.done()}});E.hush();const b=v.bite={i,x:q[0],y:q[1],k:1,s:1};v.eaten=i+1;v.mood='ngac';rkSnd('whoosh',.4);E.tw(b,{x:mouth[0]},.45);await E.tw(b,{y:mouth[1]-50},.25,rkO);E.tw(b,{k:.5},.2);await E.tw(b,{y:mouth[1]},.2);v.bite=null;v.mood='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);v.sq=.05;E.tw(v,{sq:0},.18);E.dots(mouth[0],mouth[1],v.crumb||'#e99a45',4,170);await E.wait(.24)}v.fat=(v.fat||0)+.035;E.hearts(mouth[0],mouth[1]-130,3);E.spill(mouth[0],mouth[1]-60,4);await E.wait(.35)}}
+async function rkEat(E,{who,food,n=3,mouth=[150,560],at,line,lines}){const v=E.view;v.mood='dung';for(let i=0;i<n;i++){const L=lines?lines[i]:['Take one bite!','Take two bites!','Take three bites!'][i];E.ask(L);const q=at(i);await E.do({hint:()=>({t:'tap',x:at(i)[0],y:at(i)[1]}),dbg:()=>({p:at(i)}),down(x,y){const p=at(i);if(Math.hypot(x-p[0],y-p[1])<130)this.done()}});E.hush();const b=v.bite={i,x:q[0],y:q[1],k:1,s:1};v.eaten=i+1;v.mood='ngac';rkSnd('whoosh',.4);E.tw(b,{x:mouth[0]},.45);await E.tw(b,{y:mouth[1]-50},.25,rkO);E.tw(b,{k:.5},.2);await E.tw(b,{y:mouth[1]},.2);v.bite=null;v.mood='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);v.sq=.05;E.tw(v,{sq:0},.18);E.dots(mouth[0],mouth[1],v.crumb||'#e99a45',4,170);await E.wait(.24)}v.fat=(v.fat||0)+.035;E.hearts(mouth[0],mouth[1]-130,3);E.spill(mouth[0],mouth[1]-60,4);await E.wait(.35)}}
 /* ---------- BÁNH KẾP ---------- */
 const RKTOP=['k-bowl','k-shell1','k-shell2','k-whisk','k-bin','k-ban-slices'];
 function rkPrep(E,extra){const st={B:{mix:0,a:0},bin:0,whisk:{x:290,y:800,on:1,rest:1}};st.bg=['top'];st.draw=c=>{E.bg('top');if(st.chop){rkChopDraw(E,st.chop);return}extra?.(c);E.shad(80,830,56,54,.14);E.im('k-bin',76,822,116,0,1+st.bin*.08,1-st.bin*.08);rkBowl(E,st.B);const w=st.whisk;if(w.on)w.rest?E.im('k-whisk',290,826,80,1.45):E.im('k-whisk',w.x+70,w.y+92,82,-.62);rkEggDraw(E,st.egg);rkPourDraw(E,st.pour);const d=st.drop;if(d)E.im(d.pic,d.x,d.y+(d.y===300?Math.sin(E.T*4)*6:0),d.w,d.r)};return st}
@@ -2531,7 +2542,7 @@ function rkKep(){
    honey:[`<path d="M-66-14q30-22 66-22t68 22q4 20-8 22-4 34-14 34t-10-32q-10 4-18 0-2 50-14 50t-12-50q-12 4-22-2-4 22-12 20t-10-26q-12-2-14-16z" fill="#f5a51c" ${A.K(4)}/><path d="M-40-18q16-8 34-8" stroke="#ffe08a" stroke-width="6" stroke-linecap="round" fill="none"/>`,-72,-42,146,108]}),
   bgs(V){const A=rkArt();return rkBgs('kep',A,V,{tex:'tx-pinkcloth',hall:A.lamp(66,V,190,'p')+A.lamp(374,V,190,'p'),pics:[['m-milk',240,302,50],['m-egg',310,302,72],['flour',380,302,50]]})},
   async run(E){
-   await rkOrder(E,{who:'rosie',chef:'pip-bep',line:'Pancakes, please!',pic:'k-pancakes'});
+   await rkOrder(E,{who:'rosie',chef:'pip-bep',line:'Hello! I want some pancakes, please!',pic:'k-pancakes'});
    await rkCatch(E,{words:['egg','milk','flour','butter','banana'],pool:['cheese','potato','carrot','tomato','lemon']});
    /* bàn làm bột */
    const st=rkPrep(E);await E.show(st);
@@ -2563,7 +2574,7 @@ function rkKep(){
      /* kéo chảo đi hứng */
      await E.do({hint:null,dbg:()=>({dragTo:[o.x,PY]}),move(x,y,dx){s.px=Math.max(130,Math.min(310,s.px+dx))},down(x){if(E.p&&Math.abs(x-s.px)>150)s.px=Math.max(130,Math.min(310,x))},step(dt){o.vy+=1080*dt;o.y+=o.vy*dt;o.x+=o.vx*dt;if(o.x<120||o.x>320)o.vx*=-1;o.r+=dt*(o.vy<0?6.6:6.6);if(!E.p&&o.vy>0)s.px+=Math.max(-90*dt,Math.min(90*dt,o.x-s.px));if(o.vy>0&&o.y>PY-14){if(Math.abs(o.x-s.px)<100){ok=true;this.done()}else{o.vy=-760;o.vx=(s.px-o.x)*1.1;rkSnd('boing',.5);E.puffs(o.x,PY+60,5,.5)}}}})}
     E.hush();s.ck=null;s.done=1;ting();popS();rkSnd('sizz',.5);E.burst(s.px,PY-20,'star',7,300);E.spill(s.px,PY-70,4);await E.wait(.7);
-    s.size=0;const h=s.fly={x:s.px,y:PY,r:0,k:.92};E.tw(h,{x:356,k:.52},.5);E.tw(h,{r:6.283},.5);await E.tw(h,{y:560},.22,rkO);await E.tw(h,{y:852-s.stack*17},.28,t=>t*t);s.stack++;s.fly=null;rkSnd('clink',.4);E.say(['One pancake!','Two pancakes!','Three pancakes!'][n]);await E.wait(1.3)}
+    s.size=0;const h=s.fly={x:s.px,y:PY,r:0,k:.92};E.tw(h,{x:356,k:.52},.5);E.tw(h,{r:6.283},.5);await E.tw(h,{y:560},.22,rkO);await E.tw(h,{y:852-s.stack*17},.28,t=>t*t);s.stack++;s.fly=null;rkSnd('clink',.4);E.say(['There is one pancake!','There are two pancakes!','There are three pancakes!'][n]);await E.wait(1.3)}
    /* mang ra cho Rosie */
    const v={bg:['hall','bar'],mood:'dung',sq:0,fat:0,left:3,hn:0};v.draw=c=>{E.bg('hall');E.chr('pip-bep','thich',340,664-Math.abs(Math.sin(E.T*3))*6,.84);E.chr('rosie',v.mood,142,672,1.15,v.sq+v.fat*.7);E.bg('bar');E.spr('plate',228,704,.9);const n=3-(v.eaten||0);for(let i=0;i<n;i++)E.spr('pck',228+(i%2?4:-3),676-i*25,.86);if(n&&v.hn>0){c.save();c.globalAlpha=Math.min(1,v.hn*2);E.spr('honey',228,662-(n-1)*25,1.05,0,1,.3+v.hn*.7);c.restore()}const h=v.jar;if(h){if(h.fl){c.strokeStyle='#c9780c';c.lineCap='round';c.lineWidth=17;c.beginPath();c.moveTo(h.x-46,h.y+14);c.quadraticCurveTo(230,h.y+20,230,600);c.stroke();c.strokeStyle='#f5a51c';c.lineWidth=11;c.stroke()}E.im('mx-29:10',h.x,h.y,120,h.r)}const b=v.bite;if(b)E.spr('pck',b.x,b.y,.86*b.k)};
    await E.show(v);const h=v.jar={x:330,y:420,r:0,f:0};let hold=0;E.ask('Pour the honey!');await E.do({hint:()=>({t:'tap',x:h.x,y:h.y+10}),dbg:()=>({p:[h.x,h.y],hold:1500}),down(){hold=1;E.tw(h,{x:296,y:440,r:-1.8},.3)},up(){hold=0;if(!this.over)E.tw(h,{x:330,y:420,r:0},.3)},step(dt){h.fl=hold&&h.r<-1.5;if(h.fl){v.hn=Math.min(1,v.hn+dt/1);if(v.hn>=1)this.done()}}});h.fl=0;E.hush();ting();await E.tw(h,{x:600,r:0},.4);v.jar=null;
@@ -2594,7 +2605,7 @@ function rkPiz(){
    plate:[`<ellipse rx="190" ry="26" fill="#fff" ${A.K(5)}/><ellipse cy="-3" rx="150" ry="15" fill="#e8eef6"/>`,-196,-32,392,64]}),
   bgs(V){const A=rkArt(),fl=(x,y,k)=>A.g(x,y,k,A.SP.flame[0]);const b=rkBgs('piz',A,V,{tex:'tx7-butcher',hall:oven(A,330,500,.8,fl(-48,112,1.2)+fl(20,120,1.3)),pics:[['p-saucebowl',246,302,60],['p-cheesebowl',312,302,64],['p-tomatoes',380,302,58]]});b.oven={s:A.wall(V,'piz')+oven(A,220,470,1.42)+A.bench(V,680,'url(#steel)','#d8432f','#fff3')};return b},
   async run(E){
-   await rkOrder(E,{who:'rory',chef:'bruno',line:'Pizza, please!',pic:'p-done',pw:138});
+   await rkOrder(E,{who:'rory',chef:'bruno',line:'Hello! I want a pizza, please!',pic:'p-done',pw:138});
    await rkCatch(E,{words:['cheese','tomato','mushroom','olive','onion'],pool:['corn','banana','egg','potato']});
    /* xoay bột rồi hứng */
    const d={bg:['kit'],x:220,y:450,k:.5,r:0,v:0,p:0,bx:220,m:'dung',sq:0,ln:0};
@@ -2620,7 +2631,7 @@ function rkPiz(){
    z.tool={b:'p-cheesebowl',bx:220,by:800};await paint('Sprinkle the cheese!',z.P2,.15,(x,y)=>{z.tool.bx=x+50;z.tool.by=y-60;z.tool.br=-.7;E.dots(x,y-20,'#ffd84a',1,90)});await E.tw(z.tool,{bx:620},.35);z.tool=null;
    const X=[70,170,270,370],all=sh(Object.keys(RKPT)),want=all.slice(0,5);z.T=all.slice(0,4).map((id,i)=>({id,x:X[i],in:1}));z.T.forEach((t,i)=>E.tw(t,{in:0},.35+i*.08,rkB));
    const spot=[];for(let i=0;i<36;i++){const a=i*2.39996,q=Math.sqrt((i+.8)/36.5)*w*.345;spot.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}
-   await E.wait(.4);for(const [i,id] of want.entries()){if(!z.T.some(t=>t.id===id))break;const L=`Put on the ${id}!`,t=await rkPick(E,z.T,id,L,id);const sd=E.word(id);const ps=[0,1,2,3,4,5].map(j=>spot[(i+j*6)%36]);
+   await E.wait(.4);for(const [i,id] of want.entries()){if(!z.T.some(t=>t.id===id))break;const L=`Put the ${id} on the pizza!`,t=await rkPick(E,z.T,id,L,id);const sd=E.word(id);const ps=[0,1,2,3,4,5].map(j=>spot[(i+j*6)%36]);
     ps.forEach(([x,y],j)=>{const o={id,x:t.x,y:780,k:.6,r:0};setTimeout(()=>{if(!E.ok())return;z.tops.push(o);rkSnd('whoosh',.25,1.5);E.tw(o,{x},.5);E.tw(o,{r:6+j},.5);E.tw(o,{k:1.5},.25,rkO).then(()=>E.tw(o,{k:.92},.25));E.tw(o,{y:Math.min(y,430)-60},.28,rkO).then(()=>E.tw(o,{y},.22,u=>u*u)).then(()=>rkSnd('chop',.25,1.6))},j*90)});
     E.spill(cx,cy,3);await Promise.all([sd,E.wait(1.15)]);const nx=all.find(a=>want.includes(a)&&!z.T.some(q=>q.id===a)&&want.indexOf(a)>i)||all.find(a=>!z.T.some(q=>q.id===a)&&!z.tops.some(q=>q.id===a));await E.tw(t,{in:1},.2);if(nx){t.id=nx;t.up=0;await E.tw(t,{in:0},.25,rkB)}else z.T.splice(z.T.indexOf(t),1)}
    for(const t of z.T)E.tw(t,{in:1},.25);await E.wait(.4);z.T=[];
@@ -2658,7 +2669,7 @@ function rkSus(){
    const belt=y=>{let s=`<rect x="${V.x-10}" y="${y}" width="${V.w+20}" height="54" fill="#4a556e" ${A.K(5.5)}/>`;for(let x=V.x+30;x<V.x+V.w;x+=75)s+=`<circle cx="${x}" cy="${y+34}" r="12" fill="#aab6cc" ${A.K(4)}/>`;return s};
    b.ctrb={s:`<rect x="${V.x-6}" y="486" width="${V.w+12}" height="220" fill="#ffe9c4" ${A.K(5)}/>`+(()=>{let s='';const n=Math.round(V.w/110),q=V.w/n;for(let i=0;i<n;i++)s+=`<path d="M${V.x+i*q+8} 512h${q-16}v196h${16-q}z" fill="#ffd9a0" opacity=".7"/>`;return s})()+`<rect x="${V.x-6}" y="470" width="${V.w+12}" height="30" fill="url(#wood)" ${A.K(5)}/>`+A.bench(V,690,'url(#wood)','#2f7fb8','#fff3')};b.belt={s:A.wall(V,'sus')+A.lan(398,V,166,.6)+belt(390)+belt(570)};b.beltb={s:A.bench(V,800,'url(#wood)','#2f7fb8','#fff3')};delete b.kit;return b},
   async run(E){
-   await rkOrder(E,{who:'momo',chef:'pip-bep',line:'Sushi, please!',pic:'su-done',pw:158});
+   await rkOrder(E,{who:'momo',chef:'pip-bep',line:'Hello! I want some sushi, please!',pic:'su-done',pw:158});
    /* Luna thò chân trộm: gõ đúng chân đang giữ món được đọc */
    const LX=[84,220,356],g={bg:['hall','ctrb'],it:[],m:'dung',ly:1,sq:0};
    g.draw=c=>{E.bg('hall');const ly=600+g.ly*380;E.chr('luna',g.m,220,ly,1.36,g.sq);E.bg('ctrb');for(const o of g.it)E.shad(o.x,694,50,9,.2);for(const [i,o] of g.it.entries()){const pull=o.a>0?Math.sin(E.T*7+i*2)*5:0;E.crit(o.id,o.x+Math.sin((o.no||0)*34)*8*(o.no>0?1:0),634-(o.j||0)-RKI[o.id][3]*.08,{k:.96,m:o.ok?'yum':o.no>0?'no':'scared',up:o.ok,r:o.a>0?pull*.012:0})}
@@ -2706,13 +2717,13 @@ function rkSus(){
    e.step=dt=>{for(const o of B){o.x+=(o.j?-1:1)*62*dt;const a=E.V.x-70;if(o.x>a+R){o.x-=R;o.on=1}if(o.x<a){o.x+=R;o.on=1}o.no=Math.max(0,(o.no||0)-dt)}};
    e.draw=c=>{E.bg('belt');c.strokeStyle='#8b95ad';c.lineWidth=5;c.setLineDash([30,14]);for(const j of [0,1]){c.lineDashOffset=(j?1:-1)*E.T*62;c.beginPath();c.moveTo(E.V.x,Y[j]+14);c.lineTo(E.V.x+E.V.w,Y[j]+14);c.stroke()}c.setLineDash([]);for(const o of B)if(o.on)pt(o.t,o.x+Math.sin(o.no*34)*(o.no>0?7:0),Y[o.j]-6,.9,o.no>0?'no':'happy');E.chr('momo',e.m,92,814,.86,e.sq);E.bg('beltb');e.got.forEach(o=>pt(o.t,o.x,o.y,o.k,'yum'))};
    await E.show(e);const NM={cuc:'cucumber',car:'carrot',sal:'salmon'},NW=['One','Two','Three'],TT=sh(TY),NN=sh([1,2,3]);
-   for(let i=0;i<3;i++){const t=TT[i],n=NN[i],w=NM[t];e.got=[];E.ask(`${NW[n-1]} ${w} ${t==='sal'?'sushi':n>1?'rolls':'roll'}!`);
+   for(let i=0;i<3;i++){const t=TT[i],n=NN[i],w=NM[t];e.got=[];E.ask(`I want ${NW[n-1].toLowerCase()} ${w} ${t==='sal'?'sushi':n>1?'rolls':'roll'}, please!`);
     for(let j=0;j<n;j++){const o=await E.do({dbg:()=>{const o=B.find(o=>o.on&&o.t===t&&o.x>E.V.x+30&&o.x<E.V.x+E.V.w-30);return o&&{p:[o.x,Y[o.j]-40]}},wrong:()=>{const o=B.find(o=>o.on&&o.t!==t&&o.x>E.V.x+30&&o.x<E.V.x+E.V.w-30);return o&&{p:[o.x,Y[o.j]-40]}},down(x,y){if(!E.heard)return;const o=B.filter(o=>o.on).map(o=>[o,Math.hypot(o.x-x,(Y[o.j]-40-y)*.8)]).sort((a,b)=>a[1]-b[1])[0];if(!o||o[1]>76)return;if(o[0].t===t)this.done(o[0]);else{o[0].no=.7;E.bad(w)}}});
-     o.on=0;const f={t,x:o.x,y:Y[o.j]-6,k:.9};e.got.push(f);rkSnd('whoosh',.4);E.tw(f,{x:212+j*88,k:.68},.4);E.tw(f,{y:Math.min(f.y,380)-50},.18,rkO).then(()=>E.tw(f,{y:812},.26,u=>u*u)).then(()=>rkSnd('clink',.4));E.spill(o.x,Y[o.j]-40,1);if(j<n-1){await E.wait(.3);say(en(['One!','Two!'][j]),undefined)}else{E.hush();await E.wait(.2);await Promise.race([E.word(NW[j]),E.wait(1)])}}
+     o.on=0;const f={t,x:o.x,y:Y[o.j]-6,k:.9};e.got.push(f);rkSnd('whoosh',.4);E.tw(f,{x:212+j*88,k:.68},.4);E.tw(f,{y:Math.min(f.y,380)-50},.18,rkO).then(()=>E.tw(f,{y:812},.26,u=>u*u)).then(()=>rkSnd('clink',.4));E.spill(o.x,Y[o.j]-40,1);if(j<n-1){await E.wait(.3);say(en(['That is one!','That is two!'][j]),undefined)}else{E.hush();await E.wait(.2);await Promise.race([say(en(`That is ${NW[j].toLowerCase()}!`),undefined),E.wait(1.6)])}}
     E.good(w);e.m='thich';E.hearts(100,600,3);e.sq=.06;E.tw(e,{sq:0},.4,rkB);await E.wait(.8);e.m='dung';const gg=e.got;gg.forEach((f,j)=>E.tw(f,{x:f.x+460},.35+j*.05,u=>u*u));await E.wait(.45)}
    /* Momo ăn, Luna cũng được mời */
    const P3=[142,222,302],v={bg:['hall','bar'],mood:'dung',lm:'buon',sq:0,fat:0,crumb:'#fffdf0'};v.draw=c=>{E.bg('hall');E.chr('pip-bep','thich',226,650-Math.abs(Math.sin(E.T*3))*6,.8);E.chr('luna',v.lm,346,676,.86,v.ls||0);E.chr('momo',v.mood,92,676,.88,v.sq+v.fat*.6);E.bg('bar');E.im('su2-plate',222,708,300);for(let i=v.eaten||0;i<3;i++){const t=TY[i];E.spr('m_'+t,P3[i],t==='sal'?684:672,.74);E.face('happy',P3[i],t==='sal'?698:686,.5)}const b=v.bite;if(b)E.spr('m_'+TY[b.i],b.x,b.y,.74*b.k)};
-   await E.show(v);await rkEat(E,{n:2,at:i=>[P3[i],680],mouth:[92,555]});v.mood='vui';E.ask('One piece for Luna!');await E.do({hint:{t:'tap',x:302,y:690},dbg:()=>({p:[302,680]}),down(x,y){if(Math.hypot(x-302,y-680)<120)this.done()}});E.hush();const z=v.bite={i:2,x:302,y:680,k:1};v.eaten=3;v.lm='ngac';rkSnd('whoosh',.4);E.tw(z,{x:332},.45);await E.tw(z,{y:480},.25,rkO);E.tw(z,{k:.5},.2);await E.tw(z,{y:556},.2);v.bite=null;v.lm='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);v.ls=.05;E.tw(v,{ls:0},.18);E.dots(332,556,'#ff8a5c',4,170);await E.wait(.24)}E.hearts(330,420,4);E.hearts(110,420,3);E.spill(330,500,4);v.mood='thich';await E.wait(.8)}})}
+   await E.show(v);await rkEat(E,{n:2,at:i=>[P3[i],680],mouth:[92,555]});v.mood='vui';E.ask('Give one piece to Luna!');await E.do({hint:{t:'tap',x:302,y:690},dbg:()=>({p:[302,680]}),down(x,y){if(Math.hypot(x-302,y-680)<120)this.done()}});E.hush();const z=v.bite={i:2,x:302,y:680,k:1};v.eaten=3;v.lm='ngac';rkSnd('whoosh',.4);E.tw(z,{x:332},.45);await E.tw(z,{y:480},.25,rkO);E.tw(z,{k:.5},.2);await E.tw(z,{y:556},.2);v.bite=null;v.lm='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);v.ls=.05;E.tw(v,{ls:0},.18);E.dots(332,556,'#ff8a5c',4,170);await E.wait(.24)}E.hearts(330,420,4);E.hearts(110,420,3);E.spill(330,500,4);v.mood='thich';await E.wait(.8)}})}
 /* ---------- BÁNH SINH NHẬT ---------- */
 function rkCak(){
  const CR={pink:['#ffd6e8','#ff73b0'],yellow:['#fff3c4','#ffc526'],blue:['#d8f0ff','#54b4f5'],green:['#dcf7c8','#5fca58']};
@@ -2738,7 +2749,7 @@ function rkCak(){
    return {hall:{s:A.wall(V,'cak')+A.flags(V,176,20)},bar:b.bar,ngt:{s:`<rect x="${V.x}" y="${V.y}" width="${V.w}" height="${V.h}" fill="url(#night)"/>`+[[60,260],[380,240],[120,340],[350,330],[40,420],[400,450],[220,250],[-120,300],[560,280]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#fff6c8"/>`).join('')+fw(70,300,46,'#ff8fc4')+fw(376,290,50,'#ffd23f')+A.flags(V,176,20)+`<circle cx="220" cy="420" r="240" fill="url(#glow)" opacity=".7"/>`},ben:{s:A.bench(V,760,'url(#lv)','#ff9ac8','#fff5')},top:b.top}},
   async run(E){
    const bals=(a=1)=>{for(const [i,[n,x,y]] of [['r',34,340],['y',84,300],['b',408,330]].entries())E.spr('ba_'+n,x,y+Math.sin(E.T*1.6+i*2)*8,.62*a)};
-   await rkOrder(E,{who:'rory',chef:'pip-bep',line:'A cake, please!',pic:'c-done',pw:118,back:()=>bals(),hat:1});
+   await rkOrder(E,{who:'rory',chef:'pip-bep',line:'Hello! I want a birthday cake, please!',pic:'c-done',pw:118,back:()=>bals(),hat:1});
    /* nguyên liệu nhảy vào bát */
    const X=[76,220,364],g={bg:['hall','ben'],it:[],lv:0,wob:0,egg:null};
    g.draw=c=>{E.bg('hall');E.bg('ben');const w=1+Math.sin(E.T*30)*.02*g.wob,by=600;E.shad(220,780,120,12,.25);E.spr('bwb',220,by,1,0,w);if(g.lv>0)E.spr('bat',220,by+26-g.lv*22,.8+g.lv*.2);for(const o of g.it)if(o.fly&&o.y<by+40)E.crit(o.id,o.x,o.y,{k:o.k,m:'scared',up:1,r:o.r});
@@ -2768,11 +2779,11 @@ function rkCak(){
    K.step=dt=>{K.sw+=dt};K.draw=c=>{E.bg(K.bgn);E.bg('ben');const q=K.cr;if(q||K.n<3){c.fillStyle='#ffc526';c.strokeStyle=RCO;c.lineWidth=5;c.beginPath();c.rect(E.V.x-6,196,E.V.w+12,16);c.fill();c.stroke()}cake(c,q?'scared':'happy');if(q){const i=K.n,a=q.a,x0=220+q.cx,L=170,hx=x0+Math.sin(a)*70,hy=204+70*Math.cos(a);if(!q.dr){q.x=x0+Math.sin(a)*L;q.y=204+Math.cos(a)*L+94}c.strokeStyle=RCO;c.lineCap='round';c.lineWidth=7;c.beginPath();c.moveTo(x0,204);c.lineTo(hx,hy);c.stroke();if(!q.dr){c.lineWidth=5;c.beginPath();const w=110*TW[i];c.moveTo(q.x-w,q.y-90);c.lineTo(hx,hy);c.lineTo(q.x+w,q.y-90);c.stroke()}E.spr('spg',q.x,q.y,TW[i],q.dr?0:-a*.5,1,TH[i]/TW[i]);E.face('scared',q.x,q.y-34,.85);E.spr('hook',hx,hy);E.spr('crane',x0,204)}K.ex?.(c)};
    await E.show(K);
    for(let i=0;i<3;i++){const q=K.cr={a:0,cx:0,dr:0};E.ask('Stack the cake!');for(;;){q.dr=0;const t0=E.T;await E.do({hint:{t:'tap',x:220,y:480,w:4},dbg:()=>Math.abs(q.a)<.12?{p:[220,480]}:{},step(){const t=E.T-t0;q.a=Math.sin(t*1.9)*.62},down(){this.done()}});q.dr=1;const off=q.x-220-(i?K.x[i-1]*.5:0);rkSnd('whoosh',.4);await E.tw(q,{y:TY[i]},.32,u=>u*u);if(Math.abs(off)<TW[i]*100){K.x[i]=Math.max(-16,Math.min(16,off*.35));K.n=i+1;K.cr=null;K.tl=1+Math.abs(off)/30;E.tw(K,{tl:0},1.1);rkSnd('chop',.7,.5);E.puffs(220,TY[i],8,.5,130);ting();E.spill(220,TY[i]-60,3);break}rkSnd('boing',.6);E.tw(q,{x:220},.35);await E.tw(q,{y:380},.35,rkO)}
-    E.hush();await E.wait(.35);say(en(['One!','Two!','Three!'][i]),undefined);await E.wait(.7)}
+    E.hush();await E.wait(.35);await Promise.race([say(en(['There is one cake!','There are two cakes!','There are three cakes!'][i]),undefined),E.wait(2)])}
    /* bắn kem theo màu */
    const XX=[70,170,270,370],C4=sh(Object.keys(CR)),TR=C4.map((id,i)=>({id,x:XX[i],in:1}));let bg=null;K.ex=c=>{rkTrays(E,K.T||[],(t,x,y)=>K.dt(t,x,y));if(bg){if(bg.fl){c.lineCap='round';for(const [s,w] of [[RCO,28],[CR[bg.id][1],20]]){c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.moveTo(bg.x-52,bg.y+50);c.quadraticCurveTo(bg.x-70,bg.y+66,bg.tx,bg.ty);c.stroke()}}E.spr('bg_'+bg.id,bg.x,bg.y,1+(bg.fl?Math.sin(E.T*22)*.03:0))}};K.dt=(t,x,y)=>E.spr('bg_'+t.id,x,y-26,.56);
    K.T=TR;TR.forEach((t,i)=>E.tw(t,{in:0},.35+i*.07,rkB));await E.wait(.45);
-   for(let i=0;i<3;i++){const id=C4[(i*3+1)%4],L=`${cap(id)} cream!`,t=await rkPick(E,TR,id,L,id);K.coat[i]=id;const w=290*TW[i],x0=220+K.x[i]-w/2;bg={id,x:t.x,y:780,tx:0,ty:0};const px=()=>x0+w*K.cp[i];await E.tw(bg,{x:Math.min(380,x0+90),y:TY[i]-130},.35);E.ask('Squeeze the cream!');let h=0;await E.do({hint:()=>({t:'tap',x:bg.x,y:bg.y+20}),dbg:()=>({p:[bg.x,bg.y],hold:1500}),down(){h=1},up(){h=0},step(dt){bg.fl=h;if(h){K.cp[i]=Math.min(1,K.cp[i]+dt/1.1);if((this.s=(this.s||0)-dt)<0){this.s=.3;rkSnd('pour',.4,.8)}if(Math.random()<.3)E.dots(px(),TY[i]-60,CR[id][1],1,160)}bg.tx=px();bg.ty=TY[i]-64;bg.x+=(Math.min(E.V.x+E.V.w-66,px()+84)-bg.x)*Math.min(1,dt*10);if(K.cp[i]>=1)this.done()}});
+   for(let i=0;i<3;i++){const id=C4[(i*3+1)%4],L=`Get the ${id} cream!`,t=await rkPick(E,TR,id,L,id);K.coat[i]=id;const w=290*TW[i],x0=220+K.x[i]-w/2;bg={id,x:t.x,y:780,tx:0,ty:0};const px=()=>x0+w*K.cp[i];await E.tw(bg,{x:Math.min(380,x0+90),y:TY[i]-130},.35);E.ask('Squeeze the cream!');let h=0;await E.do({hint:()=>({t:'tap',x:bg.x,y:bg.y+20}),dbg:()=>({p:[bg.x,bg.y],hold:1500}),down(){h=1},up(){h=0},step(dt){bg.fl=h;if(h){K.cp[i]=Math.min(1,K.cp[i]+dt/1.1);if((this.s=(this.s||0)-dt)<0){this.s=.3;rkSnd('pour',.4,.8)}if(Math.random()<.3)E.dots(px(),TY[i]-60,CR[id][1],1,160)}bg.tx=px();bg.ty=TY[i]-64;bg.x+=(Math.min(E.V.x+E.V.w-66,px()+84)-bg.x)*Math.min(1,dt*10);if(K.cp[i]>=1)this.done()}});
     E.hush();ting();bg.fl=0;t.up=0;const bb=bg;K.tl=1;E.tw(K,{tl:0},.6);E.spill(220,TY[i]-50,3);await E.tw(bb,{x:620},.3);bg=null;await E.wait(.15)}
    /* trang trí */
    TR.forEach((t,i)=>E.tw(t,{in:1},.2));await E.wait(.25);const DE={strawberries:['c-berries','ber'],sprinkles:['c-sprinkles','spr'],chocolate:['mx-29:5','cho']},T2=sh(Object.keys(DE)).map((id,i)=>({id,x:[84,220,356][i],in:1}));K.dt=(t,x,y)=>E.im(DE[t.id][0],x,y-28,74);K.T=T2;T2.forEach((t,i)=>E.tw(t,{in:0},.35+i*.07,rkB));await E.wait(.45);
@@ -2780,7 +2791,7 @@ function rkCak(){
    T2.forEach(t=>E.tw(t,{in:1},.2));await E.wait(.25);K.T=[];
    /* nến: tối đèn, vuốt để thổi */
    K.can=.001;await E.tw(K,{can:1},.5,rkB);rkSnd('chop',.4);await E.tw(E,{fade:1},.25);K.bgn='ngt';K.fr=1;K.lit=[1,1,1];const ex=K.ex;K.wn=[];K.ex=c=>{FR.forEach((n,i)=>E.chr(n,K.done?'thich':'dung',[78,220,362][i],944-Math.abs(Math.sin(E.T*2.4+i))*6,.68));c.lineCap='round';for(const w of K.wn){c.globalAlpha=Math.max(0,1-w.t);c.strokeStyle='#d8f6ff';c.lineWidth=9;c.beginPath();c.moveTo(w.x,w.y);c.bezierCurveTo(w.x+40,w.y-24,w.x+70,w.y+24,w.x+120,w.y);c.stroke();c.globalAlpha=1}};const os=K.step;K.step=dt=>{os(dt);K.wd=Math.max(0,(K.wd||0)-dt*1.4);for(const w of K.wn){w.t+=dt*1.3;w.x+=dt*420}K.wn=K.wn.filter(w=>w.t<1)};await E.tw(E,{fade:0},.35);
-   E.ask('Blow out the candles!');for(let i=0;i<3;i++){await E.do({hint:{t:'line',x:80,y:380,x2:320,y2:380},dbg:()=>({swipe:[90,340,330,340]}),move(x,y,dx){if(Math.abs(dx)>1)K.wd=Math.min(1,(K.wd||0)+Math.abs(dx)*.012);if(E.p.mv>150){E.p.mv=0;this.done()}},up(x,y,q){if(q.mv<14)this.done()}});rkSnd('whoosh',.8,.8);K.wd=1;for(let j=0;j<3;j++)K.wn.push({x:20+j*26,y:320+j*32,t:0});await E.wait(.25);await E.tw(K.lit,{[i]:0},.2);E.puffs(186+i*34+K.x[2],320,5,.45,60);ting();if(i===2)E.hush();say(en(['One!','Two!','Three!'][i]),undefined);await E.wait(.6)}
+   E.ask('Blow out the candles!');for(let i=0;i<3;i++){await E.do({hint:{t:'line',x:80,y:380,x2:320,y2:380},dbg:()=>({swipe:[90,340,330,340]}),move(x,y,dx){if(Math.abs(dx)>1)K.wd=Math.min(1,(K.wd||0)+Math.abs(dx)*.012);if(E.p.mv>150){E.p.mv=0;this.done()}},up(x,y,q){if(q.mv<14)this.done()}});rkSnd('whoosh',.8,.8);K.wd=1;for(let j=0;j<3;j++)K.wn.push({x:20+j*26,y:320+j*32,t:0});await E.wait(.25);await E.tw(K.lit,{[i]:0},.2);E.puffs(186+i*34+K.x[2],320,5,.45,60);ting();if(i===2)E.hush();await Promise.race([say(en(['One candle is out!','Two candles are out!','Three candles are out!'][i]),undefined),E.wait(2)])}
    K.done=1;fanfare();E.hearts(220,700,6);E.burst(220,360,'star',10,360);E.spill(220,360,5);await E.wait(1);
    /* cắt bánh nhìn từ trên */
    const z={bg:['top'],cu:[],wh:{x:372,y:720,a:.12}},cx=220,cy=430;z.draw=c=>{E.bg('top');E.shad(cx+8,cy+12,196,196,.2);const ci=(r,f,s=6)=>{c.fillStyle=f;c.strokeStyle=RCO;c.lineWidth=s;c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.stroke()};ci(190,'#fff');ci(164,CR[K.coat[0]][1]);ci(120,CR[K.coat[1]][1]);ci(76,CR[K.coat[2]][1]);for(let i=0;i<9;i++){const a=i*.698+.2;E.im('strawberry',cx+Math.cos(a)*142,cy+Math.sin(a)*142,34,a)}for(let i=0;i<22;i++){const a=i*2.4;c.fillStyle=['#ff5d8f','#ffd23f','#4cc9f0','#7bd389','#fff'][i%5];c.beginPath();c.arc(cx+Math.cos(a)*(92+i%3*7),cy+Math.sin(a)*(92+i%3*7),5,0,7);c.fill()}E.face('happy',cx,cy,1.3);c.lineCap='round';for(const q of z.cu){c.strokeStyle='#6d3a18';c.lineWidth=9;c.beginPath();c.moveTo(cx-Math.cos(q.a)*166,cy-Math.sin(q.a)*166);c.lineTo(cx+Math.cos(q.a)*166*(q.p*2-1),cy+Math.sin(q.a)*166*(q.p*2-1));c.stroke()}const h=z.wh;E.spr('edge',h.x,h.y,1,h.a)};
@@ -2788,7 +2799,7 @@ function rkCak(){
    /* chia bánh cho từng bạn */
    const FX=[82,220,358],G=sh(FR).map((f,i)=>({n:f,x:FX[i],m:'dung',sq:0})),p={bg:['ngt','ben'],pc:[],fl:null};p.draw=c=>{E.bg('ngt');bals();E.chr('pip-bep','thich',220,560-Math.abs(Math.sin(E.T*3))*8,.8);const im=p.want&&E.idle>4;for(const f of G)E.chr(f.n,f.m,f.x+Math.sin((f.no||0)*34)*6*(f.no>0?1:0),772-Math.abs(Math.sin(E.T*(im&&f.n===p.want?7:2.4)+f.x))*(im&&f.n===p.want?22:5),.86,f.sq);E.bg('ben');for(const f of G)if(f.got)E.spr('piece',f.x,772,.8);p.pc.forEach((q,i)=>{E.spr('piece',q.x,q.y,.9);E.im('strawberry',q.x-4,q.y-56,28)})};
    p.pc=[0,1,2].map(i=>({x:FX[i],y:880}));await E.show(p);
-   for(const w of sh(FR)){p.want=w;E.ask(`One piece for ${cap(w)}!`);const f=await E.do({dbg:()=>({p:[G.find(f=>f.n===w).x,660]}),wrong:()=>{const f=G.find(f=>f.n!==w&&!f.got);return f&&{p:[f.x,660]}},down(x,y){if(!E.heard||y<500)return;const f=G.map(f=>[f,Math.abs(f.x-x)]).sort((a,b)=>a[1]-b[1])[0][0];if(f.got||y>800)return;if(f.n===w)this.done(f);else{f.no=.7;boop();E.ask(E.line)}},step(dt){for(const f of G)f.no=Math.max(0,(f.no||0)-dt)}});
+   for(const w of sh(FR)){p.want=w;E.ask(`Give one piece to ${cap(w)}!`);const f=await E.do({dbg:()=>({p:[G.find(f=>f.n===w).x,660]}),wrong:()=>{const f=G.find(f=>f.n!==w&&!f.got);return f&&{p:[f.x,660]}},down(x,y){if(!E.heard||y<500)return;const f=G.map(f=>[f,Math.abs(f.x-x)]).sort((a,b)=>a[1]-b[1])[0][0];if(f.got||y>800)return;if(f.n===w)this.done(f);else{f.no=.7;boop();E.ask(E.line)}},step(dt){for(const f of G)f.no=Math.max(0,(f.no||0)-dt)}});
     E.hush();ting();p.want=null;const q=p.pc.pop();p.pc.unshift(q);f.m='ngac';rkSnd('whoosh',.4);E.tw(q,{x:f.x},.4);await E.tw(q,{y:740},.22,rkO);await E.tw(q,{y:772},.16);p.pc.shift();f.got=1;f.m='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);f.sq=.05;E.tw(f,{sq:0},.18);E.dots(f.x,650,'#b5733f',4,170);await E.wait(.24)}E.hearts(f.x,560,3);E.spill(f.x,620,3);await E.wait(.3)}
    await E.wait(.5)}})}
 /*RKJSEND*/
@@ -2844,9 +2855,8 @@ function vnSnd(n,vol=.5,rate=1){try{AC=AC||new (window.AudioContext||window.webk
 /* chọn từ: ưu tiên từ lâu chưa gặp. pool: [từ, hình ('mx-30:0' | tên file | 'e:mã emoji')] */
 function vnPick(ls,pool,n){let old=[];try{old=JSON.parse(localStorage.getItem('pip-vn-'+ls)||'[]')}catch(e){}const p=sh(pool).sort((a,b)=>old.lastIndexOf(a.w)-old.lastIndexOf(b.w)).slice(0,n);try{localStorage.setItem('pip-vn-'+ls,JSON.stringify([...old,...p.map(x=>x.w)].slice(-60)))}catch(e){}return sh(p)}
 const vnPool=L=>L.map(([w,k])=>k.startsWith('e:')?{w,e:k.slice(2)}:{w,k});
-const vnCap=w=>w[0].toUpperCase()+w.slice(1)+'!';
 /* near: nhóm từ dễ nhầm, không đứng chung một câu */
-function vnRounds(tgs,pool,q,near=[]){return tgs.map((t,i)=>{const o=[t],bad=(a,b)=>a.w===b.w||near.some(n=>n.includes(a.w)&&n.includes(b.w))||RCG.some(n=>n.includes(a.w)&&n.includes(b.w));for(const x of sh(pool)){if(o.length>2)break;if(!o.some(y=>bad(x,y)))o.push(x)}const u=typeof q==='function'?q(t,i):q.replace('X',t.w);return {tg:{...t,q:u,a:vnCap(t.w)},opts:sh(o),miss:0,src:t}}).map(r=>{r.opts=r.opts.map(x=>x===r.src?r.tg:x);return r})}
+function vnRounds(tgs,pool,q,near=[]){return tgs.map((t,i)=>{const o=[t],bad=(a,b)=>a.w===b.w||near.some(n=>n.includes(a.w)&&n.includes(b.w))||RCG.some(n=>n.includes(a.w)&&n.includes(b.w));for(const x of sh(pool)){if(o.length>2)break;if(!o.some(y=>bad(x,y)))o.push(x)}const u=typeof q==='function'?q(t,i):q.replace('X',t.w);return {tg:{...t,q:u,a:itS(t.w)},opts:sh(o),miss:0,src:t}}).map(r=>{r.opts=r.opts.map(x=>x===r.src?r.tg:x);return r})}
 /* khung: chuỗi màn chơi, chuyển màn bằng vòng tròn khép mở */
 function vnGame(key,best,art,o){
  const K=vnKit();let L=null,si=-1,cur=null,fd=0,fs=0,col=o.col||'#fff',bz=0;
@@ -2910,7 +2920,7 @@ function tubGame(){greeted=true;RETRY=()=>tubGame();const k=vnKit(),{g,K,O}=k,RN
  const pp=(x,y,q)=>[.5+x/250,1+y/250,q],PART={ears:[pp(-90,-192,.34),pp(84,-204,.36)],nose:[pp(0,-134,.3)],cheeks:[pp(-60,-120,.28),pp(60,-120,.28)],tummy:[pp(0,-58,.42)],feet:[pp(-24,-12,.26),pp(24,-12,.26)],tail:[pp(72,-42,.24)],hands:[pp(-59,-32,.24),pp(56,-32,.24)]};
  const pool=vnPool([['shampoo','shampoo'],['soap','mx-30:0'],['towel','towel'],['duck','duck'],['sponge','d-sponge'],['toothbrush','mx-30:1'],['toothpaste','mx-30:2'],['tissues','mx-30:6'],['toilet paper','mx-30:3']]);
  const parts=sh(Object.keys(PART)).slice(0,5);
- const rounds=[...vnRounds(vnPick('tub',pool,4),pool,'Find the X!',[['shampoo','soap'],['toothbrush','toothpaste'],['tissues','toilet paper']]),...parts.map(w=>({tg:{w,q:`Wash the ${w}!`,a:vnCap(w)},opts:[],miss:0}))];
+ const rounds=[...vnRounds(vnPick('tub',pool,4),pool,'Find the X!',[['shampoo','soap'],['toothbrush','toothpaste'],['tissues','toilet paper']]),...parts.map(w=>({tg:{w,q:`Wash the ${w}!`,a:itS(w)},opts:[],miss:0}))];
  const mud={};parts.forEach(w=>mud[w]=1);let mood='s',Z=1,tz=1,foam=[],shake=0,joy=0,wet=[];
  const inv=(x,y)=>[220+(x-220)/Z,500+(y-500)/Z],out=(x,y)=>[220+(x-220)*Z,500+(y-500)*Z];
  function scene(E,c,mid){const V=E.V,T=E.T,b=E.BG.a;c.save();if(Z!==1){c.translate(220,500);c.scale(Z,Z);c.translate(-220,-500);if(b)c.drawImage(b,V.x,V.y,V.w,V.h)}else E.bg('a');
@@ -2930,7 +2940,7 @@ function tubGame(){greeted=true;RETRY=()=>tubGame();const k=vnKit(),{g,K,O}=k,RN
    ()=>{/* kỳ cọ: nghe tên bộ phận, chạm hoặc chà đúng chỗ */let sp=[352,560],on=0,sel=null,pt=null,dw=0,dp=null,last=null,ms=[];tz=1.28;
     const near=(x,y)=>{let b=null,d=46;for(const w in PART)for(const [a,q] of PART[w]){const [px,py]=at(a,q),v=Math.hypot(px-x,py-y);if(v<d){d=v;b=w}}return b};
     const wipe=(x,y)=>{let h=0;ms=ms.filter(m=>{if(Math.hypot(m.x-x,m.y-y)<80*m.k){h=1;E.puffs(m.x,m.y,3,.5);return false}return true});if(h)vnSnd('scrub',.4);return h};
-    const pickP=w=>{if(!E.heard||sel||!w||mud[w]===0)return;E.heard=false;dw=0;if(w===E.rounds[E.k].tg.w){sel=w;mood='l';E.good();E.pr={t:'Scrub, scrub, scrub!',i:0}}
+    const pickP=w=>{if(!E.heard||sel||!w||mud[w]===0)return;E.heard=false;dw=0;if(w===E.rounds[E.k].tg.w){sel=w;mood='l';E.good();E.pr={t:"Let's scrub the pig!",i:0}}
       else{shake=1;g3Snd('splat',.8);for(let i=0;i<5;i++)ms.push({x:E.V.x+E.V.w/2+(RND()-.5)*Math.min(E.V.w,560)*.86,y:230+i*130+RND()*50,k:.7+RND()*.6,r:RND()*6,t:0});E.bad();E.ask()}};
     const clean=()=>{const w=sel;sel=null;mood='h';mud[w]=0;joy=1;E.pr=null;popS();const [px,py]=out(...at(PART[w][0][0],PART[w][0][1]));E.fling('gs'+'gov'[E.k%3],px,py,.8);E.fling('gs'+'gov'[(E.k+1)%3],px,py,.6);E.spill(px,py,8);E.after(900,()=>{if(E.k>=E.NQ){E.next()}else E.ask()})};
     return {start(){mood='h';E.ask()},
@@ -3050,7 +3060,7 @@ function laundryGame(){greeted=true;RETRY=()=>laundryGame();const k=vnKit(),{g,K
      go(){vnSnd('whoosh',.4)},right(p){p.gone=1;ins.push(p.it);chew=1;vnSnd('chomp',.9,.8);E.boom(220,500,.6,['fo'],8);E.spill(220,470,8)},wrong(){chew=-.5;vnSnd('boing',.6,.7);for(let i=0;i<10;i++)E.parts.push({s:'bub',x:220,y:500,vx:(RND()-.5)*320,vy:-80-RND()*160,g:-60,k:.1+RND()*.25,t:0,d:1.3})}});
     return {...S,step(dt){S.step(dt);if(chew>0)chew=Math.max(0,chew-dt);else if(chew<0)chew=Math.min(0,chew+dt)},draw(c){E.bg('a');mach(E,c,220,476,.95,{e:chew>0?'eh':'e0',sq:chew>0?Math.sin(chew*24)*.03:chew<0?-.05:Math.sin(E.T*3)*.008});S.draw(c)}}},
    ()=>{/* xoay lồng giặt */let rot=0,v=0,on=0,la=0,lp=null,pr=0,done=0;const N=34,G=['g','o','v'].map((x,i)=>({c:x,a:i*2.09+1}));
-    return {start(){E.prompt('Round and round!')},down(x,y){on=1;la=Math.atan2(y-498,x-220);lp=[x,y]},move(x,y){if(!on||done)return;const a=Math.atan2(y-498,x-220);let d=a-la;d=Math.atan2(Math.sin(d),Math.cos(d));la=a;const L=Math.hypot(x-lp[0],y-lp[1]);lp=[x,y];const q=Math.max(Math.abs(d),L/190);if(q>1.6)return;v+=(d<0?-1:1)*q*3.2;v=Math.max(-13,Math.min(13,v));const o=pr;pr+=q;const n=Math.floor(pr/N*3),m=Math.floor(o/N*3);if(n>m&&n<=3){const gm=G[n-1];gm.dead=1;const gx=220+Math.cos(gm.a+rot)*72,gy=498+Math.sin(gm.a+rot)*72;g3Snd('pop',.9);E.boom(gx,gy,.7,['fo','stars'],12);E.fling('gd'+gm.c,gx,gy,.6);E.spill(gx,gy,7);if(n===3){done=1;on=0;E.pr=null;ting();E.after(1600,()=>E.next())}}},up(){on=0},
+    return {start(){E.prompt('The clothes go round and round!')},down(x,y){on=1;la=Math.atan2(y-498,x-220);lp=[x,y]},move(x,y){if(!on||done)return;const a=Math.atan2(y-498,x-220);let d=a-la;d=Math.atan2(Math.sin(d),Math.cos(d));la=a;const L=Math.hypot(x-lp[0],y-lp[1]);lp=[x,y];const q=Math.max(Math.abs(d),L/190);if(q>1.6)return;v+=(d<0?-1:1)*q*3.2;v=Math.max(-13,Math.min(13,v));const o=pr;pr+=q;const n=Math.floor(pr/N*3),m=Math.floor(o/N*3);if(n>m&&n<=3){const gm=G[n-1];gm.dead=1;const gx=220+Math.cos(gm.a+rot)*72,gy=498+Math.sin(gm.a+rot)*72;g3Snd('pop',.9);E.boom(gx,gy,.7,['fo','stars'],12);E.fling('gd'+gm.c,gx,gy,.6);E.spill(gx,gy,7);if(n===3){done=1;on=0;E.pr=null;ting();E.after(1600,()=>E.next())}}},up(){on=0},
      step(dt){rot+=v*dt;v*=Math.pow(done?.35:.5,dt);if(Math.abs(v)>1.5)E.loop('water',dt,Math.min(.4,Math.abs(v)*.05),.8);if(Math.abs(v)>4&&RND()<dt*5)E.parts.push({s:'bub',x:90+RND()*260,y:330+RND()*60,vx:(RND()-.5)*60,vy:-70,g:-20,k:.1+RND()*.18,t:0,d:1.8})},
      draw(c){const T=E.T;E.bg('a');mach(E,c,220,474,1.02,{rot,water:1,germs:G,e:done?'eh':'ed',shk:Math.sin(T*46)*Math.min(3.5,Math.abs(v)*.4)});const n=Math.min(12,Math.floor(pr/N*13));for(let i=0;i<n;i++)E.spr('fo',50+i*31,684+Math.sin(T*2+i)*4,1.1);if(!on&&!done&&Math.abs(v)<3){c.globalAlpha=.65+.35*Math.sin(T*5);E.spr('arr',220,498,1,(T*1.4)%6.283);c.globalAlpha=1}},
      bot(){return done?null:{rub:[...Array(8)].map((_,i)=>[220+Math.cos(i*.785)*120,498+Math.sin(i*.785)*120]),n:3}}}},
@@ -3082,7 +3092,7 @@ function dishesGame(){greeted=true;RETRY=()=>dishesGame();const k=vnKit(),{g,K,O
  const SPOT=[[-.24,-.2,1],[.22,-.24,.8],[.26,.18,1.05],[0,.02,.7],[-.22,.24,.8],[.02,-.34,.6]];
  const dirty=(E,it,x,y,w,r=0)=>{const c=E.c;c.save();c.translate(x,y);c.rotate(r);E.pic(it,0,0,w);E.spr('gunk',-w*.12,-w*.08,w*.0028,.3);E.spr('gunk',w*.13,w*.12,w*.0022,2);c.restore()};
  const foamLine=(E,y)=>{for(let i=0;i<12;i++)E.spr('fo',62+i*29,y+Math.sin(E.T*2+i)*4,1.05+.2*Math.sin(i*5))};
- const E=vnGame('vn-dish','ch-dish',art,{rounds,col:'#ff8fbd',hello:'So many dirty dishes!',friends:['v-pip-n','v-rosie-l','v-bruno-l','d-plate','d-bowl','d-cup','d-plate-dirty','d-bowl-dirty','d-cup-dirty','d-sponge'],
+ const E=vnGame('vn-dish','ch-dish',art,{rounds,col:'#ff8fbd',hello:'There are so many dirty dishes!',friends:['v-pip-n','v-rosie-l','v-bruno-l','d-plate','d-bowl','d-cup','d-plate-dirty','d-bowl-dirty','d-cup-dirty','d-sponge'],
   intro(c,E){const T=E.T;E.bg('a');foamLine(E,690);E.spr('tap',346,640);c.save();c.translate(180,700);c.rotate(Math.sin(T*1.7)*.045);[['d-plate-dirty',0,-86,190],['d-bowl-dirty',-4,-140,130],['d-plate-dirty',8,-184,150],['d-cup-dirty',2,-238,100],['d-bowl-dirty',-2,-296,112]].forEach(a=>E.im(...a));E.spr('ghg',0,-358-Math.abs(Math.sin(T*3))*9,.9);c.restore();E.spr('gho',62,600-Math.abs(Math.sin(T*3+1))*14,.6);E.spr('ghv',296,596-Math.abs(Math.sin(T*3+2))*14,.5)},
   stages:E=>[
    ()=>{const B=[...Array(9)].map(()=>({x:70+RND()*300,y:RND(),k:.08+RND()*.12})),G=[{c:'g',x:236,y:570,k:.5},{c:'v',x:340,y:800,k:.45}];let lf=0;
@@ -3094,7 +3104,7 @@ function dishesGame(){greeted=true;RETRY=()=>dishesGame();const k=vnKit(),{g,K,O
    ()=>{/* chọn món → kỳ → xịt */let ph=0,cur=null,spots=[],foam=[],sp=[330,700],on=0,last=null,dw=0,z=0,gn=[340,600],n0=1,cnt=0,shine=0;const CX=220,CY=460,W=300;
     const S=vnSel(E,{n:99,tap:1,r:84,hold:1,pos:()=>{const q=122;return [[220-q,400],[220,540],[220+q,400]]},
      item(c,p,s){if(p.gone)return;dirty(E,p.it,p.x+(p.wob?Math.sin(p.wob*24)*14*p.wob:0),p.y+Math.sin(E.T*2+p.ph)*5,130*s,0)},
-     right(p){p.gone=1;cur=p.it;ph=1;z=0;const q=[p.x,p.y];S.fx=q;spots=SPOT.map(a=>({x:CX+a[0]*W,y:CY+a[1]*W,k:a[2],h:1,r:a[0]*9}));foam=[];E.spill(p.x,p.y,4);E.after(500,()=>{if(ph===1)E.pr={t:'Scrub, scrub, scrub!',i:5}})},wrong(){vnSnd('boing',.5)}});
+     right(p){p.gone=1;cur=p.it;ph=1;z=0;const q=[p.x,p.y];S.fx=q;spots=SPOT.map(a=>({x:CX+a[0]*W,y:CY+a[1]*W,k:a[2],h:1,r:a[0]*9}));foam=[];E.spill(p.x,p.y,4);E.after(500,()=>{if(ph===1)E.pr={t:"Let's scrub the dishes!",i:5}})},wrong(){vnSnd('boing',.5)}});
     const rub=(x,y)=>{sp=[x,y];const d=last?Math.hypot(x-last[0],y-last[1]):0;last=[x,y];dw+=d;let hit=0;for(const s of spots)if(s.h>0&&Math.hypot(s.x-x,s.y-y)<62){s.h-=d/190;hit=1;if(s.h<=0){cnt++;g3Snd('splat',.35,1.4);E.fling('gs'+'gov'[cnt%3],s.x,s.y,.6);E.coin(s.x,s.y)}}
      if(Math.hypot(x-CX,y-CY)<150&&dw>24){dw=0;vnSnd('scrub',.32,.8+RND()*.5);if(foam.length<40)foam.push({x:x+(RND()-.5)*40,y:y+(RND()-.5)*36,k:.6+RND()*.6,p:RND()*6})}
      if(spots.every(s=>s.h<=0)&&ph===1){ph=2;on=0;last=null;while(foam.length<16)foam.push({x:CX+(RND()-.5)*220,y:CY+(RND()-.5)*200,k:.8,p:RND()*6});n0=foam.length;ting();E.prompt(`Rinse the ${cur.w}!`)}};
@@ -3118,7 +3128,7 @@ function dishesGame(){greeted=true;RETRY=()=>dishesGame();const k=vnKit(),{g,K,O
      right(p){p.keep=1;p.st='up';p.x=p.tx;p.y=p.ty;vnSnd('clank',.5,1.2);E.boom(p.x,p.y,.7,['stars','drop'],10);E.spill(p.x,p.y,8)},wrong(p){vnSnd('water',.6,.8);for(let i=0;i<8;i++)E.fling('drop',p.hx,740,.8)}});
     const up=[['d-plate',100],['d-bowl',220],['d-cup',340]];
     return {...S,draw(c){const T=E.T;E.bg('d');up.forEach(([n,x])=>E.im(n,x,344,110));E.spr('r1',0,400);S.draw(c,p=>p.keep);E.spr('r1',0,560);for(const x of [90,212,330]){const q=(T*.6+x*.01)%1;c.globalAlpha=1-q;E.spr('drop',x,412+q*70,.6);c.globalAlpha=1}S.draw(c,p=>!p.keep);foamLine(E,846)}}},
-   ()=>({start(){E.end('Clean dishes!')},draw(c){const T=E.T,w=Math.sin(T*2)*.012;E.bg('e');c.save();c.translate(220,760);c.rotate(w);c.translate(-220,-760);for(const x of [96,344]){E.im('d-plate',x,700,150);E.im('d-bowl',x,652,108);E.im('d-plate',x,614,122);E.im('d-cup',x+5,566,82);E.spr('flg',x-4,530)}E.im('d-plate',220,712,190);E.im('d-bowl',220,650,146);E.im('d-plate',220,604,166);E.im('d-bowl',220,552,122);E.im('d-plate',220,512,140);const j=Math.abs(Math.sin(T*3.4))*8;E.ch('pip-n',220,508-j,148);E.spr2('d-bowl',220,366-j,60,Math.PI+Math.sin(T*3)*.06,1,1);c.restore();E.ch('rosie-l',56,838,130);E.ch('bruno-l',386,838,130);for(let i=0;i<6;i++)E.spr('spk',[60,390,150,300,270,40][i],[470,460,430,430,620,640][i],.4+.5*Math.abs(Math.sin(T*2.4+i)))}})]})}
+   ()=>({start(){E.end('The dishes are clean!')},draw(c){const T=E.T,w=Math.sin(T*2)*.012;E.bg('e');c.save();c.translate(220,760);c.rotate(w);c.translate(-220,-760);for(const x of [96,344]){E.im('d-plate',x,700,150);E.im('d-bowl',x,652,108);E.im('d-plate',x,614,122);E.im('d-cup',x+5,566,82);E.spr('flg',x-4,530)}E.im('d-plate',220,712,190);E.im('d-bowl',220,650,146);E.im('d-plate',220,604,166);E.im('d-bowl',220,552,122);E.im('d-plate',220,512,140);const j=Math.abs(Math.sin(T*3.4))*8;E.ch('pip-n',220,508-j,148);E.spr2('d-bowl',220,366-j,60,Math.PI+Math.sin(T*3)*.06,1,1);c.restore();E.ch('rosie-l',56,838,130);E.ch('bruno-l',386,838,130);for(let i=0;i<6;i++)E.spr('spk',[60,390,150,300,270,40][i],[470,460,430,430,620,640][i],.4+.5*Math.abs(Math.sin(T*2.4+i)))}})]})}
 /* ---------- ĐI NGỦ: đèn pin, chải răng, đếm cừu, đắp chăn, giường bay ---------- */
 function bedGame(){greeted=true;RETRY=()=>bedGame();const k=vnKit(),{g,K,O,star}=k,RND=Math.random;
  const moon=(x,y,q)=>g(x,y,q,`<circle r="120" fill="url(#glow)" opacity=".6"/><path d="M14-64a66 66 0 1 0 50 84 54 54 0 0 1-50-84z" fill="url(#gold)" ${K(5)}/><path d="M-36 6q8 8 16 0" ${K(4.5)} fill="none"/><path d="M-20 26q8 6 14-2" ${K(4)} fill="none"/><circle cx="-38" cy="22" r="7" fill="#ff9d5c" opacity=".7"/>`);
@@ -3148,7 +3158,7 @@ function bedGame(){greeted=true;RETRY=()=>bedGame();const k=vnKit(),{g,K,O,star}
  const rounds=vnRounds(tg,pool,'Find the X!',[['toothbrush','toothpaste'],['blanket','pyjamas'],['bed','blanket']]);
  const zz=(E,x,y)=>{const c=E.c;c.font='800 38px "Baloo 2"';c.lineJoin='round';for(let i=0;i<3;i++){const q=(E.T*.4+i/3)%1;c.globalAlpha=Math.min(1,(1-q)*2.5);c.save();c.translate(x+q*46+Math.sin(q*9)*6,y-q*110);c.scale(.5+q*.7,.5+q*.7);c.strokeStyle=O;c.lineWidth=7;c.strokeText('Z',0,0);c.fillStyle='#fff';c.fillText('Z',0,0);c.restore()}c.globalAlpha=1};
  const bed=(E,c,x,y,q,o={})=>{c.save();c.translate(x,y);if(o.r)c.rotate(o.r);c.scale(q,q);if(o.wings)E.spr('wg',0,-6,1.3,0,1,1+Math.sin(E.T*5)*.08);else E.shad(0,104,190,14);E.spr('bB',0,0);if(o.who){c.save();c.beginPath();c.rect(-180,-140,360,206);c.clip();E.ch('rory-s',-66,96+Math.sin(E.T*2)*1.5,184);c.restore();E.spr('teddy',84,34,104)}const u=o.up===undefined?1:o.up,t=14+40*(1-u);E.spr('bQ',0,t,1,0,1,(76-t)/62);E.spr('bF',0,0);c.restore()};
- const E=vnGame('vn-bed','ch-bed',art,{rounds,col:'#0a1348',hello:'Time for bed!',friends:['v-rory-y','v-rory-s','teddy','b-book'],
+ const E=vnGame('vn-bed','ch-bed',art,{rounds,col:'#0a1348',hello:"It's time for bed!",friends:['v-rory-y','v-rory-s','teddy','b-book'],
   intro(c,E){const T=E.T;E.bg('a');E.spr('l1',396,560);bed(E,c,178,560,.86);E.shad(220,794,84,13);const s=1+Math.sin(T*2)*.012;c.save();c.translate(220,794);c.scale(2-s,s);E.ch('rory-y',0,0,216);c.restore();zz(E,300,600);E.spr('teddy',56,802,98)},
   stages:E=>[
    ()=>{let ax=220,ay=560,tx=220,ty=560,got=[],on=0;const S=vnSel(E,{n:4,tap:1,r:96,w:120,T:.01,wait:1500,pos:()=>{const q=Math.min(170,Math.max(130,E.V.w*.22));const P=sh([[220-q,520],[220+q,560],[220-q+20,740],[220+q-10,770],[220,650]]).slice(0,5);return P[0]&&Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1])<150?[[220-q,520],[220+q,570],[220,740]]:P},to:p=>[p.x,p.y],
@@ -3170,7 +3180,7 @@ function bedGame(){greeted=true;RETRY=()=>bedGame();const k=vnKit(),{g,K,O,star}
      draw(c){const T=E.T;E.bg('m');for(const x of [130,310]){E.spr('eye',x,316);const a=Math.atan2(br[1]-316,br[0]-x);if(done){}E.spr('pup',x+Math.cos(a)*14,316+Math.sin(a)*14)}for(const t of Tt)if(t.h>0){c.globalAlpha=Math.min(1,t.h*1.4);E.spr('yel',t.x,t.y,.86,0,1,t.y>600?-1:1);c.globalAlpha=1}
       for(const q of G)if(!q.dead)E.spr((on?'gs':'gh')+q.c,q.x+Math.sin(T*2+q.k*9)*16,q.y+Math.abs(Math.sin(T*4+q.k*5))*-10,q.k);for(const f of foam)E.spr('fo',f.x,f.y+f.t*3,f.k*Math.min(1,f.t*6));if(done)for(let i=0;i<4;i++)E.spr('spk',[112,196,268,330][i],[500,520,500,520][i],.5+.5*Math.sin(T*6+i));
       E.spr('br',br[0]+34,br[1]+28,1,.16+(on?Math.sin(T*22)*.03:0))},bot(){return done?null:{rub:Tt.filter(t=>t.h>0).slice(0,4).map(t=>[t.x,t.y]),n:3}}}},
-   ()=>{/* đếm cừu */const N=['One sheep!','Two sheep!','Three sheep!','Four sheep!','Five sheep!'],back=[];const bx=i=>220+(i-2)*Math.min(92,E.V.w*.19);const S=vnSel(E,{n:5,tap:1,r:92,w:150,hold:1,T:.01,arc:0,pos:()=>{const q=Math.min(200,Math.max(142,E.V.w*.25));return [[202-q,800],[208,858],[202+q,800]]},to:p=>[p.x,p.y],
+   ()=>{/* đếm cừu */const N=['I see one sheep!','I see two sheep!','I see three sheep!','I see four sheep!','I see five sheep!'],back=[];const bx=i=>220+(i-2)*Math.min(92,E.V.w*.19);const S=vnSel(E,{n:5,tap:1,r:92,w:150,hold:1,T:.01,arc:0,pos:()=>{const q=Math.min(200,Math.max(142,E.V.w*.25));return [[202-q,800],[208,858],[202+q,800]]},to:p=>[p.x,p.y],
      item(c,p,s){if(p.gone)return;const T=E.T,j=p.st==='idle'?Math.abs(Math.sin(T*2.2+p.ph))*6:0,q=.78*s*(p.k||1);c.save();c.translate(p.x+(p.wob?Math.sin(p.wob*26)*16*p.wob:0),p.y-j);c.rotate(p.rr||0);c.scale(q,q);E.spr('shp',0,0);E.spr('tag',-8,4);E.pic(p.it,-8,4,58);c.restore()},
      go(p){p.T0=1},right(p){const i=S.n()-1;p.jx=p.x;p.jy=p.y;vnSnd('boing',.5,1.2);E.spill(p.x,p.y-60,8);E.after(900,()=>{E.tell(N[i]).then(()=>{if(E.ok())E.after(150,()=>S.go())})})},
      win(p,dt){const i=S.n()-1,f=Math.min(1,p.t/1.1);p.x=p.jx+(bx(i)-p.jx)*f;p.y=p.jy+(640-p.jy)*f-Math.sin(f*Math.PI)*230;p.k=1-.45*f;p.rr=(f-.5)*.7*(f<1);if(f>=1){p.gone=1;if(!p.b){p.b=1;back.push(p.it);vnSnd('baa',.5,1+i*.06);E.puffs(p.x,666,6,.5)}}},wrong(){vnSnd('baa',.6,.7)}});
@@ -3210,7 +3220,7 @@ function shopGame(){greeted=true;RETRY=()=>shopGame();const k=vnKit(),{g,K,O}=k,
  const base=[['apples','m-apple'],['bananas','m-banana'],['milk','m-milk'],['bread','m-bread'],['eggs','m-egg'],['watermelon','m-watermelon'],['juice','m-juice'],['cheese','m-cheese'],['carrots','m-carrot'],['tomatoes','m-tomato'],['yogurt','m-yogurt'],['grapes','m-grapes']];
  const pool=vnPool([...base,...SHOPI.filter(a=>two.some(t=>a[0].startsWith('mx-'+t))).map(a=>[a[1],a[0]])]);
  const buy=vnPick('shop',pool,9),near=[['apples','tomatoes'],['juice','milk','yogurt','water']],rounds=[...vnRounds(buy,pool,'Find the X!',near),...vnRounds(sh(buy).slice(0,3),buy,'Scan the X!',near)];
- const F=sh([['oranges',0,.98],['pears',1,1],['lemons',5,.9],['peaches',11,.95]])[0],NW=['One','Two','Three','Four','Five'],FN=2+Math.floor(RND()*4),extra=[{w:F[0],k:'mx-28:'+F[1]}],FQ=`${NW[FN-1]} ${F[0]}, please!`;
+ const F=sh([['oranges',0,.98],['pears',1,1],['lemons',5,.9],['peaches',11,.95]])[0],NW=['One','Two','Three','Four','Five'],FN=2+Math.floor(RND()*4),extra=[{w:F[0],k:'mx-28:'+F[1]}],FQ=`I want ${NW[FN-1].toLowerCase()} ${F[0]}, please!`;
  let bag=[],L=[];
  const cart=(E,c,x,y,q,o={})=>{E.shad(x,y+116*q,112*q,15*q);c.save();c.translate(x,y);c.rotate(o.r||0);c.scale(q,q);E.spr('cb',0,0);if(o.mid)o.mid();else{bag.slice(-6).forEach((it,i)=>E.pic(it,(o.momo?18:-62)+(i%3)*(o.momo?30:60)+(i>2?12:0),(i>2?-40:-58)+Math.sin(E.T*20+i)*(o.v||0)*1.5,o.momo?62:76,(i-1)*.12))}if(o.h)E.spr('ch',0,0);if(o.momo)E.ch('momo-'+o.momo,-40,-2-Math.abs(Math.sin(E.T*6))*(o.v||0)*4,128);E.spr('cf',0,0);c.restore()};
  const P=(l,y)=>[220+l*(46+(y-420)*.45),.15+(y-420)/182*.77];
@@ -3240,7 +3250,7 @@ function shopGame(){greeted=true;RETRY=()=>shopGame();const k=vnKit(),{g,K,O}=k,
    ()=>{/* cân trái cây */const it=extra[0],on=[],box=[...Array(6)].map((_,i)=>({x:110+(i%3)*110+(i>2?-46:0)+(i>2?0:0),y:i>2?812:846,hx:0,hy:0}));box.forEach((b,i)=>{b.x=i>2?160+(i-3)*62:130+i*90;b.hx=b.x;b.hy=b.y});let gr=null,ang=0,fly=[],end=0,busy=0;const PX=(i)=>220+[[-0],[-46,46],[-80,0,80],[-96,-32,32,96],[-104,-52,0,52,104]][Math.min(4,FN-1)][i]*1;
     const drop=b=>{if(busy||on.length+fly.length>=FN)return;busy=1;box.splice(box.indexOf(b),1);fly.push({x0:b.x,y0:b.y,x:b.x,y:b.y,t:0,i:on.length})};
     return {start(){E.prompt(FQ)},down(x,y){if(busy||end)return;let d=74;gr=null;for(const b of box){const q=Math.hypot(b.x-x,b.y-y);if(q<d){d=q;gr=b}}if(gr)gr.g=[x,y,0]},move(x,y){if(gr){gr.g[2]=Math.max(gr.g[2],Math.hypot(x-gr.g[0],y-gr.g[1]));gr.x=x;gr.y=y}},up(x,y){if(!gr)return;const b=gr;gr=null;if(b.g[2]<16||b.y<680)drop(b);else{b.x=b.hx;b.y=b.hy}},
-     step(dt){ang+=((-2.3+on.length/5*3.2)-ang)*Math.min(1,dt*5);for(let i=fly.length-1;i>=0;i--){const f=fly[i];f.t+=dt*2.4;const q=Math.min(1,f.t);f.x=f.x0+(PX(f.i)-f.x0)*q;f.y=f.y0+(496-f.y0)*q-Math.sin(q*3.14)*90;if(q>=1){fly.splice(i,1);on.push(f);vnSnd('clank',.25,1.5);popS();E.coin(f.x,f.y-40);const n=on.length;E.pr=null;E.tell(NW[n-1]+'!').then(()=>{busy=0;if(!E.ok())return;if(n>=FN&&!end){end=1;ting();E.boom(220,470,.8,['stars'],12);E.spill(220,460,8);E.after(900,()=>E.next())}else E.pr={t:FQ,i:0}})}}},
+     step(dt){ang+=((-2.3+on.length/5*3.2)-ang)*Math.min(1,dt*5);for(let i=fly.length-1;i>=0;i--){const f=fly[i];f.t+=dt*2.4;const q=Math.min(1,f.t);f.x=f.x0+(PX(f.i)-f.x0)*q;f.y=f.y0+(496-f.y0)*q-Math.sin(q*3.14)*90;if(q>=1){fly.splice(i,1);on.push(f);vnSnd('clank',.25,1.5);popS();E.coin(f.x,f.y-40);const n=on.length;E.pr=null;E.tell(`That is ${NW[n-1].toLowerCase()}!`).then(()=>{busy=0;if(!E.ok())return;if(n>=FN&&!end){end=1;ting();E.boom(220,470,.8,['stars'],12);E.spill(220,460,8);E.after(900,()=>E.next())}else E.pr={t:FQ,i:0}})}}},
      draw(c){const T=E.T;E.bg('w');[['m-grapes','m-watermelon','m-tomato','m-banana','m-carrot'],['m-cheese','m-bread','m-yogurt','m-juice','m-egg']].forEach((r,j)=>r.forEach((n,i)=>{for(const o of E.V.w>620?[-446,0,446]:[0])E.im(n,60+i*80+o,212+j*134,n==='m-juice'?30:70)}));
       const s=Math.sin(T*9)*(busy?2:0);E.spr('sca',220,560);c.strokeStyle='#e2302c';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(220,680);c.lineTo(220+Math.cos(ang-.6)*46,680+Math.sin(ang-.6)*46);c.stroke();c.fillStyle=O;c.beginPath();c.arc(220,680,9,0,7);c.fill();E.spr('pan',220,554+s);
       for(const f of on)E.pic(it,f.x,496+s,92);for(const b of box)if(b!==gr)E.pic(it,b.x,b.y,86);E.spr('bsk',220,886);if(gr)E.pic(it,gr.x,gr.y,100);for(const f of fly)E.pic(it,f.x,f.y,92,f.t*4)},
@@ -3266,7 +3276,7 @@ function memGame(t){
   $$('.flip').forEach(b=>b.addEventListener('click',()=>turn(b)))}
  async function turn(b){
   if(lock||b.classList.contains('up')||!alive(nm))return;
-  noHint();popS();b.classList.add('up');const a=cards[+b.dataset.i];open.push([b,a]);say(en(a.w),a.w);
+  noHint();popS();b.classList.add('up');const a=cards[+b.dataset.i];open.push([b,a]);say(en(a.s),a.s);
   if(open.length<2)return;
   lock=true;const [[b1,a1],[b2,a2]]=open;open=[];await wait(800);if(!alive(nm))return;
   if(a1===a2){ting();fireworks();b1.classList.add('got');b2.classList.add('got');got++;setDots(NW,got);addStar(b2,1);pipAnim('jump');stat('mem',1);await say([[a1.s,'en']],a1.s);
@@ -3282,7 +3292,7 @@ function memGame(t){
 const POS=[[4,2],[35,0],[66,3],[3,35],[36,33],[67,36],[4,68],[35,66],[66,69]];
 /* 9 chữ mỗi lượt: 6 chữ của nhóm + 3 chữ đã học ở nhóm trước (nhóm đầu: 3 chữ kế tiếp) */
 const abcSet=gi=>{const [a,b]=ABCG[gi];return [...ABC.slice(a,b),...(gi?sh(ABC.slice(0,a)).slice(0,3):ABC.slice(b,b+3))]};
-const ltrSay=x=>[[x.L+'.','en'],[x.p+', '+x.p+', '+x.w+'!','en']];
+const ltrSay=x=>[['The letter '+x.L+' says '+x.p+', '+x.p+', '+x.w+'!','en']];
 function abcGame(gi){RETRY=()=>abcGame(gi);
  const set=abcSet(gi);const cols=['#ff6b6b','#3a86ff','#ffd23f','#4cc96b','#ff9f1c','#8e5cf7','#00a6a6','#ff6fae','#5b7cfa'];
  const nm=screen('abc',topBar(dots(NW,0))+`<div class="stage"><p class="bubble"></p><div class="sky abc9">${set.map((x,i)=>`<button class="ball" data-i="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;animation-delay:${i*.4}s" aria-label="${x.L}"><span class="pic">${IMG(x.e)}</span><span class="bb" style="background:${cols[i]};${i===2?'color:#1d3557':''}">${x.L}</span></button>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
@@ -3303,7 +3313,7 @@ function abcCatch(gi,set){
  const nm=screen('abc2',topBar(dots(NW,0))+`<div class="stage"><p class="bubble"></p><button class="spk" id="spk" aria-label="Nghe lại">${SPK}</button><div class="choices" id="ch"></div><div class="pip sm">${pipH()}</div></div>`);
  bindTop(exitTo);
  const order=sh(set);let k=0,lock=false;
- const q=()=>{const x=order[k];if(!x)return;return say([['Find the letter '+x.L+'.','en'],[x.p+', '+x.w+'.','en']],'Find '+x.L+'!')};
+ const q=()=>{const x=order[k];if(!x)return;return say([['Find the letter '+x.L+'.','en'],['The letter '+x.L+' says '+x.p+', '+x.p+', '+x.w+'!','en']],'Find '+x.L+'!')};
  $('#spk').addEventListener('click',q);
  async function round(){
   if(!alive(nm))return;const x=order[k];const opts=sh([x,...sh(set.filter(y=>y!==x)).slice(0,2)]);
@@ -3313,7 +3323,7 @@ function abcCatch(gi,set){
  }
  async function pick(c,x){
   if(lock||!alive(nm))return;
-  if(c.dataset.l!==x.L){boop();shake(c);pipAnim('tilt');stat('abc',0);await say(en('Hmm, try again!'),'Hmm, try again!');if(alive(nm))hint($(`[data-l="${x.L}"]`),3000);return}
+  if(c.dataset.l!==x.L){boop();shake(c);pipAnim('tilt');stat('abc',0);await say(en("Let's try again!"),"Let's try again!");if(alive(nm))hint($(`[data-l="${x.L}"]`),3000);return}
   lock=true;noHint();ting();fireworks();c.classList.add('good');pipAnim('jump');addStar(c);stat('abc',1);k++;setDots(NW,k);
   await say([...ltrSay(x)],x.L+' – '+x.w);lock=false;if(!alive(nm))return;
   if(k>=NW){if(gi>=S.abc)S.abc=Math.min(gi+1,ABCG.length);S.plays++;save();reward('abc-'+gi)}else round();
@@ -3342,7 +3352,7 @@ function reviewGame(){RETRY=reviewGame;
  }
  async function pick(c,tgt){
   if(lock||!alive(nm))return;
-  if(c.dataset.id!==tgt.id){wstat(tgt.id,0);boop();shake(c);pipAnim('tilt');stat('review',0);await say([['Hmm, try again!','en'],[tgt.q,'en']],'Hmm, try again!');return}
+  if(c.dataset.id!==tgt.id){wstat(tgt.id,0);boop();shake(c);pipAnim('tilt');stat('review',0);await say([["Let's try again!",'en'],[tgt.q,'en']],"Let's try again!");return}
   lock=true;ting();fireworks();c.classList.add('good','wig');pipAnim('jump');wstat(tgt.id,1);addStar(c);stat('review',1);
   k++;setDots(NW,k);await say([[tgt.s,'en']],tgt.s);lock=false;
   if(!alive(nm))return;if(k>=NW){S.plays++;save();reward('review')}else round();
@@ -3358,6 +3368,8 @@ function finishMath(m,score){
  save();return up;
 }
 function mathShell(m,inner){return screen(m,topBar(dots(10,0))+`<div class="stage"><p class="bubble"></p>${inner}<div class="pip sm">${pipH()}</div></div>`)}
+const thereN=(n,w)=>n===1?'There is one '+w.replace(/ies$/,'y').replace(/([^s])s$/,'$1')+'!':'There are '+NUMW[n]+' '+w+'!';
+const isAre=w=>itS(w).startsWith('These')?'are':'is';
 function numOpts(n,max){const ds=new Set([n]);for(const x of sh([n-2,n-1,n+1,n+2]).filter(x=>x>=1&&x<=max)){if(ds.size>=3)break;ds.add(x)}while(ds.size<3)ds.add(rnd(1,max));return sh([...ds])}
 function itemsHtml(n,e,w){return `<div class="items${n>10?' sm':''}">${Array.from({length:n},()=>`<button class="it" aria-label="${w}">${IMG(e)}</button>`).join('')}</div>`}
 function countable(its,onAll){let c=0;its.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('done'))return;c++;b.classList.add('done');b.insertAdjacentHTML('beforeend',`<b>${c}</b>`);popS();say(en(NUMW[c]));if(c===its.length&&onAll)onAll()}))}
@@ -3384,10 +3396,10 @@ function countGame(){
  }
  async function pick(b,n,w){
   if(lock||!alive(nm))return;
-  if(+b.dataset.n!==n){miss=true;boop();shake(b);pipAnim('tilt');stat('count',0);await say(en("Hmm, try again!"),'Hmm, try again!');if(alive(nm))hint($(`#ch [data-n="${n}"]`),2500);return}
+  if(+b.dataset.n!==n){miss=true;boop();shake(b);pipAnim('tilt');stat('count',0);await say(en("Let's try again!"),"Let's try again!");if(alive(nm))hint($(`#ch [data-n="${n}"]`),2500);return}
   lock=true;noHint();ting();fireworks();b.classList.add('good');pipAnim('jump');addStar(b);stat('count',1);if(!miss)score++;
   k++;setDots(10,k);
-  await say([[cap(NUMW[n])+' '+w+'!','en']],n+' '+w+'!');lock=false;
+  await say([[thereN(n,w),'en']],thereN(n,w));lock=false;
   if(!alive(nm))return;
   if(k>=10)endMath('count',score,nm);else round();
  }
@@ -3414,7 +3426,7 @@ function compareGame(){
  }
  async function pick(g,ans,a,b,less){
   if(lock||!alive(nm))return;
-  if(+g.dataset.n!==ans){miss=true;boop();shake(g);pipAnim('tilt');stat('compare',0);await say(en('Hmm, look again!'),'Hmm, look again!');if(alive(nm))hint($(`#two [data-n="${ans}"]`),3000);return}
+  if(+g.dataset.n!==ans){miss=true;boop();shake(g);pipAnim('tilt');stat('compare',0);await say(en("Let's look again!"),"Let's look again!");if(alive(nm))hint($(`#two [data-n="${ans}"]`),3000);return}
   lock=true;noHint();ting();fireworks();g.classList.add('good');pipAnim('jump');addStar(g);stat('compare',1);if(!miss)score++;
   k++;setDots(10,k);
   const big=Math.max(a,b),sm=Math.min(a,b);
@@ -3448,11 +3460,11 @@ function patternGame(){
  }
  async function pick(c,ans,shown){
   if(lock||!alive(nm))return;
-  if(c.dataset.e!==ans[0]){miss=true;boop();shake(c);pipAnim('tilt');stat('pattern',0);await say(en('Hmm, look again!'),'Hmm, look again!');if(alive(nm))hint($(`#ch [data-e="${ans[0]}"]`),3000);return}
+  if(c.dataset.e!==ans[0]){miss=true;boop();shake(c);pipAnim('tilt');stat('pattern',0);await say(en("Let's look again!"),"Let's look again!");if(alive(nm))hint($(`#ch [data-e="${ans[0]}"]`),3000);return}
   lock=true;noHint();ting();fireworks();c.classList.add('good');pipAnim('jump');addStar(c);stat('pattern',1);if(!miss)score++;
   const q=$('#seq .q');q.classList.remove('q');q.innerHTML=IMG(ans[0]);
   k++;setDots(10,k);
-  const p=[...shown,ans].map(x=>x[1]).join(', ')+'!';await say([[p,'en']],p);lock=false;
+  const p='The next one is '+art(ans[1])+' '+ans[1]+'!';await say([[p,'en']],p);lock=false;
   if(!alive(nm))return;if(k>=10)endMath('pattern',score,nm);else round();
  }
  round();
@@ -3471,13 +3483,13 @@ function addGame(){
   countable($$('#sum .it'),()=>hint($(`#ch [data-n="${n}"]`),4000));
   $('#ch').innerHTML=numOpts(n,max).map((x,i)=>`<button class="num n${i}" data-n="${x}">${x}</button>`).join('');
   $$('#ch .num').forEach(bn=>bn.addEventListener('click',()=>pick(bn,a,b)));
-  const qq=en(cap(NUMW[a])+' plus '+NUMW[b]+' equals?');
+  const qq=en('What is '+NUMW[a]+' plus '+NUMW[b]+'?');
   await say(first?[...ins('add'),...qq]:qq,a+' + '+b+' = ?');first=false;
   if(alive(nm))hint($('#sum .it'),6000);
  }
  async function pick(bn,a,b){
   if(lock||!alive(nm))return;const n=a+b;
-  if(+bn.dataset.n!==n){miss=true;boop();shake(bn);pipAnim('tilt');stat('add',0);await say(en('Hmm, try again!'),'Hmm, try again!');if(alive(nm))hint($(`#ch [data-n="${n}"]`),2500);return}
+  if(+bn.dataset.n!==n){miss=true;boop();shake(bn);pipAnim('tilt');stat('add',0);await say(en("Let's try again!"),"Let's try again!");if(alive(nm))hint($(`#ch [data-n="${n}"]`),2500);return}
   lock=true;noHint();ting();fireworks();bn.classList.add('good');pipAnim('jump');addStar(bn);stat('add',1);if(!miss)score++;
   const op=$$('#sum .op')[1];if(op)op.textContent='= '+n;
   k++;setDots(10,k);
@@ -3505,7 +3517,7 @@ function dragGame(t){
  }
  async function drop(c,tgt){
   if(lock||!alive(nm))return false;
-  if(c.dataset.id!==tgt.id){wstat(tgt.id,0);boop();pipAnim('tilt');stat('drag',0);say([['Hmm, try again!','en'],[line(tgt),'en']],'Hmm, try again!');return false}
+  if(c.dataset.id!==tgt.id){wstat(tgt.id,0);boop();pipAnim('tilt');stat('drag',0);say([["Let's try again!",'en'],[line(tgt),'en']],"Let's try again!");return false}
   lock=true;ting();fireworks();c.classList.add('inbox');const bk=$('#bk');bk.classList.remove('jump');void bk.offsetWidth;bk.classList.add('jump');addStar(bk);stat('drag',1);S.seen[tgt.id]=1;wstat(tgt.id,1);
   k++;setDots(NW,k);
   await say([[tgt.s,'en']],tgt.s);
@@ -3706,11 +3718,11 @@ async function artChoose(S,nm,target,pool,line,sk){window._AT=target;
  for(;;){const e=await S.tap(pool);if(!alive(nm))return false;
   if(e===target){ting();stat(sk,1);return true}
   boop();stat(sk,0);e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope');
-  await say([['Hmm, try again!','en'],[line,'en']],'Hmm, try again!');if(!alive(nm))return false}}
+  await say([["Let's try again!",'en'],[line,'en']],"Let's try again!");if(!alive(nm))return false}}
 const S1=t=>say(en(t),t);
 const artPre=L=>Promise.race([Promise.all(L.map(n=>{const i=new Image();i.src=n.includes('.')?n:GI(n);return i.decode?i.decode().catch(()=>0):0})),wait(3000)]);
 /* ---------- NẤU ĂN: CHỌN MÓN ---------- */
-const COOKM=[['pancake','pancakes','Bánh kếp','Pancakes!','#ffe0b2','#f0a35e'],['pizza','p-done','Pizza','Pizza!','#ffccbc','#e57a5a'],['cake','c-done','Bánh sinh nhật','Birthday cake!','#f8d7ef','#d78bbd'],['ice','i-done','Kem ốc quế','Ice cream!','#d4f1f9','#7cc4d8'],['sushi','su-done','Sushi','Sushi!','#e3f2d9','#8cbf6a']];
+const COOKM=[['pancake','pancakes','Bánh kếp',"Let's make pancakes!",'#ffe0b2','#f0a35e'],['pizza','p-done','Pizza',"Let's make a pizza!",'#ffccbc','#e57a5a'],['cake','c-done','Bánh sinh nhật',"Let's make a birthday cake!",'#f8d7ef','#d78bbd'],['ice','i-done','Kem ốc quế',"Let's make an ice cream!",'#d4f1f9','#7cc4d8'],['sushi','su-done','Sushi',"Let's make sushi!",'#e3f2d9','#8cbf6a']];
 const cookBest=()=>{S.best['ch-cook']=Math.max(S.best['ch-cook']||0,...['pancakes','pizza','cake','ice','sushi'].map(k=>S.best['ck-'+k]||0));save()};
 function cookMenu(){greeted=true;RETRY=()=>cookMenu();
  screen('cookmenu',topBar('')+`<div class="stage cmstage"><p class="bubble"></p></div><div class="cmw">${COOKM.map(([k,img,vi,,c,d])=>`<button class="cmc" data-k="${k}" style="--c:${c};--d:${d}"><img class="cmi" src="${GI(img)}" alt=""><b>${vi}</b>${marks(3,S.best['ck-'+(k==='pancake'?'pancakes':k)]||0)}</button>`).join('')}</div>`);
@@ -3824,7 +3836,7 @@ function iceArt(){
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
    if(t==='cone'){await S1('Take a cone!');if(!ok())return;await S.tap(cups,true);if(!ok())return;popS();cups.remove();cone=add(S.put('i-cone',85.3,44,8),4);cone.classList.add('pop');await S.move(cone,50,43,9,700)}
    else if(t==='scoop'){await S1('Take the scooper!');if(!ok())return;await S.tap(scooper,true);if(!ok())return;popS();scooper.style.zIndex=9;await S.move(scooper,30,44,16,500)}
-   else if(t==='f1'||t==='f2'){const q=want[t==='f1'?0:1],[word,ball]=F[q];const L=`${word[0].toUpperCase()+word.slice(1)} ice cream, please!`;await S1(L);if(!ok())return;
+   else if(t==='f1'||t==='f2'){const q=want[t==='f1'?0:1],[word,ball]=F[q];const L=`I want ${word} ice cream, please!`;await S1(L);if(!ok())return;
     if(!await artChoose(S,nm,tubs[q],Object.values(tubs),L,'cook'))return;popS();const tx=SX[q];await S.move(scooper,tx-5,TY-6,16,600);if(!ok())return;scooper.classList.add('wig');await wait(500);scooper.classList.remove('wig');
     const b=S.put(ball,tx+.5,TY-7.6,8);b.style.zIndex=10;b.classList.add('pop');await wait(250);const by=t==='f1'?37.4:33.2;
     await Promise.all([S.move(scooper,44.5,by+1.6,16,650),S.move(b,50,by,8,650)]);await S.move(b,50,by,12.5,250);add(b,t==='f1'?5:6);await S.move(scooper,30,44,16,450);
@@ -3837,10 +3849,10 @@ function iceArt(){
    else if(t==='cherry'){const ch=await artIn(S,'i-cherry',39,50.8,5,9);await S1('Put the cherry on top!');if(!ok())return;await S.tap(ch,true);if(!ok())return;popS();await S.move(ch,50,28.2,5,600);add(ch,9)}
    else if(t==='give'){await S.zoom(50,50,1,700);if(!ok())return;await S1('Give the ice cream to Momo!');if(!ok())return;await S.tap(cone,true);if(!ok())return;popS();
     const dx=8,dy=31;await Promise.all(ice.map(e=>{e.style.zIndex=(+e.style.zIndex||0)+10;return S.move(e,parseFloat(e.style.left)+dx,parseFloat(e.style.top)+dy,null,800)}));
-    S.swap(pug,'nb-momo-thich');pug.classList.remove('pop');void pug.offsetWidth;pug.classList.add('pop');sparkle(innerWidth*.66,innerHeight*.72,10);await S1('Yum! Thank you!');if(!ok())return}
+    S.swap(pug,'nb-momo-thich');pug.classList.remove('pop');void pug.offsetWidth;pug.classList.add('pop');sparkle(innerWidth*.66,innerHeight*.72,10);await S1('It is yummy! Thank you!');if(!ok())return}
    ting();}
   stepBarI(icons,ST.length);confetti(60);fanfare();fireworks(4);
-  await S1('Yummy! Ice cream!');if(!ok())return;await wait(400);S.done();reward('ck-ice');cookBest();
+  await S1('I love ice cream!');if(!ok())return;await wait(400);S.done();reward('ck-ice');cookBest();
  })();
 }
 /* ---------- NẤU ĂN: BÁNH KẾP ---------- */
@@ -4032,7 +4044,7 @@ function cookRun2D(R){
    let lock=false;
    $$('#ch .drag').forEach(c=>draggable(c,async()=>{
     if(lock||!alive(nm))return false;
-    if(c.dataset.w!==tgt){boop();stat('cook',0);say([['Hmm, try again!','en'],[cookLine(s),'en']],'Hmm, try again!');return false}
+    if(c.dataset.w!==tgt){boop();stat('cook',0);say([["Let's try again!",'en'],[cookLine(s),'en']],"Let's try again!");return false}
     lock=true;ting();c.classList.add('inbox');stat('cook',1);setBk(null);
     if(t==='add')await addIng(tgt);
     else{const b=document.createElement('span');b.className='butter';b.innerHTML='<i></i>';pin.appendChild(b);setTimeout(()=>{b.classList.add('melt');pin.insertAdjacentHTML('afterbegin','<i class="puddle"></i>')},600);await wait(900)}
@@ -4417,7 +4429,7 @@ function cookRun(R0){
  async function choose(target,pool){/* bé phải chạm đúng thực phẩm */
   for(;;){const n=await K.tap(pool);if(!alive(nm))return false;
    if(n===target){ting();stat('cook',1);return true}
-   boop();stat('cook',0);await say([['Hmm, try again!','en'],[kLine(R.steps[k]),'en']],'Hmm, try again!');if(!alive(nm))return false}}
+   boop();stat('cook',0);await say([["Let's try again!",'en'],[kLine(R.steps[k]),'en']],"Let's try again!");if(!alive(nm))return false}}
  const doTap=async n=>{await K.tap([n],true);K.resetScale();popS()};
  async function next(){
   if(!alive(nm))return;kBar(R.steps,k);hMix.style.display='none';K.hots.length=0;
@@ -4599,7 +4611,7 @@ function cleanGame(){
     await K.view('room');await S1(L);if(!ok())return;
     for(;;){const n=await K.tap(left);if(!ok())return;
      if(n===s[1]){ting();stat('clean',1);break}
-     boop();stat('clean',0);await say([['Hmm, try again!','en'],[L,'en']],'Hmm, try again!');if(!ok())return}
+     boop();stat('clean',0);await say([["Let's try again!",'en'],[L,'en']],"Let's try again!");if(!ok())return}
     left=left.filter(x=>x!==s[1]);popS();await(s[0]==='toy'?K.toBox(s[1]):K.toBin(s[1]));if(!ok())return;continue}
    const act={openbox:['box','toybox',()=>K.lid(true)],closebox:['box','toybox',()=>K.lid(false)],openbin:['bin','bin',()=>K.binLid(true)],broom:['room','broom',()=>K.takeBroom()],cloth:['table','cloth',()=>K.takeCloth()],window:['win','window',()=>K.openWin()]}[s[0]];
    if(act){await K.view(act[0]);await S1(L);if(!ok())return;await K.tap([act[1]],true);if(!ok())return;popS();await act[2]();if(!ok())return;ting();continue}
@@ -4640,7 +4652,7 @@ function cleanGame2D(){
  }
  room.querySelectorAll('.toy').forEach(t=>draggable(t,async()=>{
   if(lock||!alive(nm))return false;const s=order[k];if(!s||s[0]==='sweep')return false;
-  if(t.dataset.w!==s[1]){boop();stat('clean',0);say([['Hmm, try again!','en'],[line(s),'en']],'Hmm, try again!');return false}
+  if(t.dataset.w!==s[1]){boop();stat('clean',0);say([["Let's try again!",'en'],[line(s),'en']],"Let's try again!");return false}
   lock=true;ting();t.classList.add('inbox');const bk=$('#bk');bk.classList.remove('jump');void bk.offsetWidth;bk.classList.add('jump');addStar(bk);stat('clean',1);
   k++;lock=false;if(alive(nm))step();return true}));
  (async()=>{await say(ins('clean'),insT('clean'));step()})();
@@ -4863,13 +4875,13 @@ const STORIES=[
   {sc:[['2600',62,4,28,'sun'],['1f466',22,36,32,'boy']],en:'It is sunny. Let us play!',vi:'Trời nắng. Đi chơi thôi!'},
   {sc:[['2601',10,6,34,'cloud'],['2601',52,14,34,'cloud'],['1f466',34,48,26,'boy']],en:'Oh no! It is cloudy.',vi:'Ôi, trời nhiều mây quá.'},
   {sc:[['1f327',8,4,32,'rain'],['2602',46,30,40,'umbrella']],en:'It is rainy. Open the umbrella!',vi:'Trời mưa rồi. Mở ô ra nào!'},
-  {sc:[['1f308',22,4,56,'rainbow'],['1f466',38,52,26,'boy']],en:'Look! A rainbow!',vi:'Nhìn kìa! Cầu vồng!'}],
+  {sc:[['1f308',22,4,56,'rainbow'],['1f466',38,52,26,'boy']],en:'Look! I see a rainbow!',vi:'Nhìn kìa! Cầu vồng!'}],
   quiz:[['2602','umbrella'],['2600','sun'],['2601','cloud']]},
  {id:'lunch',icon:'1f34e',pages:[
   {sc:[['1f467',30,20,40,'girl']],en:'I am hungry.',vi:'Con đói bụng rồi.'},
   {sc:[['1f34e',14,30,32,'apple'],['1f34c',56,30,32,'banana']],en:'I eat an apple and a banana.',vi:'Con ăn một quả táo và một quả chuối.'},
   {sc:[['1f95b',34,20,34,'milk']],en:'I drink milk.',vi:'Con uống sữa.'},
-  {sc:[['1f469',8,24,34,'mommy'],['1f382',54,34,34,'cake']],en:'Yummy cake! Thank you, mommy!',vi:'Bánh ngon quá! Con cảm ơn mẹ!'}],
+  {sc:[['1f469',8,24,34,'mommy'],['1f382',54,34,34,'cake']],en:'The cake is yummy! Thank you, mommy!',vi:'Bánh ngon quá! Con cảm ơn mẹ!'}],
   quiz:[['1f95b','milk'],['1f34e','apple'],['1f382','cake']]},
  {id:'cars',icon:'1f697',pages:[
   {sc:[['1f697',24,30,48,'car']],en:'This is a red car. Beep beep!',vi:'Đây là ô tô màu đỏ. Bíp bíp!'},
@@ -4900,7 +4912,7 @@ function storyGame(si){RETRY=null;
   const p=st.pages[pg];setDots(st.pages.length,pg+1);
   $('#scn').innerHTML=p.sc.map(([e,x,y,w,word],i)=>`<button class="sp" data-w="${word}" style="left:${x}%;top:${y}%;width:${w}%;animation-delay:${i*.15}s" aria-label="${word}">${IMG(e)}</button>`).join('');
   $('#cap').textContent=p.en;
-  $$('#scn .sp').forEach(b=>b.addEventListener('click',()=>{popS();b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');say(en(cap(b.dataset.w)+'!'))}));
+  $$('#scn .sp').forEach(b=>b.addEventListener('click',()=>{popS();b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');say(en(itS(b.dataset.w)))}));
   read();
  }
  $('#spk').addEventListener('click',read);
@@ -4917,7 +4929,7 @@ function storyQuiz(si){RETRY=()=>storyQuiz(si);
  let lock=false;
  $$('#ch .card').forEach(c=>c.addEventListener('click',async()=>{
   if(lock||!alive(nm))return;
-  if(c.dataset.e!==ans[0]){boop();shake(c);pipAnim('tilt');stat('story',0);say([['Hmm, try again!','en'],[qq,'en']],'Hmm, try again!');return}
+  if(c.dataset.e!==ans[0]){boop();shake(c);pipAnim('tilt');stat('story',0);say([["Let's try again!",'en'],[qq,'en']],"Let's try again!");return}
   lock=true;ting();fireworks();c.classList.add('good','wig');pipAnim('jump');addStar(c);stat('story',1);
   S.sd[st.id]=1;S.plays++;save();
   if(alive(nm))reward('story-'+st.id);
@@ -4958,10 +4970,10 @@ function shapeGame(){
  }
  async function pick(c,ans){
   if(lock||!alive(nm))return;
-  if(c.dataset.a!==ans){miss=true;boop();shake(c);pipAnim('tilt');stat('shape',0);await say(en('Hmm, try again!'),'Hmm, try again!');return}
+  if(c.dataset.a!==ans){miss=true;boop();shake(c);pipAnim('tilt');stat('shape',0);await say(en("Let's try again!"),"Let's try again!");return}
   lock=true;ting();fireworks();c.classList.add('good','wig');pipAnim('jump');addStar(c);stat('shape',1);if(!miss)score++;
   k++;setDots(10,k);
-  await say([[adv?cap(ans)+' the box!':"It's a "+ans+'!','en']],adv?ans+' the box':ans);lock=false;
+  await say([[adv?qt.replace(' Find it!',''):"It's a "+ans+'!','en']],adv?ans+' the box':ans);lock=false;
   if(!alive(nm))return;if(k>=10)endMath('shape',score,nm);else round();
  }
  round();
@@ -4998,7 +5010,7 @@ function clockGame(){
  }
  async function pick(c){
   if(lock||!alive(nm))return;const a=$('#cbox').dataset.a;
-  if(c.dataset.a!==a){miss=true;boop();shake(c);pipAnim('tilt');stat('clock',0);await say(en('Hmm, try again!'),'Hmm, try again!');return}
+  if(c.dataset.a!==a){miss=true;boop();shake(c);pipAnim('tilt');stat('clock',0);await say(en("Let's try again!"),"Let's try again!");return}
   lock=true;ting();fireworks();c.classList.add('good');pipAnim('jump');addStar(c);stat('clock',1);if(!miss)score++;
   k++;setDots(10,k);const [h,m]=a.split(':').map(Number);
   await say([["It's "+tWord(h,m)+'!','en']],h+':'+(m?'30':'00'));lock=false;
@@ -5038,7 +5050,7 @@ function reward(key,memMode){
   for(let i=0;i<3;i++){await wait(450);if(!alive(nm))return;if(i<st){rs[i].innerHTML=STAR;rs[i].classList.add('on');tone([660+i*220,880+i*220],.09,'triangle',.18)}else rs[i].classList.add('off')}
   $('#plus').innerHTML=`+${st} ${STAR}`;const sc=document.getElementById('sc');if(sc)sc.textContent=wallet();
   fireworks(st+2);pipAnim('jump');
-  await say(en(['','Good try! One star!','Great! Two stars!','Amazing! Three stars!'][st]),['','⭐','⭐⭐','⭐⭐⭐'][st]);
+  await say(en(['','You got one star!','You got two stars!','You got three stars!'][st]),['','⭐','⭐⭐','⭐⭐⭐'][st]);
   if(!alive(nm))return;
   $('#gbox').innerHTML=`<button class="big-gift${big?' gold':''}" id="bg" aria-label="Mở quà">${big?giftSvg('#ffd23f','#ff6b6b'):giftSvg('#ff6b6b','#ffd23f')}</button>`;
   $('#bg').addEventListener('click',()=>openGift(nm,big,dayDone),{once:true});
@@ -5053,7 +5065,7 @@ async function openGift(nm,big,dayDone){
  $('#res').remove();$('#plus').remove();
  $('#gbox').innerHTML=`<div class="sticker${pk[1]?' rare':''}">${pk[0]}</div>`;
  confetti(rare?90:40);fanfare();fireworks(big?8:3);pipAnim('jump');
- await say(en(rare?'Wow! A super special airplane!':'Wow! A new airplane!'),rare?'✨ Wow! ✨':'Wow!');
+ await say(en(rare?'You got a super special airplane!':'You got a new airplane!'),rare?'✨ Wow! ✨':'Wow!');
  if(!alive(nm))return;
  if(dayDone){const ov=document.createElement('div');ov.className='bov';ov.innerHTML=`<div class="medal"><span class="mimg">${IMG('1f3c6')}</span></div>`;document.body.appendChild(ov);fanfare();fireworks(10);await Promise.all([say(ins('dayDone'),insT('dayDone')),wait(3000)]);ov.remove();const sc=document.getElementById('sc');if(sc)sc.textContent=wallet();if(!alive(nm))return}
  if(pendingBadge){const t=pendingBadge;pendingBadge=null;await badgeShow(t,nm);if(!alive(nm))return}
@@ -5069,7 +5081,7 @@ async function badgeShow(t,nm){
  const ov=document.createElement('div');ov.className='bov';
  ov.innerHTML=`<div class="medal"><span class="mimg">${pic(t.icon||t.items[0])}</span></div>`;
  document.body.appendChild(ov);fanfare();fireworks(8);
- await Promise.all([say([...ins('badge'),['Super badge!','en']],insT('badge')),wait(3000)]);
+ await Promise.all([say(ins('badge'),insT('badge')),wait(3000)]);
  ov.remove();
  if(S.lvUp){S.lvUp=0;save();const p=$('.pip');if(p)p.innerHTML=pipH();pipAnim('jump');fanfare();await say(ins('pipUp'),insT('pipUp'))}
 }
@@ -5087,17 +5099,17 @@ function house(){
  function shop(){$('#shop').innerHTML=DECOR.map(d=>{const own=!!S.house[d[0]];return `<button class="item${own?' own':''}${!own&&wallet()<d[1]?' poor':''}" data-e="${d[0]}" aria-label="${d[2]}">${IMG(d[0])}<span class="cost">${own?'✓':d[1]}${own?'':STAR}</span></button>`}).join('');
   $$('#shop .item').forEach(b=>b.addEventListener('click',()=>buy(b)))}
  async function buy(b){const d=DECOR.find(x=>x[0]===b.dataset.e);if(!alive(nm))return;
-  if(S.house[d[0]]){const el=room.querySelector(`[data-e="${d[0]}"]`);if(el){el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig')}say(en(cap(d[2])+'!'));return}
+  if(S.house[d[0]]){const el=room.querySelector(`[data-e="${d[0]}"]`);if(el){el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig')}say(en(itS(d[2])));return}
   if(wallet()<d[1]){boop();shake(b);pipAnim('tilt');say(ins('needStars'),insT('needStars'));return}
   S.spent+=d[1];S.house[d[0]]=[d[3],d[4]];save();
   const sc=document.getElementById('sc');if(sc)sc.textContent=wallet();
   ting();fireworks(4);placeAll();shop();const hp=$('#hp');hp.classList.remove('jump');void hp.offsetWidth;hp.classList.add('jump');
-  say(en((d[2]==='TV'?'A TV':cap(art(d[2]))+' '+d[2])+' for Pip! Thank you!'),cap(d[2])+'!');
+  say(en(itS(d[2]).slice(0,-1)+' for Pip! Thank you!'),cap(d[2])+'!');
  }
  function decoDrag(el,d){let id=null,sx=0,sy=0,ox=0,oy=0,moved=false;
   el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.left);oy=parseFloat(el.style.top);moved=false;el.classList.add('lift')});
   el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const r=room.getBoundingClientRect();const dx=(e.clientX-sx)/r.width*100,dy=(e.clientY-sy)/r.height*100;if(Math.abs(dx)+Math.abs(dy)>1.5)moved=true;el.style.left=Math.min(96,Math.max(-4,ox+dx))+'%';el.style.top=Math.min(92,Math.max(-4,oy+dy))+'%'});
-  const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('lift');if(moved){S.house[d[0]]=[parseFloat(el.style.left),parseFloat(el.style.top)];save();popS()}else{el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig');say(en(cap(d[2])+'!'))}};
+  const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('lift');if(moved){S.house[d[0]]=[parseFloat(el.style.left),parseFloat(el.style.top)];save();popS()}else{el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig');say(en(itS(d[2])))}};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
  $('#hp').addEventListener('click',()=>{pipAnim('jump');popS();say(en("I love my house!"))});
  placeAll();shop();
@@ -5109,7 +5121,7 @@ function book(){
  screen('book',topBar('')+`<div class="stage"><p class="bubble"></p><div class="badges">${TOPICS.map(t=>`<span class="bd${S.badge[t.id]?'':' no'}">${pic(t.icon||t.items[0])}</span>`).join('')}</div><div class="book">${STK.map(x=>`<div class="slot${S.pst[x.id]?'':' no'}${x.r&&S.pst[x.id]?' r':''}">${x.h()}${S.pst[x.id]>1?`<i>×${S.pst[x.id]}</i>`:''}</div>`).join('')}</div><div class="pip sm">${pipH()}</div></div>`);
  bindTop();
  say(ins('book'),insT('book'));
- $$('.slot:not(.no)').forEach(e=>e.addEventListener('click',()=>{popS();const im=e.querySelector('img');if(!im)return;const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;z.addEventListener('click',()=>z.remove());document.body.appendChild(z);say(en('What a cool airplane!'))}));
+ $$('.slot:not(.no)').forEach(e=>e.addEventListener('click',()=>{popS();const im=e.querySelector('img');if(!im)return;const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;z.addEventListener('click',()=>z.remove());document.body.appendChild(z);say(en('This is a cool airplane!'))}));
 }
 
 /* ================= GÓC PHỤ HUYNH ================= */
@@ -5171,7 +5183,7 @@ function speakGame(t){
  bindTop(exitTo);
  const order=sh(t.items);let k=0,tries=0,first=true,lock=true,listening=false,got='',tmo=0;
  const it=()=>order[k];
- const tgt=()=>it().ph?it().s:cap(it().w)+'!';
+ const tgt=()=>it().s,key=()=>it().ph?it().s:it().w;/* đọc mẫu cả câu, chấm theo từ chính */
  const model=()=>say(en(tgt()),tgt());
  const mic=$('#mic'),wv=$('#wv');
  $('#pc').addEventListener('click',()=>{if(!listening&&!lock)model()});
@@ -5180,18 +5192,18 @@ function speakGame(t){
   sayId++;stopVoice();listening=true;got='';mic.classList.add('on');wv.classList.add('on');
   const graded=!!(DI&&!micOff);
   if(graded){
-   MICH={p:x=>{if(heardOk(got+' '+x,tgt()))judge(true)},f:x=>{got+=' '+x;if(heardOk(got,tgt()))judge(true)},s:st=>{if(st==='idle'&&listening)setTimeout(()=>{if(listening)judge(heardOk(got,tgt()))},300)}};
+   MICH={p:x=>{if(heardOk(got+' '+x,key()))judge(true)},f:x=>{got+=' '+x;if(heardOk(got,key()))judge(true)},s:st=>{if(st==='idle'&&listening)setTimeout(()=>{if(listening)judge(heardOk(got,key()))},300)}};
    try{DI.start().catch(e=>{if(e?.code==='not_granted')micOff=true;if(listening)judge(null)})}catch(e){micOff=true;judge(null);return}
-   tmo=setTimeout(async()=>{if(!listening)return;try{await DI.stop()}catch(e){}if(listening)judge(heardOk(got,tgt()))},it().ph?6500:4500);
+   tmo=setTimeout(async()=>{if(!listening)return;try{await DI.stop()}catch(e){}if(listening)judge(heardOk(got,key()))},6500);
   }else if(SRC&&!srOff){
    let r;try{r=new SRC();r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=3}catch(e){srOff=true;tmo=setTimeout(()=>judge(null),3000);return}
    REC=r;
-   r.onresult=e=>{let all='';for(const res of e.results)for(const a of res)all+=' '+a.transcript;got=all;if(heardOk(got,tgt()))judge(true)};
-   r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){srOff=true;if(listening)judge(null)}else if(listening)judge(e.error==='no-speech'?false:heardOk(got,tgt()))};
-   r.onend=()=>{if(listening&&REC===r)setTimeout(()=>{if(listening)judge(heardOk(got,tgt()))},250)};
+   r.onresult=e=>{let all='';for(const res of e.results)for(const a of res)all+=' '+a.transcript;got=all;if(heardOk(got,key()))judge(true)};
+   r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){srOff=true;if(listening)judge(null)}else if(listening)judge(e.error==='no-speech'?false:heardOk(got,key()))};
+   r.onend=()=>{if(listening&&REC===r)setTimeout(()=>{if(listening)judge(heardOk(got,key()))},250)};
    try{r.start()}catch(e){srOff=true;REC=null;tmo=setTimeout(()=>judge(null),3000);return}
-   tmo=setTimeout(()=>{if(listening){try{r.stop()}catch(e){}setTimeout(()=>{if(listening)judge(heardOk(got,tgt()))},700)}},it().ph?6500:4500);
-  }else{tmo=setTimeout(()=>judge(null),it().ph?4500:3000)}
+   tmo=setTimeout(()=>{if(listening){try{r.stop()}catch(e){}setTimeout(()=>{if(listening)judge(heardOk(got,key()))},700)}},6500);
+  }else{tmo=setTimeout(()=>judge(null),4500)}
  });
  async function judge(ok){
   if(!listening)return;listening=false;clearTimeout(tmo);
@@ -5203,7 +5215,7 @@ function speakGame(t){
   if(ok===false){
    tries++;stat('speak',0);wstat(it().id,0);
    if(tries<2){boop();pipAnim('tilt');await say([['Say it again!','en'],[tgt(),'en']],tgt());lock=false;return}
-   qFail();pipAnim('jump');await say([['Good try!','en'],[tgt(),'en']],tgt());
+   qFail();pipAnim('jump');await say([[tgt(),'en']],tgt());
    if(!alive(nm))return;next();return;
   }
   addStar(mic);
@@ -5288,7 +5300,7 @@ function subGame(){
   const a=rnd(2,max),b=rnd(1,a-1),n=a-b;const [e,w]=THINGS[Math.random()*THINGS.length|0];
   $('#sum').innerHTML=itemsHtml(a,e,w);$('#ch').innerHTML='';
   const its=$$('#sum .it');
-  await say(en(cap(NUMW[a])+' '+(a===1?w.replace(/s$/,''):w)+'.'),String(a));if(!alive(nm))return;
+  await say(en(thereN(a,w)),String(a));if(!alive(nm))return;
   its.slice(a-b).forEach((x,i)=>setTimeout(()=>{if(alive(nm)){x.classList.add('gone');popS()}},i*180));
   await wait(b*180+900);if(!alive(nm))return;
   its.slice(a-b).forEach(x=>{x.classList.remove('gone');x.classList.add('ghost')});
@@ -5301,7 +5313,7 @@ function subGame(){
  }
  async function pick(bn,a,b){
   if(lock||!alive(nm))return;const n=a-b;
-  if(+bn.dataset.n!==n){miss=true;boop();shake(bn);pipAnim('tilt');stat('sub',0);await say(en('Hmm, try again!'),'Hmm, try again!');return}
+  if(+bn.dataset.n!==n){miss=true;boop();shake(bn);pipAnim('tilt');stat('sub',0);await say(en("Let's try again!"),"Let's try again!");return}
   lock=true;ting();fireworks();bn.classList.add('good');pipAnim('jump');addStar(bn);stat('sub',1);if(!miss)score++;
   k++;setDots(10,k);
   await say([[cap(NUMW[a])+' take away '+NUMW[b]+' is '+NUMW[n]+'!','en']],a+' − '+b+' = '+n);
@@ -5329,10 +5341,10 @@ function oddGame(){
  }
  async function pick(c,odd,A){
   if(lock||!alive(nm))return;
-  if(c.dataset.o!=='1'){miss=true;boop();shake(c);pipAnim('tilt');stat('odd',0);await say(en('Hmm, try again!'),'Hmm, try again!');return}
+  if(c.dataset.o!=='1'){miss=true;boop();shake(c);pipAnim('tilt');stat('odd',0);await say(en("Let's try again!"),"Let's try again!");return}
   lock=true;ting();fireworks();c.classList.add('good','wig');pipAnim('jump');addStar(c);stat('odd',1);if(!miss)score++;
   k++;setDots(10,k);
-  const msg=adv?`Yes! The ${odd.w} is not ${A.n==='food'||A.n==='clothes'?A.n:art(A.n)+' '+A.n}!`:`Yes! The ${odd.w} is different!`;
+  const msg=adv?`Yes! The ${odd.w} ${isAre(odd.w)} not ${A.n==='food'||A.n==='clothes'?A.n:art(A.n)+' '+A.n}!`:`Yes! The ${odd.w} ${isAre(odd.w)} different!`;
   await say([[msg,'en']],odd.w);
   if(!alive(nm))return;if(k>=10)endMath('odd',score,nm);else round();
  }
