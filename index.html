@@ -686,7 +686,9 @@ body[data-scr=balloon] .rcq .bubble,body[data-scr=run] .rcq .bubble,body[data-sc
 body[data-scr^=vn-] .top{position:relative;z-index:4;justify-content:space-between}
 body[data-scr^=vn-] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 min(22px,5.2vw) "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}/*VNCSSEND*/
 /*RKCSS*/body[data-scr=resto]{background:#fdf0df}body[data-scr=resto] .top{position:relative;z-index:4;justify-content:space-between}
-body[data-scr=resto] .rcq .bubble{position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}/*RKCSSEND*/
+body[data-scr=resto] .rcq .bubble{flex:0 1 auto;max-width:none;position:static;translate:none;transform:none;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;font:800 22px "Baloo 2";color:#1d2759;white-space:normal;text-wrap:balance;line-height:1.15}
+
+/*PASTEL1*//*RKCSSEND*/
 /*RCCSS*/body[data-scr=race]{background:#a7d49a}
 .rcw{position:fixed;inset:0;z-index:0;height:max(100%,100lvh);bottom:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#b7e4ff}.rcw canvas{width:100%;height:100%;display:block}
 body[data-scr=race] .top{position:relative;z-index:4;justify-content:space-between}
@@ -2351,6 +2353,8 @@ function rkArt(){if(RKA)return RKA;const O=RCO;let rs=11;const R=()=>(rs=(rs*168
    if(k==='cak')for(let j=0;j*78<h;j++)for(let i=0;i*84<w+42;i++)s+=`<circle cx="${x+i*84+(j%2?42:0)}" cy="${y+j*78+30}" r="9" fill="#fff" opacity=".28"/>`;
    return s},
   tiles(V){let d='';for(let i=0;i*56<V.w;i++)d+=`M${V.x+i*56} ${V.y}V108`;for(let j=108;j>V.y;j-=56)d+=`M${V.x} ${j}h${V.w}`;return `<rect x="${V.x}" y="${V.y}" width="${V.w}" height="${112-V.y}" fill="#fdeede"/><path d="${d}" stroke="#e7caae" stroke-width="3" opacity=".6"/><rect x="${V.x-6}" y="108" width="${V.w+12}" height="18" fill="#dfc3a6" ${K(4)}/><rect x="${V.x}" y="128" width="${V.w}" height="16" fill="#000" opacity=".12"/>`}}}
+
+/*PASTEL1*/
 /* ================= NHÀ HÀNG CỦA PIP: khung chung ================= */
 /* nguyên liệu: [từ, hình, rộng, cao, mặt x, mặt y, cỡ mặt] (hình: tên g/*.webp, atlas "mx-28:3", hoặc emoji "e:1f990") */
 const RKI={egg:['egg','egg',104,120,0,10,1],milk:['milk','milk',98,124,0,18,.85],flour:['flour','flour',96,126,0,26,.85],butter:['butter','butter',124,104,2,2,.85],banana:['banana','m-banana',126,116,8,16,.85],cheese:['cheese','m-cheese',130,114,4,14,.95],apple:['apple','m-apple',110,110,0,12,.9],carrot:['carrot','carrot',112,112,-6,4,.8],tomato:['tomato','tomato',104,100,0,12,.9],lemon:['lemon','mx-28:5',116,116,0,8,.85],
@@ -2528,6 +2532,8 @@ function rkChopDraw(E,g){if(!g||!g.on)return;const c=E.c,A=E.SP[g.food];E.spr('b
 function rkPaint(w,h){const m=mkCv(w,h,()=>{}),x=m.getContext('2d'),t=mkCv(w,h,()=>{}),y=t.getContext('2d'),N=12,cell=new Set();return {m,t,p:0,cover(u,v,r,ok){x.fillStyle='#000';x.beginPath();x.arc(u*w,v*h,r*w,0,7);x.fill();let tot=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=(i+.5)/N,b=(j+.5)/N;if(!ok(a,b))continue;tot++;if(Math.hypot(a-u,b-v)<r*.95)cell.add(i*N+j)}this.p=cell.size/tot},full(){x.fillStyle='#000';x.fillRect(0,0,w,h);this.p=1},comp(im){y.globalCompositeOperation='source-over';y.clearRect(0,0,w,h);y.drawImage(m,0,0);y.globalCompositeOperation='source-in';y.drawImage(im,0,0,w,h);return t},free(){m.width=t.width=m.height=t.height=0}}}
 /* khách ăn từng miếng, đếm số */
 async function rkEat(E,{who,food,n=3,mouth=[150,560],at,line,lines}){const v=E.view;v.mood='dung';for(let i=0;i<n;i++){const L=lines?lines[i]:['Take one bite!','Take two bites!','Take three bites!'][i];E.ask(L);const q=at(i);await E.do({hint:()=>({t:'tap',x:at(i)[0],y:at(i)[1]}),dbg:()=>({p:at(i)}),down(x,y){const p=at(i);if(Math.hypot(x-p[0],y-p[1])<130)this.done()}});E.hush();const b=v.bite={i,x:q[0],y:q[1],k:1,s:1};v.eaten=i+1;v.mood='ngac';rkSnd('whoosh',.4);E.tw(b,{x:mouth[0]},.45);await E.tw(b,{y:mouth[1]-50},.25,rkO);E.tw(b,{k:.5},.2);await E.tw(b,{y:mouth[1]},.2);v.bite=null;v.mood='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);v.sq=.05;E.tw(v,{sq:0},.18);E.dots(mouth[0],mouth[1],v.crumb||'#f5c598',4,170);await E.wait(.24)}v.fat=(v.fat||0)+.035;E.hearts(mouth[0],mouth[1]-130,3);E.spill(mouth[0],mouth[1]-60,4);await E.wait(.35)}}
+
+/*PASTEL1*/
 /* ---------- BÁNH KẾP ---------- */
 const RKTOP=['k-bowl','k-shell1','k-shell2','k-whisk','k-bin','k-ban-slices'];
 function rkPrep(E,extra){const st={B:{mix:0,a:0},bin:0,whisk:{x:290,y:800,on:1,rest:1}};st.bg=['top'];st.draw=c=>{E.bg('top');if(st.chop){rkChopDraw(E,st.chop);return}extra?.(c);E.shad(80,830,56,54,.14);E.im('k-bin',76,822,116,0,1+st.bin*.08,1-st.bin*.08);rkBowl(E,st.B);const w=st.whisk;if(w.on)w.rest?E.im('k-whisk',290,826,80,1.45):E.im('k-whisk',w.x+70,w.y+92,82,-.62);rkEggDraw(E,st.egg);rkPourDraw(E,st.pour);const d=st.drop;if(d)E.im(d.pic,d.x,d.y+(d.y===300?Math.sin(E.T*4)*6:0),d.w,d.r)};return st}
@@ -2580,6 +2586,8 @@ function rkKep(){
    const v={bg:['hall','bar'],mood:'dung',sq:0,fat:0,left:3,hn:0};v.draw=c=>{E.bg('hall');E.chr('pip-bep','thich',340,664-Math.abs(Math.sin(E.T*3))*6,.84);E.chr('rosie',v.mood,142,672,1.15,v.sq+v.fat*.7);E.bg('bar');E.spr('plate',228,704,.9);const n=3-(v.eaten||0);for(let i=0;i<n;i++)E.spr('pck',228+(i%2?4:-3),676-i*25,.86);if(n&&v.hn>0){c.save();c.globalAlpha=Math.min(1,v.hn*2);E.spr('honey',228,662-(n-1)*25,1.05,0,1,.3+v.hn*.7);c.restore()}const h=v.jar;if(h){if(h.fl){c.strokeStyle='#e2b184';c.lineCap='round';c.lineWidth=17;c.beginPath();c.moveTo(h.x-46,h.y+14);c.quadraticCurveTo(230,h.y+20,230,600);c.stroke();c.strokeStyle='#f9cd95';c.lineWidth=11;c.stroke()}E.im('mx-29:10',h.x,h.y,120,h.r)}const b=v.bite;if(b)E.spr('pck',b.x,b.y,.86*b.k)};
    await E.show(v);const h=v.jar={x:330,y:420,r:0,f:0};let hold=0;E.ask('Pour the honey!');await E.do({hint:()=>({t:'tap',x:h.x,y:h.y+10}),dbg:()=>({p:[h.x,h.y],hold:1500}),down(){hold=1;E.tw(h,{x:296,y:440,r:-1.8},.3)},up(){hold=0;if(!this.over)E.tw(h,{x:330,y:420,r:0},.3)},step(dt){h.fl=hold&&h.r<-1.5;if(h.fl){v.hn=Math.min(1,v.hn+dt/1);if(v.hn>=1)this.done()}}});h.fl=0;E.hush();ting();await E.tw(h,{x:600,r:0},.4);v.jar=null;
    await rkEat(E,{at:i=>[228,672-(2-i)*25],mouth:[142,520]})}})}
+
+/*PASTEL1*/
 /* ---------- PIZZA ---------- */
 /* khay chọn theo tiếng: T=[{id,...}], draw(t) vẽ đồ trên khay; bé chạm đúng khay */
 async function rkPick(E,T,id,line,w){E.ask(line);const y=812,hit=(x,yy)=>T.find(t=>Math.abs(x-t.x)<48&&yy>y-100&&yy<y+90);
@@ -2649,6 +2657,8 @@ function rkPiz(){
    /* Rory ăn, phô mai kéo sợi */
    const S3=[116,222,328],v={bg:['hall','bar'],mood:'dung',sq:0,fat:0,crumb:'#fee1a2'};v.draw=c=>{E.bg('hall');E.chr('bruno','thich',332,664-Math.abs(Math.sin(E.T*3))*6,.84);E.chr('rory',v.mood,142,672,1.12,v.sq+v.fat*.6);E.bg('bar');E.spr('plate',222,714,.98);for(let i=v.eaten||0;i<3;i++)E.spr('slice',S3[i],660,.84);const b=v.bite;if(b){if(b.k>.98){const x=S3[b.i];c.lineCap='round';for(const [q,j] of [[-26,18],[0,14],[24,17]]){for(const [col,W] of [[RCO,j+6],['#ffe8aa',j]]){c.strokeStyle=col;c.lineWidth=W*Math.max(.35,1-Math.hypot(b.x-x,b.y-676)/420);c.beginPath();c.moveTo(x+q,692);c.quadraticCurveTo((x+b.x)/2+q*.4,Math.max(692,b.y+60)-8,b.x+q*.6,b.y+26);c.stroke()}}}E.spr('slice',b.x,b.y,.86*b.k,-.2)}};
    await E.show(v);await rkEat(E,{at:i=>[S3[i],664],mouth:[142,520]});z.P1.free();z.P2.free()}})}
+
+/*PASTEL1*/
 /* ---------- SUSHI ---------- */
 function rkSus(){
  const paw=(c,x0,y0,x1,y1)=>{c.lineCap='round';for(const [s,w] of [[RCO,46],['#cab3f3',36]]){c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(x1,y0-6,x1,y1);c.stroke()}};
@@ -2725,6 +2735,8 @@ function rkSus(){
    /* Momo ăn, Luna cũng được mời */
    const P3=[142,222,302],v={bg:['hall','bar'],mood:'dung',lm:'buon',sq:0,fat:0,crumb:'#fffdf1'};v.draw=c=>{E.bg('hall');E.chr('pip-bep','thich',226,650-Math.abs(Math.sin(E.T*3))*6,.8);E.chr('luna',v.lm,346,676,.86,v.ls||0);E.chr('momo',v.mood,92,676,.88,v.sq+v.fat*.6);E.bg('bar');E.im('su2-plate',222,708,300);for(let i=v.eaten||0;i<3;i++){const t=TY[i];E.spr('m_'+t,P3[i],t==='sal'?684:672,.74);E.face('happy',P3[i],t==='sal'?698:686,.5)}const b=v.bite;if(b)E.spr('m_'+TY[b.i],b.x,b.y,.74*b.k)};
    await E.show(v);await rkEat(E,{n:2,at:i=>[P3[i],680],mouth:[92,555]});v.mood='vui';E.ask('Give one piece to Luna!');await E.do({hint:{t:'tap',x:302,y:690},dbg:()=>({p:[302,680]}),down(x,y){if(Math.hypot(x-302,y-680)<120)this.done()}});E.hush();const z=v.bite={i:2,x:302,y:680,k:1};v.eaten=3;v.lm='ngac';rkSnd('whoosh',.4);E.tw(z,{x:332},.45);await E.tw(z,{y:480},.25,rkO);E.tw(z,{k:.5},.2);await E.tw(z,{y:556},.2);v.bite=null;v.lm='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);v.ls=.05;E.tw(v,{ls:0},.18);E.dots(332,556,'#ffbea4',4,170);await E.wait(.24)}E.hearts(330,420,4);E.hearts(110,420,3);E.spill(330,500,4);v.mood='thich';await E.wait(.8)}})}
+
+/*PASTEL1*/
 /* ---------- BÁNH SINH NHẬT ---------- */
 function rkCak(){
  const CR={pink:['#fbdbe9','#ffb4d0'],yellow:['#fef5d2','#fddf9e'],blue:['#dbeffc','#a0d5fc'],green:['#e4f8d5','#ace0a7']};
@@ -2803,6 +2815,8 @@ function rkCak(){
    for(const w of sh(FR)){p.want=w;E.ask(`Give one piece to ${cap(w)}!`);const f=await E.do({dbg:()=>({p:[G.find(f=>f.n===w).x,660]}),wrong:()=>{const f=G.find(f=>f.n!==w&&!f.got);return f&&{p:[f.x,660]}},down(x,y){if(!E.heard||y<500)return;const f=G.map(f=>[f,Math.abs(f.x-x)]).sort((a,b)=>a[1]-b[1])[0][0];if(f.got||y>800)return;if(f.n===w)this.done(f);else{f.no=.7;boop();E.ask(E.line)}},step(dt){for(const f of G)f.no=Math.max(0,(f.no||0)-dt)}});
     E.hush();ting();p.want=null;const q=p.pc.pop();p.pc.unshift(q);f.m='ngac';rkSnd('whoosh',.4);E.tw(q,{x:f.x},.4);await E.tw(q,{y:740},.22,rkO);await E.tw(q,{y:772},.16);p.pc.shift();f.got=1;f.m='thich';for(let j=0;j<3;j++){rkSnd('munch',.8);f.sq=.05;E.tw(f,{sq:0},.18);E.dots(f.x,650,'#d9ac8b',4,170);await E.wait(.24)}E.hearts(f.x,560,3);E.spill(f.x,620,3);await E.wait(.3)}
    await E.wait(.5)}})}
+
+/*PASTEL1*/
 /* ---------- KEM ỐC QUẾ ---------- */
 function rkIce(){
  const FL={strawberry:['#ffb5d0','#e283a8'],chocolate:['#a97552','#7d4e30'],vanilla:['#fff4da','#dfc791'],mint:['#b5ebc4','#6cc08c'],blueberry:['#a9a9f2','#7472cc'],orange:['#ffc07c','#e0924c']};
@@ -3891,42 +3905,6 @@ function ckTin(sh){const i=CKI[sh];return `<b class="shx" style="display:block;w
 function ckWallEl(){const w=document.createElement('div');w.className='ckwall';w.innerHTML=`<i class="ckdeco" style="left:14%;top:59%;width:30%;height:75%;background:url(${GI('bg-oven')}) 2% 12%/330% auto no-repeat"></i><i class="ckdeco" style="left:88%;top:59%;width:24%;height:69%;background:url(${GI('bg-oven')}) 100% 15%/400% auto no-repeat"></i>`;return w}
 function ckWall(S,host){const h=host||S.as;h.insertBefore(ckWallEl(),h.firstChild)}
 /* ---------- KEM ỐC QUẾ ---------- */
-function iceArt(){
- RETRY=()=>iceArt();
- const F={pink:['strawberry','i-pink','i-tub-pink'],choc:['chocolate','i-choc','i-tub-choc'],van:['vanilla','i-van','i-tub-van'],mint:['mint','i-mint','i-tub-mint']};
- const SX={pink:23.8,choc:41.3,van:59.8,mint:77.4},TY=61.4;
- const want=sh(Object.keys(F)).slice(0,2);
- const ST=['cone','scoop','f1','f2','sauce','sprinkle','cherry','give'];
- const icons=[SBI('i-cone'),SBI('i-scoop'),SBI(F[want[0]][1]),SBI(F[want[1]][1]),SBI('i-sauce'),SBI('i-sprinkles'),SBI('i-cherry'),SBI('nb-momo-dung')];
- const S=artStage(0,'cook','bg-ice',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
- const ice=[];const add=(e,z)=>{e.style.zIndex=z;ice.push(e);return e};let scooper,pug,cone;
- (async()=>{await artPre(['i-cone','i-pink','i-choc','i-van','i-mint','i-scoop','i-tub-pink','i-tub-choc','i-tub-van','i-tub-mint','i-sauce','i-holder','i-sprinkles','i-cherry','nb-momo-vui','nb-momo-thich']);if(!ok())return;
-  const tubs={};for(const k in F){tubs[k]=S.put(F[k][2],SX[k],TY,14)}
-  const holder=S.put('i-holder',50,48.4,14);scooper=S.put('i-scoop',27,51,16);const cups=S.hot(78,40,15,13);
-  pug=S.put('nb-momo-vui',72,82,27);pug.style.left='120%';pug.classList.add('walk');await S.move(pug,72,82,27,1200);pug.classList.remove('walk');
-  await S1('Hello! I want an ice cream, please!');if(!ok())return;
-  for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
-   if(t==='cone'){await S1('Take a cone!');if(!ok())return;await S.tap(cups,true);if(!ok())return;popS();cups.remove();cone=add(S.put('i-cone',85.3,44,8),4);cone.classList.add('pop');await S.move(cone,50,43,9,700)}
-   else if(t==='scoop'){await S1('Take the scooper!');if(!ok())return;await S.tap(scooper,true);if(!ok())return;popS();scooper.style.zIndex=9;await S.move(scooper,30,44,16,500)}
-   else if(t==='f1'||t==='f2'){const q=want[t==='f1'?0:1],[word,ball]=F[q];const L=`I want ${word} ice cream, please!`;await S1(L);if(!ok())return;
-    if(!await artChoose(S,nm,tubs[q],Object.values(tubs),L,'cook'))return;popS();const tx=SX[q];await S.move(scooper,tx-5,TY-6,16,600);if(!ok())return;scooper.classList.add('wig');await wait(500);scooper.classList.remove('wig');
-    const b=S.put(ball,tx+.5,TY-7.6,8);b.style.zIndex=10;b.classList.add('pop');await wait(250);const by=t==='f1'?37.4:33.2;
-    await Promise.all([S.move(scooper,44.5,by+1.6,16,650),S.move(b,50,by,8,650)]);await S.move(b,50,by,12.5,250);add(b,t==='f1'?5:6);await S.move(scooper,30,44,16,450);
-    if(t==='f2'){artOut(S,scooper);await S.zoom(50,42,1.4,800);if(!ok())return}}
-   else if(t==='sauce'){const bt=await artIn(S,'i-sauce',30,47,7,9);await S1('Pour the chocolate sauce!');if(!ok())return;await S.tap(bt,true);if(!ok())return;popS();await S.move(bt,58,24,7,550);bt.classList.add('tilt');
-    const sc=add(S.div('asauce',50,31.6,11.5,0),7);void sc.offsetWidth;sc.classList.add('on');await wait(700);bt.classList.remove('tilt');artOut(S,bt)}
-   else if(t==='sprinkle'){const bw=await artIn(S,'i-sprinkles',68,50.6,10,9);await S1('Add the sprinkles!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,60,26,9,500);bw.classList.add('tilt');
-    const C=['#feacbe','#fcdd84','#9fe1f9','#b5e6ba','#d1bdfd','#fff'];for(let i=0;i<16;i++){const d=S.div('aspr',45.5+Math.random()*9,30.4+Math.random()*3.4,1,0);d.style.background=C[i%6];d.style.rotate=(Math.random()*180)+'deg';add(d,8);if(i%3===0)await wait(40)}
-    await wait(250);bw.classList.remove('tilt');artOut(S,bw)}
-   else if(t==='cherry'){const ch=await artIn(S,'i-cherry',39,50.8,5,9);await S1('Put the cherry on top!');if(!ok())return;await S.tap(ch,true);if(!ok())return;popS();await S.move(ch,50,28.2,5,600);add(ch,9)}
-   else if(t==='give'){await S.zoom(50,50,1,700);if(!ok())return;await S1('Give the ice cream to Momo!');if(!ok())return;await S.tap(cone,true);if(!ok())return;popS();
-    const dx=8,dy=31;await Promise.all(ice.map(e=>{e.style.zIndex=(+e.style.zIndex||0)+10;return S.move(e,parseFloat(e.style.left)+dx,parseFloat(e.style.top)+dy,null,800)}));
-    S.swap(pug,'nb-momo-thich');pug.classList.remove('pop');void pug.offsetWidth;pug.classList.add('pop');sparkle(innerWidth*.66,innerHeight*.72,10);await S1('It is yummy! Thank you!');if(!ok())return}
-   ting();}
-  stepBarI(icons,ST.length);confetti(60);fanfare();fireworks(4);
-  await S1('I love ice cream!');if(!ok())return;await wait(400);S.done();reward('ck-ice');cookBest();
- })();
-}
 /* ---------- NẤU ĂN: BÁNH KẾP ---------- */
 /* ---------- TẮM CHO HEO ---------- */
 function bathArt(){
