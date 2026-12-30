@@ -566,8 +566,8 @@ html.hasaw .top{position:relative;z-index:9}html.hasaw .bubble{z-index:9;pointer
 .abub{z-index:4;aspect-ratio:1;height:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e0f4ff 40%,#b9e3ff99 70%);animation:bin .3s}.abub.pop{transition:opacity .2s,scale .2s;opacity:0;scale:1.6}@keyframes bin{from{scale:0}}
 .amudd{z-index:1;border-radius:50%;background:radial-gradient(#7a5230cc,#7a523000 70%);transition:opacity .25s}.adirt{z-index:1;transition:opacity .25s}.adirt svg{width:100%;height:100%;display:block}
 .afx.splash{z-index:6;width:30%!important;height:8%!important;border-radius:50%;background:radial-gradient(#fff0,#bfeaff 60%,#fff0 70%);animation:spl .6s forwards}@keyframes spl{to{scale:1.6;opacity:0}}
-.topv{position:absolute;inset:0;z-index:11;opacity:0;scale:1.12;transition:opacity .4s,scale .4s;background:#f6e3d2 url(g/bg-counter.webp) center/cover}
-.topv.on{opacity:1;scale:1}.aw:has(>.as>.topv.on){background:#f6e3d2 url(g/bg-counter.webp) center/cover}.aw:has(>.as>.topv.on) .abg{opacity:0;transition:opacity .4s}html.hasaw{background:#cf8f55}.tbc{transform-origin:100px 100px;transition:transform .15s}
+.topv{position:absolute;inset:0;z-index:11;opacity:0;scale:1.12;transition:opacity .4s,scale .4s;background:#f6e3d2 url(g/tx-pinkcloth.webp) center/cover}
+.topv.on{opacity:1;scale:1}.aw:has(>.as>.topv.on){background:#f6e3d2 url(g/tx-pinkcloth.webp) center/cover}.aw:has(>.as>.topv.on) .abg{opacity:0;transition:opacity .4s}html.hasaw{background:#cf8f55}.tbc{transform-origin:100px 100px;transition:transform .15s}
 .tsv svg{display:block;width:100%;height:auto}.tsv .pimg{display:block;width:100%;height:auto}.tsv .pck{position:absolute;inset:0;opacity:0}.tsv .pov{position:absolute;inset:0;width:100%;height:100%}
 .ai.ston{opacity:0;transition:opacity .4s}.ai.ston.on{opacity:1;animation:fl .25s .4s infinite alternate}.ai.tknob{transition:rotate .35s;pointer-events:none}.ai.tknob.turn{rotate:90deg}
 .ai.kchop{animation:kchop .26s}@keyframes kchop{50%{translate:-50% -30%}}
@@ -1620,16 +1620,13 @@ ${h?`<path d="M-19-22q19-20 38 0v18q-19 9-38 0z" fill="url(#gl)" stroke="${O}" s
  return SHA={defs,SP,PL}}
 /* vẽ svg ra canvas, kèm bóng đổ khi cần */
 const shSvg=(k,px,sd)=>new Promise(r=>{const A=shArt(),[s,x,y,w,h]=A.SP[k],im=new Image(),cw=Math.ceil(w*px),ch=Math.ceil(h*px);im.onload=()=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,0,0,cw,ch);const o={c,x,y,w,h};if(sd){const q=document.createElement('canvas');q.width=cw>>1;q.height=ch>>1;const g=q.getContext('2d');g.drawImage(c,0,0,q.width,q.height);g.globalCompositeOperation='source-in';g.fillStyle='rgba(8,40,80,.24)';g.fillRect(0,0,q.width,q.height);o.sh=q}r(o)};im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${cw}" height="${ch}">${A.defs}${s}</svg>`)});
-/* âm thanh: g/plane-sfx.mp3 (nhiều tiếng trong một file, SHT = [bắt đầu, dài]) + 2 bài nhạc lặp; tự tổng hợp bằng sound.py */
+/* âm thanh: g/plane-sfx.mp3 (nhiều tiếng trong một file, SHT = [bắt đầu, dài]); tự tổng hợp bằng sound.py */
 const SHT={tab:{"g0":[0.5,0.36],"g1":[1.16,0.4],"g2":[1.86,0.42],"g3":[2.5799,0.39],"e1":[3.2699,0.67],"e2":[4.2399,1.5],"e3":[6.0399,3.8],"hit":[10.1398,0.13],"shield":[10.5698,1.1],"power":[11.9698,1.35],"warn":[13.6198,1.5],"jet":[15.4198,2.6],"swoosh":[18.3198,0.8]},L:[14.54546485260771,12.8]};
-const SHA2={b:{},off:0,bus:null,mus:null,mg:null,lv:-1,p:null};
+const SHA2={b:{},off:0,bus:null,p:null};
 function shBus(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const A=SHA2;if(!A.bus){A.bus=AC.createGain();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;c.attack.value=.002;c.release.value=.12;A.bus.connect(c).connect(AC.destination)}return A}
 function shLoad(){const A=SHA2;if(A.p)return A.p;return A.p=(async()=>{shBus();const get=async n=>{const d=await (await fetch('g/'+n+'.mp3')).arrayBuffer();A.b[n]=await new Promise((r,j)=>{const p=AC.decodeAudioData(d,r,j);if(p&&p.catch)p.catch(()=>{})})};
- await get('plane-sfx');const d=A.b['plane-sfx'].getChannelData(0),R=A.b['plane-sfx'].sampleRate;let i=0;while(i<R*.3&&Math.abs(d[i])<.25)i++;A.off=i<R*.3?i/R-.1:0;await get('plane-music');await get('plane-boss')})().catch(()=>{A.p=null})}
+ await get('plane-sfx');const d=A.b['plane-sfx'].getChannelData(0),R=A.b['plane-sfx'].sampleRate;let i=0;while(i<R*.3&&Math.abs(d[i])<.25)i++;A.off=i<R*.3?i/R-.1:0})().catch(()=>{A.p=null})}
 function shPlay(k,v=1,rate=1){try{const A=shBus(),b=A.b['plane-sfx'],t=SHT.tab[k];if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate*(.96+Math.random()*.08);g.gain.value=v;s.connect(g).connect(A.bus);s.start(0,Math.max(0,t[0]+A.off-.002),t[1]+.01)}catch(e){}}
-function shMusStop(f=.25){const A=SHA2,m=A.mus;if(!m)return;A.mus=null;A.lv=-1;try{A.mg.gain.setTargetAtTime(0,AC.currentTime,f/3);m.stop(AC.currentTime+f+.1)}catch(e){}}
-function shMus(n){try{const A=shBus(),b=A.b[n];if(!b||(A.mus&&A.mus.n===n))return;shMusStop(.4);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;s.loopStart=.15;s.loopEnd=.15+SHT.L[n==='plane-music'?0:1];g.gain.value=0;s.connect(g).connect(AC.destination);s.start(0,.05);s.n=n;A.mus=s;A.mg=g;A.lv=-1}catch(e){}}
-function shLv(v){const A=SHA2;if(!A.mus||A.lv===v)return;A.lv=v;try{A.mg.gain.setTargetAtTime(v,AC.currentTime,v<.06?.08:.35)}catch(e){}}
 function planeGame(){
  greeted=true;RETRY=()=>planeGame();
  const NQ=12,NB=3,A=shArt();
@@ -1660,7 +1657,7 @@ function planeGame(){
  const slot=i=>W/2+(i-1)*gap();
  const go=m=>{mode=m;mt=0};
  async function ask(){const my=++asked,r=rounds[k],t=r.tg.q;heard=false;inp=-99;idleT=0;showQ(true);await say(en(t),t);if(!alive(nm)||my!==asked)return;heard=true;idleT=0}
- function startSeg(){go('run');segT=0;shMus('plane-music');if(k===3||k===6)shPlay('power',.5);const n=k?1:2;waves=[];const f=sh([0,1,2]);for(let i=0;i<n;i++)waves.push({t:.1+i*3.4,k:f[i]});if(k%2===0)waves.push({t:1.2,k:'c'});
+ function startSeg(){go('run');segT=0;if(k===3||k===6)shPlay('power',.5);const n=k?1:2;waves=[];const f=sh([0,1,2]);for(let i=0;i<n;i++)waves.push({t:.1+i*3.4,k:f[i]});if(k%2===0)waves.push({t:1.2,k:'c'});
   const r=rounds[k];if(r){prefA([r.tg.q,'en']);prefA([r.tg.a,'en'])}}
  function wave(w){const m=Math.min(gap(),150*K);
   if(w==='c'){const x=W/2+(Math.random()<.5?-1:1)*gap();for(let i=0;i<5;i++)drops.push({x,y:-30*K-i*54*K,vy:120*K,vx:0,free:1});return}
@@ -1669,7 +1666,7 @@ function planeGame(){
  function trio(){go('ask');const r=rounds[k],cs=r.opts.some(o=>o.it&&o.it.c)?['es','es','es']:sh(cols);en3=r.opts.map((it,i)=>({it,i,s:cs[i],x:slot(i),y:-170*K-i*30*K,ty:(i===1?448:318)*K,hp:0,ht:-9,sd:0,p:i*1.7}));fit();shPlay('swoosh',.35);ask()}
  /* màn thấp (ngang): kéo các máy bay lên để còn chỗ cho bé bay */
  function fit(){const m=H*.5;en3.forEach(e=>{e.ty=Math.min(e.ty,e.i===1&&W>620*K?318*K:m)})}
- function bossIn(){go('boss');bosses={x:W/2,y:-200*K,ty:Math.min(360*K,H*.42),hp:NB,op:0,hits:[0,0,0],ht:-9,sd:[0,0,0],sc:Math.min(1.25,W/(440*K)),shake:0,on:0};const t='Big plane!';shMus('plane-boss');shPlay('warn',.5);
+ function bossIn(){go('boss');bosses={x:W/2,y:-200*K,ty:Math.min(360*K,H*.42),hp:NB,op:0,hits:[0,0,0],ht:-9,sd:[0,0,0],sc:Math.min(1.25,W/(440*K)),shake:0,on:0};const t='Big plane!';shPlay('warn',.5);
   (async()=>{await wait(1450);if(!alive(nm))return;showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1100)]);if(!alive(nm))return;showQ(false);qb.classList.remove('ns');if(bosses)bosses.on=1;ask()})()}
  const poof=(x,y,s,n,cs)=>{parts.push({s:'boom',x,y,k:s,t:0,d:.42,b:1});for(let i=0;i<n;i++){const a=Math.random()*6.283,q=(150+Math.random()*260)*K*Math.min(1.4,s+.3);parts.push({s:cs[i%cs.length],x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,g:240*K,r:a,vr:(Math.random()-.5)*12,k:.7+s*.35,t:0,d:.9})}};
  const smk=(x,y,n,s)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,q=(30+Math.random()*70)*K;parts.push({s:'smoke',x:x+Math.cos(a)*24*K,y:y+Math.sin(a)*24*K,vx:Math.cos(a)*q,vy:Math.sin(a)*q,k:s*(.6+Math.random()*.6),t:-Math.random()*.1,d:.8,f:1})}};
@@ -1687,7 +1684,7 @@ function planeGame(){
   if(it===r.tg){const x=b.x+(i-1)*136*K*b.sc,y=b.y+6*K*b.sc;b.hp--;b.shake=1;b.op=0;b.last=r;heard=false;right(x,y,it.pic,.9,['dk','dr','dw']);
    if(b.hp>0)(async()=>{await wait(1900);if(alive(nm)&&bosses)b.on=1,ask()})();else{b.on=0;b.die=T;go('die')}b.on=0}
   else{b.sd[i]=1.5;shPlay('shield',.45,.85);scoreBad(r);ask()}}
- async function finish(){if(done)return;done=true;shMusStop(.8);const st=Math.min(6,Math.floor(coins/30));const e=document.createElement('div');e.className='shend';
+ async function finish(){if(done)return;done=true;const st=Math.min(6,Math.floor(coins/30));const e=document.createElement('div');e.className='shend';
   const im=(n,x,y,w,d)=>`<image class="rcj" style="animation-delay:-${d}s" href="${GI(n)}" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`,cl=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${RCSP.cloud[0]}</g>`;
   e.innerHTML=`<svg viewBox="0 0 440 300">${cl(110,212,2.3)}${cl(340,220,2.3)}${cl(220,250,2.7)}${im('pig',28,64,122,.2)}${im('teddy',290,64,122,.4)}${im('pug',132,8,176,0)}</svg><div class="rcs"><span>${COINI}<b id="rcm">${coins}</b></span><em>→</em><span>${STAR}<b id="rcx">0</b></span></div>`;
   box.appendChild(e);confetti(70);fanfare();fireworks(4);await wait(1500);if(!alive(nm))return;
@@ -1735,8 +1732,6 @@ function planeGame(){
   if(wing>=1)for(const d of[-1,1]){const x=wx(d),y1=wy()-50*K;if(mode==='run')shots.push({x,y:y1,vx:0,vy:V,k:.7,m:0});else if(al)shots.push({x,y:y1,vx:(al.x-x)/Math.max(.1,(y1-al.y)/(760*K)),vy:V,k:.7,m:0})}
   shPlay('g'+kind,mode==='run'?.42:.5,k>=3?.94:1)}
  function step(dt){T+=dt;mt+=dt;
-  /* nhạc nhỏ hẳn khi giọng đang đọc */
-  shLv(mode==='ask'||mode==='boss'?(heard?.07:.03):mode==='boom'?.06:.15);
   /* nền trôi */
   const want=mode==='pick'?0:mode==='take'?(mt>90?1:0):1;spd+=(want-spd)*Math.min(1,dt*2);const dy=72*K*spd*dt;scr+=dy;
   for(const l of land)l.y+=dy*(l.c?1.7:1);land=land.filter(l=>l.y<H+200*K);
@@ -1774,8 +1769,8 @@ function planeGame(){
   for(const t of trail){t.y+=230*K*dt;t.l-=dt;t.r+=5*K*dt}trail=trail.filter(t=>t.l>0)}
  let landS=1,deckTake=0;
  const mon=gfxMon(()=>{dpr=gfxDpr();cv.width=W*dpr;cv.height=H*dpr});
- function frame(now){if(!alive(nm)){shMusStop();freeCv(cv,SP,[wav],rounds);return}if(mode!=='pick')mon(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;size();if(mode!=='pick'){step(dt);if(alive(nm))draw()}requestAnimationFrame(frame)}
- window.__plane=()=>({snd:[Object.keys(SHA2.b),SHA2.off,Object.values(SHA2.b).map(b=>b.duration),SHA2.lv],mode,k,coins,okN,heard,px,py,W,H,K,en:en3.map(e=>[e.x,e.y,e.it===(rounds[k]||{}).tg]),boss:bosses&&[bosses.x,bosses.y,bosses.op,bosses.hp],bi:rounds[k]&&rounds[k].opts.indexOf(rounds[k].tg),bw:136*K*(bosses?bosses.sc:1),dr:drones.map(d=>[d.x,d.y]),tg:rounds[k]&&rounds[k].tg.w,opts:rounds[k]&&rounds[k].opts.map(o=>o.w),pics:rounds.every(r=>r.opts.every(o=>o.pic))});
+ function frame(now){if(!alive(nm)){freeCv(cv,SP,[wav],rounds);return}if(mode!=='pick')mon(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;size();if(mode!=='pick'){step(dt);if(alive(nm))draw()}requestAnimationFrame(frame)}
+ window.__plane=()=>({snd:[Object.keys(SHA2.b),SHA2.off,Object.values(SHA2.b).map(b=>b.duration)],mode,k,coins,okN,heard,px,py,W,H,K,en:en3.map(e=>[e.x,e.y,e.it===(rounds[k]||{}).tg]),boss:bosses&&[bosses.x,bosses.y,bosses.op,bosses.hp],bi:rounds[k]&&rounds[k].opts.indexOf(rounds[k].tg),bw:136*K*(bosses?bosses.sc:1),dr:drones.map(d=>[d.x,d.y]),tg:rounds[k]&&rounds[k].tg.w,opts:rounds[k]&&rounds[k].opts.map(o=>o.w),pics:rounds.every(r=>r.opts.every(o=>o.pic))});
  /* ---- chọn máy bay ---- */
  $$('.shp [data-p]').forEach(b=>b.addEventListener('click',()=>{kind=+b.dataset.p;try{localStorage.setItem('pip-plane-kind',kind)}catch(e){}$$('.shp [data-p]').forEach(x=>x.classList.toggle('on',x===b));const B=$('#shb');B.innerHTML=svgOf(A.PL[kind][1]);B.classList.remove('on');void B.offsetWidth;B.classList.add('on');tone([520,700],.06,'sine',.1);say(en(A.PL[kind][0]))}));
  [...A.PL.map(p=>p[0]),'Three, two, one, go!','Big plane!'].forEach(t=>prefA([t,'en']));
@@ -1789,7 +1784,7 @@ function planeGame(){
   $('#shp').classList.add('out');setTimeout(()=>$('#shp')?.remove(),320);$('#shc').style.visibility='';
   deckY=H-700*K;if(deckY<150*K)deckY=Math.min(250*K,H*.3);deckTake=py=ty=deckY+(H-deckY)*.44;px=tx=W/2;land=[{s:'i0',x:20*K,y:H*.45,k:1.1},{s:'i1',x:W-10*K,y:H*.16,k:1},{c:1,x:W*.2,y:H*.2,k:.8},{c:1,x:W*.9,y:H*.6,k:.7}];go('take');last=performance.now();
   const t='Three, two, one, go!';await wait(250);if(!alive(nm))return;showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1900)]);if(!alive(nm))return;showQ(false);qb.classList.remove('ns');mt=90.001;shPlay('jet',.8)});
- shLoad();const vis=()=>{if(!alive(nm)){document.removeEventListener('visibilitychange',vis);return}if(document.hidden)shMusStop(.05);else if(!done&&mode!=='pick'&&mode!=='take')shMus(bosses?'plane-boss':'plane-music')};document.addEventListener('visibilitychange',vis);
+ shLoad();
  requestAnimationFrame(frame);
 }
 /*SHEND*/
@@ -2507,7 +2502,7 @@ function dishArt(){
  const RACK='<svg viewBox="0 0 300 120"><rect x="6" y="10" width="292" height="108" rx="16" fill="#0002"/><rect x="3" y="4" width="290" height="108" rx="16" fill="#e8edf1" fill-opacity=".6" stroke="#6b7680" stroke-width="7"/>'+[...Array(13)].map((_,i)=>`<path d="M${24+i*21} 12V104" stroke="#9aa5ae" stroke-width="4"/>`).join('')+'<path d="M8 40H288M8 76H288" stroke="#9aa5ae" stroke-width="4"/><rect x="3" y="4" width="290" height="108" rx="16" fill="none" stroke="#6b7680" stroke-width="7"/></svg>';
  const ST=['plate','bowl','cup','spoon'];
  const icons=[SBI('d-plate'),SBI('d-bowl'),SBI('d-cup'),SBI('d-spoon')];
- const S=artStage(0,'dish','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
+ const S=artStage(0,'dish','tx-marble',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});stepBarI(icons,0);const ok=()=>alive(nm);
  const box=(cls,h,x,y,w,z)=>{const e=S.div(cls+' awbox',x,y,w,0);e.style.height='auto';e.innerHTML=h;e.style.zIndex=z;return e};
  const sink=box('awsink3',SINK,33,48,42,1),tray=box('awtray2',TRAY,71,48,32,1),rack=box('awrack',RACK,50,74,72,1),caddy=box('awcad',CADDY,47,31,24,1);
  const tap=box('awtap',TAP,25,33,22,7);const lever=S.hot(14,29,17,13);lever.style.zIndex=9;
@@ -2622,7 +2617,7 @@ function cookMenu(){greeted=true;RETRY=()=>cookMenu();
  S1('What do you want to cook?');
 }
 const artGrp=(S,x,y,w,z)=>{const g=S.div('agrp',x,y,w,0);g.style.height='auto';if(z)g.style.zIndex=z;return g};
-const gput=(g,n,x,y,w)=>{const e=document.createElement('img');e.src=GI(n);e.alt='';e.draggable=false;Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});g.appendChild(e);return e};
+const gput=(g,n,x,y,w)=>{const e=document.createElement('img');e.src=n.startsWith('data:')?n:GI(n);e.alt='';e.draggable=false;Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%'});g.appendChild(e);return e};
 const artXF=(S,o,n,inGrp)=>{const e=inGrp?gput(o.parentNode,n,parseFloat(o.style.left),parseFloat(o.style.top),parseFloat(o.style.width)):S.put(n,parseFloat(o.style.left),parseFloat(o.style.top),parseFloat(o.style.width));if(o.style.zIndex)e.style.zIndex=o.style.zIndex;e.style.opacity=0;return e};
 const artIn=async(S,n,x,y,w,z)=>{const e=S.put(n,x,y,w);if(z)e.style.zIndex=z;e.style.left='118%';await S.move(e,x,y,w,650);return e};
 const artOut=(S,e)=>{e.style.pointerEvents='none';return S.move(e,125,parseFloat(e.style.top),null,500).then(()=>e.remove())};
@@ -2702,7 +2697,7 @@ function sushiArt(){
      const r=tg.getBoundingClientRect(),R=S.as.getBoundingClientRect();tg.style.visibility='hidden';
      const e=S.put(a,(r.left+r.width/2-R.left)/R.width*100,(r.top+r.height/2-R.top)/R.height*100,r.width/R.width*100);e.style.zIndex=9;await S.move(e,...SLOT[a],650);e.style.zIndex=''}
     ting()}
-   await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S)}
+   await S.scene('tx-bamboo',756/1344,1.25);if(!ok())return;ckWall(S)}
   /* ---- cảnh 1: chậu rửa vo gạo, nồi cơm ---- */
   const sinkB=S.div('ai subx',29,62,40,0);sinkB.style.height='auto';sinkB.innerHTML=SUSINK;sinkB.style.zIndex=1;sinkB.style.pointerEvents='none';
   const tapB=S.div('ai subx awtap',22,51.7,20,0);tapB.style.height='auto';tapB.innerHTML=SUTAP;tapB.style.zIndex=6;tapB.style.pointerEvents='none';const lever=S.hot(11,49,15,12);lever.style.zIndex=9;
@@ -2723,7 +2718,7 @@ function sushiArt(){
     await S.move(bowl,66,33,30,650);S.swap(cooker,'su2-cook1');bowl.style.transition='opacity .3s';bowl.style.opacity=0;boop();await wait(320);bowl.remove()}
    else if(t==='lid'){await S1('Close the lid!');if(!ok())return;await S.tap(lid,true);if(!ok())return;popS();await S.move(lid,66,31.6,37.5,600);boop()}
    else if(t==='button'){await S1('Press the button!');if(!ok())return;btn.style.pointerEvents='auto';await S.tap(btn,true);if(!ok())return;popS();btn.style.pointerEvents='none';const led=S.div('suled',66,43.6,2,0);led.style.zIndex=9;tone([660,880],.08,'triangle',.08);steam(66,22);cookT=Date.now();await wait(900);
-    await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S);k++;break}
+    await S.scene('tx-bamboo',756/1344,1.25);if(!ok())return;ckWall(S);k++;break}
    ting()}
   /* ---- cảnh 2: chuẩn bị đồ cuốn trên bàn ---- */
   {const board=S.put('k-board',50,52,40);board.style.zIndex=1;
@@ -2755,7 +2750,7 @@ function sushiArt(){
      pcs.forEach(p=>{p.style.transition='opacity .3s';p.style.opacity=0});const [sn]=STK[f];stk=S.put(sn,BX,BY,22);stk.style.zIndex=7;stk.style.opacity=0;void stk.offsetWidth;fade(stk,1,300);await wait(320);pcs.forEach(p=>p.remove())}
     else if(t[0]==='p'){await S1('Put it on the plate!');if(!ok())return;const pi=STK[f][1];await S.tap(stk,true);if(!ok())return;popS();await S.move(stk,PL[pi][0]-0.5,PL[pi][1]-0.6,21,600);stk.style.zIndex=3;boop()}
     ting();if(t==='ps'){k++;break}}
-   await wait(300);await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S)}
+   await wait(300);await S.scene('tx-bamboo',756/1344,1.25);if(!ok())return;ckWall(S)}
   /* ---- cảnh 3: mở nồi cơm, cuộn sushi ---- */
   const mat=S.put('su2-mat',50,52,60),rice=S.put('su2-cook1',77,24,22),rlid=S.put('su2-lid',77,23.3,20.6),nori=S.put('su2-nori',24,25,24);mat.style.zIndex=1;rice.style.zIndex=4;rlid.style.zIndex=5;nori.style.zIndex=3;steam(77,14);
   const PLs=[22,50,78].map(x=>{const p=S.put('su2-plate',x,84,25);p.style.zIndex=2;return p});
@@ -2856,15 +2851,25 @@ function shopArt(){
  function fade(e,v,ms=900){e.style.transition=`opacity ${ms}ms`;e.style.opacity=v}
 }
 /* ---------- PIZZA ---------- */
+const PZSVG=v=>'data:image/svg+xml,'+encodeURIComponent(v);
+const PZBAKE='saturate(1.12) sepia(.18) brightness(.97)';
+/* topping pizza: [hình, rộng %, từ trong câu, tên đọc khi chọn] */
+const PZTOP={pep:['p-pep',15,'pepperoni','Pepperoni!'],mush:['p-mush',13,'mushrooms','Mushrooms!'],olive:['p-olive',10,'olives','Olives!'],tom:['p-tom',14,'tomatoes','Tomatoes!'],
+ saus:[PZSVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect x="5" y="7" width="90" height="36" rx="18" fill="#a9452f" stroke="#55210f" stroke-width="5"/><path d="M22 17 Q50 11 78 17" stroke="#e0866a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 25h-4M96 25h-4" stroke="#55210f" stroke-width="5" stroke-linecap="round"/></svg>'),15,'sausages','Sausages!'],
+ pepper:[PZSVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 6 C66 6 70 16 80 18 C94 22 96 38 92 50 C96 64 90 80 76 86 C66 94 56 92 50 94 C42 92 32 94 24 86 C10 80 4 64 8 50 C4 36 8 22 22 18 C32 16 36 6 50 6Z M50 24 C40 24 36 30 30 32 C24 36 24 44 26 50 C24 58 28 66 34 70 C40 74 46 74 50 74 C56 74 62 74 66 70 C72 66 76 58 74 50 C76 44 74 36 70 32 C64 30 60 24 50 24Z" fill="#43a845" stroke="#1f5e22" stroke-width="5" stroke-linejoin="round"/><path d="M24 30 Q30 22 40 20" stroke="#9ee39f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'),13,'peppers','Peppers!'],
+ corn:[PZSVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#ffd23f" stroke="#a8740a" stroke-width="5" stroke-linejoin="round"><path d="M18 30 Q30 14 44 28 Q48 46 32 50 Q14 48 18 30Z"/><path d="M56 26 Q70 10 84 26 Q88 44 72 48 Q54 46 56 26Z"/><path d="M36 62 Q48 46 62 60 Q66 80 50 84 Q32 82 36 62Z"/></g><g fill="#fff3b0"><circle cx="28" cy="30" r="4"/><circle cx="66" cy="26" r="4"/><circle cx="46" cy="62" r="4"/></g></svg>'),13,'corn','Corn!'],
+ ham:[PZSVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="8" y="12" width="84" height="76" rx="16" fill="#ffd3d8" stroke="#a9424f" stroke-width="5"/><rect x="18" y="22" width="64" height="56" rx="10" fill="#f28d9a"/><path d="M28 34 Q44 28 60 34" stroke="#ffc0c8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'),13,'ham','Ham!']};
 function pizzaArt(){
  RETRY=()=>pizzaArt();
- const TP={pep:['p-pep',15,[[33,38],[63,30],[56,66]],'pepperoni'],mush:['p-mush',13,[[47,28],[71,52],[33,62]],'mushrooms'],olive:['p-olive',9,[[50,48],[75,38],[44,77]],'olives']};
- const ord=sh(['pep','mush','olive']);
- const ST=['roll','sauce','cheese',...ord,'paddle','open','in','close','fire','out','cut'];
- const icons=[SBI('p-pin'),SBI('p-saucebowl'),SBI('p-cheesebowl'),...ord.map(t=>SBI(TP[t][0])),SBI('p-paddle'),IMG('1f6aa'),SBI('p-cheese'),IMG('1f6aa'),IMG('1f525'),SBI('p-done'),IMG('1f52a')];
- const S=artStage(0,'cook','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});ckWall(S);stepBarI(icons,0);const ok=()=>alive(nm);
+ const okBtn=(x,y)=>{const b=S.div('ckok',x,y,14,0);b.style.height='auto';b.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#3fbf5a" stroke="#fff" stroke-width="6"/><path d="M28 52 L44 68 L74 34" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.style.zIndex=8;return b};
+ const TPZ=PZTOP;const ord=sh(Object.keys(TPZ)).slice(0,3);const placed=[];
+ const SL=[];for(let i=0;i<900&&SL.length<40;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*33;const x=50+Math.cos(a)*rr,y=50+Math.sin(a)*rr;if(SL.every(([u,v])=>Math.hypot(u-x,v-y)>10.5))SL.push([x,y])}
+ const putTop=(gg,[k,x,y,ro])=>{const e=gput(gg,TPZ[k][0],x,y,TPZ[k][1]);e.style.rotate=ro+'deg';return e};
+ const ST=['roll','sauce','cheese','top','top','top','more','paddle','open','in','close','fire','out','cut'];
+ const icons=[SBI('p-pin'),SBI('p-saucebowl'),SBI('p-cheesebowl'),...ord.map(t=>SBI('p-pep')),SBI('p-pep'),SBI('p-paddle'),IMG('1f6aa'),SBI('p-cheese'),IMG('1f6aa'),IMG('1f525'),SBI('p-done'),IMG('1f52a')];
+ const S=artStage(0,'cook','tx7-butcher',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});ckWall(S);stepBarI(icons,0);const ok=()=>alive(nm);
  let g,base,paddle,door,knob,light,cav;
- (async()=>{await artPre(['p-ball','p-flat','p-sauce','p-cheese','p-done','p-pin','p-saucebowl','p-cheesebowl','p-pep','p-mush','p-olive','p-paddle','bg-oven','o-door','o-knob','spoon','k-knife','bg-counter']);if(!ok())return;
+ (async()=>{await artPre(['p-ball','p-flat','p-sauce','p-cheese','p-done','p-pin','p-saucebowl','p-cheesebowl','p-pep','p-mush','p-olive','p-tom','p-paddle','bg-oven','o-door','o-knob','spoon','k-knife','bg-counter']);if(!ok())return;
   g=artGrp(S,50,46,56,3);base=gput(g,'p-ball',50,50,60);g.classList.add('pop');
   await S1("Let's make a pizza!");if(!ok())return;
   for(let k=0;k<ST.length;k++){stepBarI(icons,k);const t=ST[k];
@@ -2876,28 +2881,33 @@ function pizzaArt(){
     await rubZone(h,'',{nm,img:GI('spoon'),size:Math.min(170,innerWidth*.32),bar:3.5,onMove:(x,y,f)=>{n=f==null?n:f;s2.style.opacity=n},check:()=>n>=1});h.remove();if(!ok())return;base.remove();base=s2;base.style.opacity=1;artOut(S,bw)}
    else if(t==='cheese'){const bw=await artIn(S,'p-cheesebowl',76,80,24,6);await S1('Sprinkle the cheese!');if(!ok())return;await S.tap(bw,true);if(!ok())return;popS();await S.move(bw,62,32,22,600);bw.classList.add('tilt');
     const c2=artXF(S,base,'p-cheese',1);c2.style.transition='opacity .9s';void c2.offsetWidth;c2.style.opacity=1;await wait(950);base.remove();base=c2;bw.classList.remove('tilt');artOut(S,bw)}
-   else if(TP[t]){const [im,w,spots,word]=TP[t];const piles={};const xs=[22,50,78];
-    sh(['pep','mush','olive']).forEach((q,i)=>{const p=artGrp(S,xs[i],80,26,6);[[30,38],[68,36],[48,68]].forEach(([x,y])=>gput(p,TP[q][0],x,y,TP[q][1]*2.7));piles[q]=p;p.classList.add('awin')});
-    const L=`Put on the ${word}!`;await S1(L);if(!ok())return;if(!await artChoose(S,nm,piles[t],Object.values(piles),L,'cook'))return;popS();
-    Object.entries(piles).forEach(([q,p])=>{if(q!==t)S.vanish(p)});const P=piles[t];
-    for(let i=0;i<3;i++){if(i){await S.tap(P,true);if(!ok())return;popS()}const pc=P.children[P.children.length-1];const r=pc.getBoundingClientRect(),gr=g.getBoundingClientRect();pc.remove();
-     const e=gput(g,im,(r.left+r.width/2-gr.left)/gr.width*100,(r.top+r.height/2-gr.top)/gr.height*100,w*1.15);e.style.transition='left .45s cubic-bezier(.33,0,.2,1),top .45s cubic-bezier(.33,0,.2,1),width .45s';void e.offsetWidth;Object.assign(e.style,{left:spots[i][0]+'%',top:spots[i][1]+'%',width:w+'%'});await wait(470);if(!ok())return}
-    P.remove()}
+   else if(t==='top'||t==='more'){const tgt=t==='top'?ord.shift():null;const piles={};const PX=[19,39.5,60.5,81];
+    Object.keys(TPZ).forEach((q,i)=>{const p=artGrp(S,PX[i%4],i<4?75:89,20,6);[[30,36],[70,34],[50,68]].forEach(([x,y])=>gput(p,TPZ[q][0],x,y,TPZ[q][1]*2.9));p.dataset.k=q;piles[q]=p;p.classList.add('awin')});
+    const fly=async(P,q,n)=>{for(let j=0;j<n&&placed.length<SL.length;j++){const [x,y]=SL[placed.length];const o=[q,x,y,Math.random()*360|0];placed.push(o);const r=P.getBoundingClientRect(),gr=g.getBoundingClientRect();
+      const e=putTop(g,[q,(r.left+r.width/2-gr.left)/gr.width*100,(r.top+r.height/2-gr.top)/gr.height*100,o[3]]);e.style.width=TPZ[q][1]*1.15+'%';e.style.transition='left .4s cubic-bezier(.33,0,.2,1),top .4s cubic-bezier(.33,0,.2,1),width .4s';void e.offsetWidth;Object.assign(e.style,{left:x+'%',top:y+'%',width:TPZ[q][1]+'%'});boop();await wait(200);if(!ok())return}await wait(240)};
+    if(tgt){const L=`Put on the ${TPZ[tgt][2]}!`;await S1(L);if(!ok())return;if(!await artChoose(S,nm,piles[tgt],Object.values(piles),L,'cook'))return;popS();
+     for(let i=0;i<3;i++){if(i){await S.tap(piles[tgt],true);if(!ok())return;popS()}await fly(piles[tgt],tgt,2);if(!ok())return}}
+    else{await S1('Add more toppings!');if(!ok())return;let okb=null;
+     for(;;){const pool=placed.length<SL.length?Object.values(piles):[];if(okb)pool.push(okb);if(!pool.length)break;const el=await S.tap(pool,true);if(!ok())return;popS();if(el===okb)break;
+      const q=el.dataset.k;await S1(TPZ[q][3]);if(!ok())return;await fly(el,q,3);if(!ok())return;
+      if(!okb&&placed.length<SL.length){okb=okBtn(86,30);await S1('More toppings? Or tap the green button!');if(!ok())return}}
+     if(okb)okb.remove()}
+    Object.values(piles).forEach(p=>S.vanish(p));await wait(300)}
    else if(t==='paddle'){paddle=await artIn(S,'p-paddle',50,81,66,2);await S1('Put the pizza on the paddle!');if(!ok())return;await S.tap(paddle,true);if(!ok())return;popS();await S.move(paddle,63,47,96,600);
     await Promise.all([S.move(g,130,46,56,700),S.move(paddle,143,47,96,700)]);await S.scene('bg-oven',756/1344);if(!ok())return;
     cav=S.div('aoven',51.06,57.85,58.47,20.9);door=S.put('o-door',50.93,56.92,75.93,'adoor');knob=S.put('o-knob',69.84,37.2,11.11,'aknob');light=S.div('aolight',51.06,37.05,4.8,0);
-    g=artGrp(S,51,88,40,6);base=gput(g,'p-cheese',50,50,94);for(const q of ord){TP[q][2].forEach(([x,y])=>gput(g,TP[q][0],x,y,TP[q][1]))}
+    g=artGrp(S,51,88,40,6);base=gput(g,'p-cheese',50,50,94);placed.forEach(o=>putTop(g,o));
     paddle=S.put('p-paddle',64,89,68);paddle.style.zIndex=5}
    else if(t==='open'){await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650)}
    else if(t==='in'){await S1('Put the pizza in the oven!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=3;paddle.style.zIndex=3;
     await Promise.all([S.move(g,51,60,30,700),S.move(paddle,63,61,51,700)]);await S.move(paddle,63,95,51,450);paddle.remove()}
    else if(t==='close'){await S1('Close the oven door!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.remove('open');await wait(650)}
    else if(t==='fire'){await S1('Turn on the oven!');if(!ok())return;await S.tap(knob,true);if(!ok())return;popS();knob.classList.add('on');light.classList.add('on');cav.classList.add('hot');
-    const sayP=S1('The pizza is baking.');setTimeout(()=>{base.src=GI('p-done');base.style.width='100%';[...g.children].forEach(c=>{if(c!==base)c.remove()})},1200);if(!await pieTimer(S,51,25,16,2,ok))return
+    const sayP=S1('The pizza is baking.');setTimeout(()=>{g.style.transition='filter 1s';g.style.filter=PZBAKE},1200);if(!await pieTimer(S,51,25,16,2,ok))return
     await sayP;if(!ok())return;ting();knob.classList.remove('on');light.classList.remove('on');cav.classList.remove('hot');await S1('Ding! The pizza is ready!');if(!ok())return}
    else if(t==='out'){await S1('Open the oven!');if(!ok())return;await S.tap(door,true);if(!ok())return;popS();door.classList.add('open');await wait(650);
-    await S1('Take out the pizza!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=7;await S.move(g,51,84,44,700);await S.scene('bg-counter',756/1344);if(!ok())return;ckWall(S);
-    g=artGrp(S,50,47,80,3);base=gput(g,'p-done',50,50,100);g.classList.add('pop')}
+    await S1('Take out the pizza!');if(!ok())return;await S.tap(g,true);if(!ok())return;popS();g.style.zIndex=7;await S.move(g,51,84,44,700);await S.scene('tx7-butcher',756/1344);if(!ok())return;ckWall(S);
+    g=artGrp(S,50,47,80,3);base=gput(g,'p-cheese',50,50,94);placed.forEach(o=>putTop(g,o));g.style.filter=PZBAKE;g.classList.add('pop')}
    else if(t==='cut'){const kn=await artIn(S,'k-knife',82,80,8,6);await S1('Cut the pizza!');if(!ok())return;await S.tap(kn,true);if(!ok())return;popS();kn.style.opacity=0;
     const cw=document.createElement('div');cw.className='acutw';g.appendChild(cw);const cuts=[0,45,90,135].map(a=>{const c=document.createElement('i');c.className='acut';c.style.rotate=a+'deg';cw.appendChild(c);return c});const h=S.hot(12,26,76,44);let n=0;
     await rubZone(h,'',{nm,img:GI('k-knife'),size:Math.min(220,innerWidth*.45),anchor:[.5,.12],onMove:()=>{n++;const j=Math.floor(n/5);if(cuts[j-1])cuts[j-1].classList.add('on')},check:()=>n>=20});h.remove();cuts.forEach(c=>c.classList.add('on'));kn.remove();if(!ok())return}
@@ -2924,7 +2934,7 @@ function ckWall(S,host){const h=host||S.as;h.insertBefore(ckWallEl(),h.firstChil
 function cakeArt(){
  RETRY=()=>cakeArt();
  const ST=['flour','egg','butter','salt','choc','mix','pour','open','in','close','fire','out','mitt','take','frost','top','candle','light','blow','cut','p1','p2','p3'];
- const S=artStage(0,'cook','bg-counter',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);let k=0;const bar=()=>stepBarI(ST.map(()=>''),k);bar();ckWall(S);
+ const S=artStage(0,'cook','tx-wood',756/1344,1.25),nm=S.nm;bindTop(()=>{S.done();exitTo()});const ok=()=>alive(nm);let k=0;const bar=()=>stepBarI(ST.map(()=>''),k);bar();ckWall(S);
  const fade=(e,v,ms=600)=>{e.style.transition=`opacity ${ms}ms`;e.style.opacity=v};
  const svgDiv=(h,x,y,w,z)=>{const e=S.div('ai subx',x,y,w,0);e.style.height='auto';e.innerHTML=h;if(z)e.style.zIndex=z;return e};
  const atl=(key,x,y,w)=>{const e=S.div('ai shx',x,y,w,0);e.style.height='';e.style.cssText+=';'+shopBG(key);return e};
@@ -3024,7 +3034,7 @@ function cakeArt(){
   sparkle(innerWidth*.5,innerHeight*.4,14);confetti(60);fanfare();await S1('Hooray! Happy birthday!');if(!ok())return;k++;
   /* ---- cảnh 4: cắt bánh ---- */
   await S1("Let's cut the cake!");if(!ok())return;
-  await S.scene('bg-counter',756/1344,1.25);if(!ok())return;ckWall(S);
+  await S.scene('tx-wood',756/1344,1.25);if(!ok())return;ckWall(S);
   const plate=S.put('k-plate',50,41.5,80);plate.style.zIndex=1;
   const TC=topCol||CKCOL[1];const ring=placed.map(([TK,x,y],i)=>{const a=Math.atan2((y-50)/24,(x-100)/86),r=58;return [TK,100+Math.cos(a)*r,100+Math.sin(a)*r]});
   const topv=(TK,x,y,s)=>{if(TK==='oreo')return `<svg x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" viewBox="${384} ${2*384} 384 384"><image href="${GI('mx-34')}" width="1536" height="1152"/></svg>`;const [f,i]=TK.split(':');return `<svg x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" viewBox="${(i%4)*256} ${Math.floor(i/4)*256} 256 256"><image href="${GI(f)}" width="1024" height="768"/></svg>`};
@@ -4749,5 +4759,17 @@ document.addEventListener('pointerdown',startTalk,true);
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 }
 </script>
+<!--UPD--><script>
+/* Tự lấy bản mới: so giờ sửa của trang đang mở với trang trên mạng; chỉ tải lại khi đang ở màn chính, không đụng dữ liệu đã lưu */
+(()=>{if(!/^https?:$/.test(location.protocol)||window.top!==window)return;
+const mine=Date.parse(document.lastModified),url=location.pathname+location.search,K='pip-upd';let next=0,last=0,busy=false;
+const idle=()=>document.body.dataset.scr==='home'&&!document.hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+const apply=async()=>{if(!next||busy||!idle())return;let old='';try{old=sessionStorage.getItem(K)}catch(e){return}if(old===String(next)){next=0;return}
+ busy=true;try{const r=await fetch(url,{cache:'reload'});if(r.ok){await r.text();if(idle()){sessionStorage.setItem(K,String(next));location.reload();return}}}catch(e){}busy=false};
+const check=async()=>{if(next){apply();return}if(Date.now()-last<60000)return;last=Date.now();try{const r=await fetch(url,{method:'HEAD',cache:'no-store'}),t=Date.parse(r.headers.get('last-modified')||'');if(r.ok&&t>mine+2000){next=t;apply()}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});addEventListener('pageshow',e=>{if(e.persisted)check()});
+new MutationObserver(()=>{if(document.body.dataset.scr==='home')check()}).observe(document.body,{attributes:true,attributeFilter:['data-scr']});
+check()})();
+</script><!--UPDEND-->
 </body>
 </html>
