@@ -1983,9 +1983,11 @@ function balloonGame(){
    for(const b of bl){c.save();c.translate(b.x,b.y);c.rotate(b.r);const s=b.k*(1+b.sq*.12*Math.abs(Math.sin(b.sq*14)));c.scale(s*(1+b.sq*.14),s*(1-b.sq*.08));c.strokeStyle=RCO;c.lineWidth=3;c.beginPath();c.moveTo(0,78);c.quadraticCurveTo(14,100+Math.sin(T*2+b.p)*3,0,122);c.quadraticCurveTo(-12,144,2+Math.sin(T*2+b.p)*5,162);c.stroke();E.spr((b.q?'q':'s')+b.c,0,0);if(b.q)E.pic(b.it,0,-8,70);c.restore()}
    for(const q of chutes){const r=Math.sin(q.t*2.6)*.1,s=Math.min(1,.4+q.t*2);c.save();c.translate(q.x,q.y);c.rotate(r);c.scale(s,s);E.spr('chute',0,0,.9);E.pic(q.it,0,54,92);c.restore()}
    E.bg('c');
-   const band=(x,col)=>{c.lineCap='round';c.strokeStyle='#7a1f1f';c.lineWidth=15;c.beginPath();c.moveTo(x,FY);c.lineTo(px+(x<FX?-14:14),py);c.stroke();c.strokeStyle=col;c.lineWidth=8;c.stroke()};
+   /* người chơi đứng sau ná: cả hai dây nằm trước chạc, kéo về phía mình; dây to dần về phía túi da */
+   const band=x=>{const d=x<FX?-1:1,ex=px+d*24,ey=py-4,a=Math.atan2(ey-FY,ex-x)+1.571,ca=Math.cos(a),sa=Math.sin(a),w0=5.5,w1=8;c.beginPath();c.moveTo(x-ca*w0,FY-sa*w0);c.lineTo(ex-ca*w1,ey-sa*w1);c.lineTo(ex+ca*w1,ey+sa*w1);c.lineTo(x+ca*w0,FY+sa*w0);c.closePath();c.lineJoin='round';c.strokeStyle=RCO;c.lineWidth=7;c.stroke();c.fillStyle='#f4574a';c.fill();c.strokeStyle='#ff9d90';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(x-ca*2,FY-sa*2);c.lineTo(ex-ca*3,ey-sa*3);c.stroke()},
+    knot=x=>{c.lineCap='round';for(const [w,k] of [[17,RCO],[10,'#e2302c']]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(x-15,FY);c.lineTo(x+15,FY);c.stroke()}};
    const pull=Math.hypot(px-FX,py-RY);if((drag||auto)&&pull>24&&load>=1){const dx=FX-px,dy=FY-30-py,d=Math.hypot(dx,dy);c.fillStyle='#fff';for(let i=0;i<9;i++){const t=70+i*44+(T*60)%44;c.globalAlpha=.95-i*.09;c.beginPath();c.arc(px+dx/d*t,py+dy/d*t,7-i*.45,0,7);c.fill()}c.globalAlpha=1}
-   band(176,'#e2453c');E.spr('fork',0,0);band(264,'#ff6a5c');E.spr('pouch',px,py);if(load>=.6)E.spr('egg',px,py-12,Math.min(1,(load-.6)*2.5));
+   E.spr('fork',0,0);band(174);band(266);knot(174);knot(266);if(load>=.6)E.spr('egg',px,py-12,Math.min(1,(load-.6)*2.5));E.spr('pouch',px,py);
    for(const s of shots){c.save();c.globalAlpha=.6;c.strokeStyle='#fff3a0';c.lineWidth=14;c.lineCap='round';if(!s.dead){c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.vx*.05,s.y-s.vy*.05);c.stroke()}c.restore();E.spr('egg',s.x,s.y,1,s.r)}}});
  E.dbg=()=>({mode:E.mode,k:E.k,coins:E.coins,heard:E.heard,okN:E.okN,t:bl.filter(b=>!b.out).map(b=>[b.x,b.y,b.q?b.it===E.rounds[E.k]?.tg:null])});
 }
