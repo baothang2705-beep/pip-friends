@@ -1582,16 +1582,13 @@ ${h?`<path d="M-19-22q19-20 38 0v18q-19 9-38 0z" fill="url(#gl)" stroke="${O}" s
  return SHA={defs,SP,PL}}
 /* vẽ svg ra canvas, kèm bóng đổ khi cần */
 const shSvg=(k,px,sd)=>new Promise(r=>{const A=shArt(),[s,x,y,w,h]=A.SP[k],im=new Image(),cw=Math.ceil(w*px),ch=Math.ceil(h*px);im.onload=()=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,0,0,cw,ch);const o={c,x,y,w,h};if(sd){const q=document.createElement('canvas');q.width=cw>>1;q.height=ch>>1;const g=q.getContext('2d');g.drawImage(c,0,0,q.width,q.height);g.globalCompositeOperation='source-in';g.fillStyle='rgba(8,40,80,.24)';g.fillRect(0,0,q.width,q.height);o.sh=q}r(o)};im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${cw}" height="${ch}">${A.defs}${s}</svg>`)});
-/* âm thanh: g/plane-sfx.mp3 (nhiều tiếng trong một file, SHT = [bắt đầu, dài]) + 2 bài nhạc lặp; tự tổng hợp bằng sound.py */
+/* âm thanh: g/plane-sfx.mp3 (nhiều tiếng trong một file, SHT = [bắt đầu, dài]); tự tổng hợp bằng sound.py */
 const SHT={tab:{"g0":[0.5,0.36],"g1":[1.16,0.4],"g2":[1.86,0.42],"g3":[2.5799,0.39],"e1":[3.2699,0.67],"e2":[4.2399,1.5],"e3":[6.0399,3.8],"hit":[10.1398,0.13],"shield":[10.5698,1.1],"power":[11.9698,1.35],"warn":[13.6198,1.5],"jet":[15.4198,2.6],"swoosh":[18.3198,0.8]},L:[14.54546485260771,12.8]};
-const SHA2={b:{},off:0,bus:null,mus:null,mg:null,lv:-1,p:null};
+const SHA2={b:{},off:0,bus:null,p:null};
 function shBus(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const A=SHA2;if(!A.bus){A.bus=AC.createGain();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;c.attack.value=.002;c.release.value=.12;A.bus.connect(c).connect(AC.destination)}return A}
 function shLoad(){const A=SHA2;if(A.p)return A.p;return A.p=(async()=>{shBus();const get=async n=>{const d=await (await fetch('g/'+n+'.mp3')).arrayBuffer();A.b[n]=await new Promise((r,j)=>{const p=AC.decodeAudioData(d,r,j);if(p&&p.catch)p.catch(()=>{})})};
- await get('plane-sfx');const d=A.b['plane-sfx'].getChannelData(0),R=A.b['plane-sfx'].sampleRate;let i=0;while(i<R*.3&&Math.abs(d[i])<.25)i++;A.off=i<R*.3?i/R-.1:0;await get('plane-music');await get('plane-boss')})().catch(()=>{A.p=null})}
+ await get('plane-sfx');const d=A.b['plane-sfx'].getChannelData(0),R=A.b['plane-sfx'].sampleRate;let i=0;while(i<R*.3&&Math.abs(d[i])<.25)i++;A.off=i<R*.3?i/R-.1:0})().catch(()=>{A.p=null})}
 function shPlay(k,v=1,rate=1){try{const A=shBus(),b=A.b['plane-sfx'],t=SHT.tab[k];if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate*(.96+Math.random()*.08);g.gain.value=v;s.connect(g).connect(A.bus);s.start(0,Math.max(0,t[0]+A.off-.002),t[1]+.01)}catch(e){}}
-function shMusStop(f=.25){const A=SHA2,m=A.mus;if(!m)return;A.mus=null;A.lv=-1;try{A.mg.gain.setTargetAtTime(0,AC.currentTime,f/3);m.stop(AC.currentTime+f+.1)}catch(e){}}
-function shMus(n){try{const A=shBus(),b=A.b[n];if(!b||(A.mus&&A.mus.n===n))return;shMusStop(.4);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;s.loopStart=.15;s.loopEnd=.15+SHT.L[n==='plane-music'?0:1];g.gain.value=0;s.connect(g).connect(AC.destination);s.start(0,.05);s.n=n;A.mus=s;A.mg=g;A.lv=-1}catch(e){}}
-function shLv(v){const A=SHA2;if(!A.mus||A.lv===v)return;A.lv=v;try{A.mg.gain.setTargetAtTime(v,AC.currentTime,v<.06?.08:.35)}catch(e){}}
 function planeGame(){
  greeted=true;RETRY=()=>planeGame();
  const NQ=12,NB=3,A=shArt();
@@ -1622,7 +1619,7 @@ function planeGame(){
  const slot=i=>W/2+(i-1)*gap();
  const go=m=>{mode=m;mt=0};
  async function ask(){const my=++asked,r=rounds[k],t=r.tg.q;heard=false;inp=-99;idleT=0;showQ(true);await say(en(t),t);if(!alive(nm)||my!==asked)return;heard=true;idleT=0}
- function startSeg(){go('run');segT=0;shMus('plane-music');if(k===3||k===6)shPlay('power',.5);const n=k?1:2;waves=[];const f=sh([0,1,2]);for(let i=0;i<n;i++)waves.push({t:.1+i*3.4,k:f[i]});if(k%2===0)waves.push({t:1.2,k:'c'});
+ function startSeg(){go('run');segT=0;if(k===3||k===6)shPlay('power',.5);const n=k?1:2;waves=[];const f=sh([0,1,2]);for(let i=0;i<n;i++)waves.push({t:.1+i*3.4,k:f[i]});if(k%2===0)waves.push({t:1.2,k:'c'});
   const r=rounds[k];if(r){prefA([r.tg.q,'en']);prefA([r.tg.a,'en'])}}
  function wave(w){const m=Math.min(gap(),150*K);
   if(w==='c'){const x=W/2+(Math.random()<.5?-1:1)*gap();for(let i=0;i<5;i++)drops.push({x,y:-30*K-i*54*K,vy:120*K,vx:0,free:1});return}
@@ -1631,7 +1628,7 @@ function planeGame(){
  function trio(){go('ask');const r=rounds[k],cs=r.opts.some(o=>o.it&&o.it.c)?['es','es','es']:sh(cols);en3=r.opts.map((it,i)=>({it,i,s:cs[i],x:slot(i),y:-170*K-i*30*K,ty:(i===1?448:318)*K,hp:0,ht:-9,sd:0,p:i*1.7}));fit();shPlay('swoosh',.35);ask()}
  /* màn thấp (ngang): kéo các máy bay lên để còn chỗ cho bé bay */
  function fit(){const m=H*.5;en3.forEach(e=>{e.ty=Math.min(e.ty,e.i===1&&W>620*K?318*K:m)})}
- function bossIn(){go('boss');bosses={x:W/2,y:-200*K,ty:Math.min(360*K,H*.42),hp:NB,op:0,hits:[0,0,0],ht:-9,sd:[0,0,0],sc:Math.min(1.25,W/(440*K)),shake:0,on:0};const t='Big plane!';shMus('plane-boss');shPlay('warn',.5);
+ function bossIn(){go('boss');bosses={x:W/2,y:-200*K,ty:Math.min(360*K,H*.42),hp:NB,op:0,hits:[0,0,0],ht:-9,sd:[0,0,0],sc:Math.min(1.25,W/(440*K)),shake:0,on:0};const t='Big plane!';shPlay('warn',.5);
   (async()=>{await wait(1450);if(!alive(nm))return;showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1100)]);if(!alive(nm))return;showQ(false);qb.classList.remove('ns');if(bosses)bosses.on=1;ask()})()}
  const poof=(x,y,s,n,cs)=>{parts.push({s:'boom',x,y,k:s,t:0,d:.42,b:1});for(let i=0;i<n;i++){const a=Math.random()*6.283,q=(150+Math.random()*260)*K*Math.min(1.4,s+.3);parts.push({s:cs[i%cs.length],x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,g:240*K,r:a,vr:(Math.random()-.5)*12,k:.7+s*.35,t:0,d:.9})}};
  const smk=(x,y,n,s)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,q=(30+Math.random()*70)*K;parts.push({s:'smoke',x:x+Math.cos(a)*24*K,y:y+Math.sin(a)*24*K,vx:Math.cos(a)*q,vy:Math.sin(a)*q,k:s*(.6+Math.random()*.6),t:-Math.random()*.1,d:.8,f:1})}};
@@ -1649,7 +1646,7 @@ function planeGame(){
   if(it===r.tg){const x=b.x+(i-1)*136*K*b.sc,y=b.y+6*K*b.sc;b.hp--;b.shake=1;b.op=0;b.last=r;heard=false;right(x,y,it.pic,.9,['dk','dr','dw']);
    if(b.hp>0)(async()=>{await wait(1900);if(alive(nm)&&bosses)b.on=1,ask()})();else{b.on=0;b.die=T;go('die')}b.on=0}
   else{b.sd[i]=1.5;shPlay('shield',.45,.85);scoreBad(r);ask()}}
- async function finish(){if(done)return;done=true;shMusStop(.8);const st=Math.min(6,Math.floor(coins/30));const e=document.createElement('div');e.className='shend';
+ async function finish(){if(done)return;done=true;const st=Math.min(6,Math.floor(coins/30));const e=document.createElement('div');e.className='shend';
   const im=(n,x,y,w,d)=>`<image class="rcj" style="animation-delay:-${d}s" href="${GI(n)}" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`,cl=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${RCSP.cloud[0]}</g>`;
   e.innerHTML=`<svg viewBox="0 0 440 300">${cl(110,212,2.3)}${cl(340,220,2.3)}${cl(220,250,2.7)}${im('pig',28,64,122,.2)}${im('teddy',290,64,122,.4)}${im('pug',132,8,176,0)}</svg><div class="rcs"><span>${COINI}<b id="rcm">${coins}</b></span><em>→</em><span>${STAR}<b id="rcx">0</b></span></div>`;
   box.appendChild(e);confetti(70);fanfare();fireworks(4);await wait(1500);if(!alive(nm))return;
@@ -1697,8 +1694,6 @@ function planeGame(){
   if(wing>=1)for(const d of[-1,1]){const x=wx(d),y1=wy()-50*K;if(mode==='run')shots.push({x,y:y1,vx:0,vy:V,k:.7,m:0});else if(al)shots.push({x,y:y1,vx:(al.x-x)/Math.max(.1,(y1-al.y)/(760*K)),vy:V,k:.7,m:0})}
   shPlay('g'+kind,mode==='run'?.42:.5,k>=3?.94:1)}
  function step(dt){T+=dt;mt+=dt;
-  /* nhạc nhỏ hẳn khi giọng đang đọc */
-  shLv(mode==='ask'||mode==='boss'?(heard?.07:.03):mode==='boom'?.06:.15);
   /* nền trôi */
   const want=mode==='pick'?0:mode==='take'?(mt>90?1:0):1;spd+=(want-spd)*Math.min(1,dt*2);const dy=72*K*spd*dt;scr+=dy;
   for(const l of land)l.y+=dy*(l.c?1.7:1);land=land.filter(l=>l.y<H+200*K);
@@ -1735,8 +1730,8 @@ function planeGame(){
   if(mode==='fin'){[[px,py+70*K,'#ffc42e'],[wx(-1),wy()+44*K,'#ff5a5a'],[wx(1),wy()+44*K,'#3ddc84']].forEach(([x,y,f])=>trail.push({x,y,c:f,l:1.8,r:11*K}))}
   for(const t of trail){t.y+=230*K*dt;t.l-=dt;t.r+=5*K*dt}trail=trail.filter(t=>t.l>0)}
  let landS=1,deckTake=0;
- function frame(now){if(!alive(nm)){shMusStop();return}const dt=Math.min(.05,(now-last)/1000);last=now;size();if(mode!=='pick'){step(dt);if(alive(nm))draw()}requestAnimationFrame(frame)}
- window.__plane=()=>({snd:[Object.keys(SHA2.b),SHA2.off,Object.values(SHA2.b).map(b=>b.duration),SHA2.lv],mode,k,coins,okN,heard,px,py,W,H,K,en:en3.map(e=>[e.x,e.y,e.it===(rounds[k]||{}).tg]),boss:bosses&&[bosses.x,bosses.y,bosses.op,bosses.hp],bi:rounds[k]&&rounds[k].opts.indexOf(rounds[k].tg),bw:136*K*(bosses?bosses.sc:1),dr:drones.map(d=>[d.x,d.y]),tg:rounds[k]&&rounds[k].tg.w,opts:rounds[k]&&rounds[k].opts.map(o=>o.w),pics:rounds.every(r=>r.opts.every(o=>o.pic))});
+ function frame(now){if(!alive(nm))return;const dt=Math.min(.05,(now-last)/1000);last=now;size();if(mode!=='pick'){step(dt);if(alive(nm))draw()}requestAnimationFrame(frame)}
+ window.__plane=()=>({snd:[Object.keys(SHA2.b),SHA2.off,Object.values(SHA2.b).map(b=>b.duration)],mode,k,coins,okN,heard,px,py,W,H,K,en:en3.map(e=>[e.x,e.y,e.it===(rounds[k]||{}).tg]),boss:bosses&&[bosses.x,bosses.y,bosses.op,bosses.hp],bi:rounds[k]&&rounds[k].opts.indexOf(rounds[k].tg),bw:136*K*(bosses?bosses.sc:1),dr:drones.map(d=>[d.x,d.y]),tg:rounds[k]&&rounds[k].tg.w,opts:rounds[k]&&rounds[k].opts.map(o=>o.w),pics:rounds.every(r=>r.opts.every(o=>o.pic))});
  /* ---- chọn máy bay ---- */
  $$('.shp [data-p]').forEach(b=>b.addEventListener('click',()=>{kind=+b.dataset.p;try{localStorage.setItem('pip-plane-kind',kind)}catch(e){}$$('.shp [data-p]').forEach(x=>x.classList.toggle('on',x===b));const B=$('#shb');B.innerHTML=svgOf(A.PL[kind][1]);B.classList.remove('on');void B.offsetWidth;B.classList.add('on');tone([520,700],.06,'sine',.1);say(en(A.PL[kind][0]))}));
  [...A.PL.map(p=>p[0]),'Three, two, one, go!','Big plane!'].forEach(t=>prefA([t,'en']));
@@ -1750,7 +1745,7 @@ function planeGame(){
   $('#shp').classList.add('out');setTimeout(()=>$('#shp')?.remove(),320);$('#shc').style.visibility='';
   deckY=H-700*K;if(deckY<150*K)deckY=Math.min(250*K,H*.3);deckTake=py=ty=deckY+(H-deckY)*.44;px=tx=W/2;land=[{s:'i0',x:20*K,y:H*.45,k:1.1},{s:'i1',x:W-10*K,y:H*.16,k:1},{c:1,x:W*.2,y:H*.2,k:.8},{c:1,x:W*.9,y:H*.6,k:.7}];go('take');last=performance.now();
   const t='Three, two, one, go!';await wait(250);if(!alive(nm))return;showQ(true);qb.classList.add('ns');await Promise.all([say(en(t),t),wait(1900)]);if(!alive(nm))return;showQ(false);qb.classList.remove('ns');mt=90.001;shPlay('jet',.8)});
- shLoad();const vis=()=>{if(!alive(nm)){document.removeEventListener('visibilitychange',vis);return}if(document.hidden)shMusStop(.05);else if(!done&&mode!=='pick'&&mode!=='take')shMus(bosses?'plane-boss':'plane-music')};document.addEventListener('visibilitychange',vis);
+ shLoad();
  requestAnimationFrame(frame);
 }
 /*SHEND*/
