@@ -4707,5 +4707,17 @@ document.addEventListener('pointerdown',startTalk,true);
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 }
 </script>
+<!--UPD--><script>
+/* Tự lấy bản mới: so giờ sửa của trang đang mở với trang trên mạng; chỉ tải lại khi đang ở màn chính, không đụng dữ liệu đã lưu */
+(()=>{if(!/^https?:$/.test(location.protocol)||window.top!==window)return;
+const mine=Date.parse(document.lastModified),url=location.pathname+location.search,K='pip-upd';let next=0,last=0,busy=false;
+const idle=()=>document.body.dataset.scr==='home'&&!document.hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+const apply=async()=>{if(!next||busy||!idle())return;let old='';try{old=sessionStorage.getItem(K)}catch(e){return}if(old===String(next)){next=0;return}
+ busy=true;try{const r=await fetch(url,{cache:'reload'});if(r.ok){await r.text();if(idle()){sessionStorage.setItem(K,String(next));location.reload();return}}}catch(e){}busy=false};
+const check=async()=>{if(next){apply();return}if(Date.now()-last<60000)return;last=Date.now();try{const r=await fetch(url,{method:'HEAD',cache:'no-store'}),t=Date.parse(r.headers.get('last-modified')||'');if(r.ok&&t>mine+2000){next=t;apply()}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});addEventListener('pageshow',e=>{if(e.persisted)check()});
+new MutationObserver(()=>{if(document.body.dataset.scr==='home')check()}).observe(document.body,{attributes:true,attributeFilter:['data-scr']});
+check()})();
+</script><!--UPDEND-->
 </body>
 </html>
