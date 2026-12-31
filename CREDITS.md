@@ -112,3 +112,7 @@
 | p/s67.jpg | [Mars Water Bomber](https://www.flickr.com/photos/ajuorio/302557485) | Alex Juorio | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | p/s68.jpg | [050303-F-1029W-003](https://www.flickr.com/photos/aircombatcommand/4509201715) | Air Combat Command United States Air Force | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | p/s69.jpg | [Vulcan XH558](https://www.flickr.com/photos/andrewverdonsmith/2769854961) | cooldudeandy01 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+
+## Planet textures (g/pl-*.webp)
+
+Resized from the [Solar System Scope](https://www.solarsystemscope.com/textures/) texture maps via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Solar_System_Scope), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): `pl-mercury`, `pl-venus`, `pl-earth`, `pl-cloud`, `pl-mars`, `pl-jupiter`, `pl-saturn`, `pl-ring`, `pl-uranus`, `pl-neptune`, `pl-sun`, `pl-moon`.
