@@ -44,7 +44,7 @@ function mark(en, clean) { // ôn ngắt quãng: đúng ngay thì giãn ngày ô
 }
 
 // iPhone/iPad. Lỗi WebKit 321436 (iOS 26.6 đến 27.x): micro nhận giọng chỉ chạy lượt đầu, các lượt sau im lặng.
-// Cách né: không dùng thẻ <audio>, đọc một câu ngắn bằng speechSynthesis trước mỗi lượt, không bao giờ stop()/abort().
+// Cách né: không dùng thẻ <audio>, đọc câm một câu ngắn bằng speechSynthesis trước mỗi lượt, không bao giờ stop()/abort().
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const micLog = []; const mlog = t => { micLog.push(((performance.now() / 100 | 0) / 10) + 's ' + t); if (micLog.length > 24) micLog.shift(); };
 // ================= Âm thanh =================
@@ -52,7 +52,7 @@ const packOf = {}, buf = {};
 for (const p in D.au) for (const k in D.au[p]) (packOf[k] ??= []).push(p);
 const A = new Audio(); A.preload = 'auto'; let playTok = 0, unlocked = false;
 const SIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
-addEventListener('pointerup', () => { if (IOS) { ctxOn(); return; } if (unlocked) return; unlocked = true; if (A.paused) { A.src = SIL; A.play().catch(() => { unlocked = false; }); } try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }, true);
+addEventListener('pointerup', () => { if (IOS) { ctxOn(); if (!unlocked) { unlocked = true; primeSoon(); } return; } if (unlocked) return; unlocked = true; if (A.paused) { A.src = SIL; A.play().catch(() => { unlocked = false; }); } try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }, true);
 function load(p) { return buf[p] ??= fetch('au/' + p + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { delete buf[p]; throw e; }); }
 function clipOf(text) { const k = fnv(text), p = packOf[k]?.find(x => !/^w\d+$/.test(x)) || packOf[k]?.[0]; if (p) return { p, c: D.au[p][k] }; const w = E.clean(text), kw = fnv(w), pw = packOf[kw]?.[0]; return pw && !/\s/.test(text.trim()) ? { p: pw, c: D.au[pw][kw] } : null; }
 async function clipBlob(text) { const h = clipOf(text); if (!h) return null; const b = await load(h.p); return { blob: new Blob([b.slice(h.c[0], h.c[0] + h.c[1])], { type: 'audio/mpeg' }), t: h.c[2] }; }
@@ -76,10 +76,14 @@ async function playCtx(c, rate, o, tok) {
   await new Promise(res => { let done = false; const fin = () => { if (done) return; done = true; clearInterval(iv); clearTimeout(lim); o.onWord?.(-1); res(); }; n.onended = fin; const lim = setTimeout(fin, (en - st) * 1000 + 1500);
     const iv = setInterval(() => { if (tok !== playTok) return fin(); if (!t || !o.onWord) return; const ms = (ac.currentTime - t0 + st) * rate * 1000; let i = -1; for (let k = from; k < to; k++) if (ms >= t[k] - 20) i = k; o.onWord(i); }, 40); });
 }
-function stopAll() { playTok++; try { srcNode?.stop(); } catch (e) {} srcNode = null; A.pause(); try { speechSynthesis.cancel(); } catch (e) {} try { cl.tts?.stop(); } catch (e) {} }
+function stopAll() { playTok++; try { srcNode?.stop(); } catch (e) {} srcNode = null; A.pause(); if (!priming) try { speechSynthesis.cancel(); } catch (e) {} try { cl.tts?.stop(); } catch (e) {} }
 let urlOld;
 // Đọc text. o: {rate, from, to (chỉ số từ), onWord(i)}
 async function speak(text, o = {}) {
+  if (!IOS) return voice(text, o);
+  unprime(); const p = voice(text, o), tok = talking = playTok; try { await p; } finally { if (talking === tok) talking = 0; if (tok === playTok) primeSoon(); }
+}
+async function voice(text, o) {
   stopAll(); const tok = playTok, rate = o.rate || 1; let c = null;
   if (IOS) { await quiet(); if (tok !== playTok) return; }
   try { c = await clipBlob(text); } catch (e) {}
@@ -116,17 +120,26 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let micDead = false, job = null;
 let live = null, deaf = false, blanks = 0; // live: phiên nhận giọng iOS chưa tự kết thúc
 const quiet = async () => { for (let i = 0; live && i < 80; i++) await wait(100); };
-// Câu ngắn đọc trước mỗi lượt nói để iOS mở lại đường tiếng cho micro
-const cue = () => new Promise(res => { try { session('auto'); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Okay, your turn.'); u.lang = 'en-US'; const lim = setTimeout(() => { mlog('cau moi khong ket thuc'); res(); }, 3500); u.onend = () => { clearTimeout(lim); setTimeout(res, 250); }; u.onerror = () => { clearTimeout(lim); mlog('loi cau moi'); res(); }; speechSynthesis.speak(u); } catch (e) { res(); } });
+// iOS chỉ mở lại đường tiếng cho micro sau một câu đọc bằng speechSynthesis (WebKit 321436). Câu này đọc câm,
+// chạy ngầm ngay sau mỗi lượt nói hoặc mỗi lần app phát tiếng, nên lúc bấm micro không phải chờ.
+// Nếu máy nào vẫn treo 2 lần liền thì mới quay về đọc thành tiếng lúc bấm micro.
+let primed = false, priming = null, primeTok = 0, hangs = 0, talking = 0, aloud = false; try { aloud = localStorage.getItem('toby-cue') === '1'; } catch (e) {}
+const prime = () => priming ??= new Promise(res => {
+  const k = ++primeTok, fin = ok => { if (k !== primeTok) return res(); primeTok++; clearTimeout(lim); priming = null; primed = ok; res(); };
+  const lim = setTimeout(() => { if (k === primeTok) mlog('cau moi khong ket thuc'); fin(true); }, 3500);
+  try { session('auto'); const u = new SpeechSynthesisUtterance(aloud ? 'Okay, your turn.' : 'Okay.'); u.lang = 'en-US'; u.volume = aloud ? 1 : 0; u.onend = () => setTimeout(fin, aloud ? 250 : 60, true); u.onerror = () => { if (k === primeTok) mlog('loi cau moi'); fin(true); }; speechSynthesis.speak(u); } catch (e) { fin(true); }
+});
+const unprime = () => { primed = false; primeTok++; priming = null; };
+const primeSoon = () => { if (IOS && !aloud && !live && !job && !primed && talking !== playTok && micMode() === 'sr') prime(); };
 async function iosListen(j, text, onText) {
   const tell = t => { const e = $('#res'); if (e && job === j) e.innerHTML = `<p class="heard">${t}</p>`; };
-  clearTimeout(j.t); clearTimeout(j.max); tell('Chuẩn bị…'); await quiet(); if (job !== j) return; await cue(); if (job !== j) return;
+  clearTimeout(j.t); clearTimeout(j.max); if (live || !primed) tell('Chuẩn bị…'); await quiet(); if (job !== j) return; while (!primed && job === j) await (talking === playTok ? wait(100) : prime()); if (job !== j) return; primed = false;
   const r = new SR(); live = r; r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false; mlog('bat dau');
-  const free = () => { if (live === r) live = null; }; let got = false;
-  const dead = why => { mlog('treo: ' + why); deaf = true; try { r.abort(); } catch (e) {} free(); if (job === j) endJob([], 'deaf'); };
+  const free = () => { if (live === r) { live = null; setTimeout(primeSoon); } }; let got = false;
+  const dead = why => { mlog('treo: ' + why); deaf = true; if (++hangs > 1 && !aloud) { aloud = true; try { localStorage.setItem('toby-cue', '1'); } catch (e) {} } try { r.abort(); } catch (e) {} free(); if (job === j) endJob([], 'deaf'); };
   j.max = setTimeout(() => !got && dead('khong co ket qua'), 12000);
   r.onstart = () => { mlog('start'); tell('Nói đi, máy đang nghe…'); }; r.onaudiostart = () => mlog('audiostart'); r.onspeechstart = () => mlog('speechstart');
-  r.onresult = ev => { if (!got) mlog('co chu'); got = true; blanks = 0; if (job === j) { clearTimeout(j.max); j.read(ev); } };
+  r.onresult = ev => { if (!got) mlog('co chu'); got = true; blanks = hangs = 0; if (job === j) { clearTimeout(j.max); j.read(ev); } };
   r.onerror = e => { mlog('error ' + e.error); if (job !== j) return; j.err = e.error; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)) { micDead = true; free(); endJob([], e.error); } };
   r.onend = () => { mlog('end'); free(); if (job !== j) return; if (!got && ++blanks > 1) { deaf = true; return endJob([], 'deaf'); } endJob(got ? j.alts : [], j.err); };
   // nếu iOS không tự đóng phiên thì đành đóng sau 20 giây
@@ -182,7 +195,7 @@ view.addEventListener('click', e => { if (e.target.id === 'unmute') { deaf = fal
 let cur = { tab: 'learn' }, onMic = null;
 const TABS = { learn, listen: listenTab, toby: tobyTab, review: reviewTab };
 function go(tab) { leave(); cur = { tab }; document.body.classList.remove('full'); for (const b of document.querySelectorAll('#tabs button')) { b.classList.toggle('on', b.dataset.tab === tab); b.toggleAttribute('aria-current', b.dataset.tab === tab); } TABS[tab](); scrollTo(0, 0); }
-function leave() { onMic = null; stopAll(); if (job) endJob([]); if (recState) stopRec(true); }
+function leave() { onMic = null; stopAll(); if (job) endJob([]); if (recState) stopRec(true); setTimeout(primeSoon); }
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.tab); };
 const on = (sel, fn, root = view) => { for (const e of root.querySelectorAll(sel)) e.onclick = ev => fn(e, ev); };
 
@@ -208,7 +221,7 @@ const film = id => (window.FILMS || {})[id], mmss = s => Math.floor(s / 60) + ':
 function watch(id, back) {
   leave(); const f = film(id), t = D.topics.find(x => x.id === id); document.body.classList.add('full');
   view.innerHTML = `<div class="film"><button class="ib" id="bk" aria-label="Đóng phim">${ic('x')}</button><video id="vd" controls playsinline autoplay preload="auto" poster="vid/${id}.jpg" src="vid/${id}.mp4"></video></div>`;
-  const v = $('#vd'), close = () => { v.pause(); v.removeAttribute('src'); v.load(); back(); };
+  const v = $('#vd'), close = () => { v.pause(); v.removeAttribute('src'); v.load(); unprime(); back(); };
   if (IOS && navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {}
   $('#bk').onclick = close; v.onended = close; v.onerror = () => { if (v.getAttribute('src')) { back(); toast('Chưa tải được phim. Kiểm tra mạng rồi thử lại.'); } }; v.play().catch(() => {}); scrollTo(0, 0);
 }
@@ -234,7 +247,7 @@ function drill(o) {
   function start(auto = true) {
     it = items[ix]; streak = 0; fails = 0; shown = !o.blind; res = null; cmpOn = false; fixed = {}; part = null; parts = null; rate = 1;
     if (o.blind && / \/ /.test(it.en)) cutUp();
-    draw(); if (auto) wait(280).then(() => it === items[ix] && hear());
+    draw(); if (auto) wait(280).then(() => it === items[ix] && !job && hear());
   }
   // Chia câu dài thành khúc, luyện cộng dồn: khúc 1, khúc 2, ..., cả câu
   function cutUp() { let a = 0; const segs = it.en.split(' / ').map(s => { const n = s.split(' ').length, r = [a, a + n]; a += n; return r; }); parts = [...segs, [0, a]]; if (segs.length > 2) parts.splice(2, 0, [0, segs[1][1]]); part = 0; streak = 0; }
